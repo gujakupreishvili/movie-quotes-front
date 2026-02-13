@@ -45,6 +45,15 @@ jobs:
             git checkout main
             git pull origin main
 
+            if [ ! -f ".env" ]; then
+             if [ -f ".env.example" ]; then
+             cp .env.example .env
+             else
+             echo "Error: .env.example not found!"
+             exit 1
+             fi
+            fi
+
             npm ci
             npm run build
 
