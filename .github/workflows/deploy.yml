@@ -1,0 +1,57 @@
+name: Deploy on server
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: copy env file
+        run: cp .env.example .env
+
+      - name: install npm dependencies
+        run: npm ci
+
+      - name: run linter
+        run: npm run lint
+
+      - name: Set ssh key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+
+      - name: Deploy to Server
+        if: ${{ success() }}
+        run: |
+          ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} << 'EOF'
+            cd apps
+
+            if [ ! -d "guja-kupreishvili-movie-quotes-front" ]; then
+              git clone https://github.com/RedberryInternship/guja-kupreishvili-movie-quotes-front.git
+            fi
+
+            cd guja-kupreishvili-movie-quotes-front
+            git checkout main
+            git pull origin main
+
+            npm ci
+            npm run build
+
+            if pm2 list | grep -q "movie-quotes-front"; then
+              pm2 restart movie-quotes-front
+            else
+              pm2 start npm --name "movie-quotes-front" -- start
+              pm2 save
+            fi
+          EOF
