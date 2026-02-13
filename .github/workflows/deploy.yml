@@ -35,19 +35,31 @@ jobs:
         if: ${{ success() }}
         run: |
           ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} << 'EOF'
-            cd apps
+            set -e
 
-            cd guja-kupreishvili-movie-quotes-front
+            cd apps/guja-kupreishvili-movie-quotes-front
+            
             git checkout main
             git pull origin main
+
+            if [ ! -f ".env" ]; then
+              if [ -f ".env.example" ]; then
+                cp .env.example .env
+              else
+                echo "Error: .env.example not found!"
+                exit 1
+              fi
+            fi
 
             npm ci
             npm run build
 
-            if pm2 list | grep -q "movie-quotes-front"; then
-              pm2 restart movie-quotes-front
+            if npx pm2 list | grep -q "movie-quotes-front"; then
+              npx pm2 restart movie-quotes-front
             else
-              pm2 start npm --name "movie-quotes-front" -- start
-              pm2 save
+              npx pm2 start npm --name "movie-quotes-front" -- start
+              npx pm2 save
             fi
+
+            echo "Deployment completed successfully!"
           EOF
