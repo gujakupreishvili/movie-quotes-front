@@ -15,10 +15,14 @@ export default function Parallax({ image, text, movie }: parallaxProps) {
       }}
     >
       <div className="flex items-center h-screen  bg-opacity-30 px-8">
-        <div className="h-px w-5 bg-white mr-4"></div>
-        <div>
-          <p className="text-white text-2xl font-light mb-2">{text}</p>
-          <p className="text-white text-sm opacity-75">{movie}</p>
+        <div className="flex items-start ">
+          <div className="h-px w-5 lg:w-10 bg-white mr-4 mt-4"></div>
+          <div className="flex flex-col gap-2 lg:gap-4">
+            <p className="text-white    font-family-montserrat font-bold text-xl lg:text-5xl w-[90%] lg:w-[60%]">
+              {text}
+            </p>
+            <p className=" opacity-75 text-lg font-family-montserrat font-bold text-gray300 lg:text-3xl">{movie}</p>
+          </div>
         </div>
       </div>
     </div>

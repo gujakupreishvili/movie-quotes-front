@@ -2,18 +2,21 @@ import landing1 from "@/assets/landing-01.jpg";
 import landing2 from "@/assets/landing-02.jpg";
 import landing3 from "@/assets/landing-03.jpg";
 import { Header, Parallax } from "@/components";
+import { Button } from "@/components/Button";
 
 export default function Home() {
   return (
     <div>
       <Header />
-      <div className=" bg-black h-[80vh] w-full flex flex-col items-center justify-center gap-4 ">
-        <p className="text-white text-xl">
+      <div className=" bg-[#08080D] h-[80vh] w-full flex flex-col items-center justify-center gap-4 ">
+        <p className="text-2xl lg:text-6xl font-family-montserrat font-bold text-cream text-center w-[85%] lg:w-[50%]">
           Find any quote in millions of movie lines
         </p>
-        <button className="bg-red-400 px-6 py-2 text-white rounded">
-          Get Started
-        </button>
+        <Button
+          className="bg-red px-4 h-9 pt-0.5 text-white rounded font-family-helvetica font-normal cursor-pointer lg:mt-5"
+          text="Get Started"
+          type="button"
+        />
       </div>
 
       <Parallax
