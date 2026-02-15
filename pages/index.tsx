@@ -1,8 +1,7 @@
 import landing1 from "@/assets/landing-01.jpg";
 import landing2 from "@/assets/landing-02.jpg";
 import landing3 from "@/assets/landing-03.jpg";
-import { Header, Parallax } from "@/components";
-import { Button } from "@/components/Button";
+import { GetStart, Header, Parallax } from "@/components";
 
 export default function Home() {
   return (
@@ -12,11 +11,7 @@ export default function Home() {
         <p className="text-2xl lg:text-6xl font-family-montserrat font-bold text-cream text-center w-[85%] lg:w-[50%]">
           Find any quote in millions of movie lines
         </p>
-        <Button
-          className="bg-red px-4 h-9 pt-0.5 text-white rounded font-family-helvetica font-normal cursor-pointer lg:mt-5"
-          text="Get Started"
-          type="button"
-        />
+        <GetStart />
       </div>
 
       <Parallax
