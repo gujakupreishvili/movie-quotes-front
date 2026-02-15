@@ -1,5 +1,6 @@
 import { useLogin } from "./useLoginForm";
 import { Button, CloseEyeIcon, Input } from "@/components";
+import Link from "next/link";
 
 export default function LoginForm() {
   const {
@@ -41,9 +42,9 @@ export default function LoginForm() {
             Remember me
           </p>
         </div>
-        <div className="text-base font-family-helvetica font-normal text-blue underline">
+        <Link href={"?modal=forgot" } className="text-base font-family-helvetica font-normal text-blue underline cursor-pointer">
           Forgot Password?
-        </div>
+        </Link>
       </div>
       <Button
         type="submit"
