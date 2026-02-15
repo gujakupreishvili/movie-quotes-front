@@ -15,8 +15,8 @@ export default function Input({
   return (
     <label className="flex flex-col gap-1 text-sm w-full">
       {label && (
-        <p className="text-gray700 text-sm font-family-inter font-normal">
-          {label}
+        <p className="text-white text-regular font-family-helvetica font-normal">
+          {label} <span className="text-red300">*</span>
         </p>
       )}
 
@@ -26,8 +26,8 @@ export default function Input({
           placeholder={placeholder}
           {...register}
           className={`w-full border ${
-            error ? "border-red300" : "border-gray300"
-          } rounded-[0.625rem] px-3 py-4 pr-10 ${className} focus:border-indigo focus:border-3 focus:outline-none placeholder:text-gray500 placeholder:font-family-inter placeholder:font-normal`}
+            error ? "border-red300" : "border-blue100"
+          } rounded-sm px-3 py-2 pr-10 ${className} focus:border-indigo focus:border-3 focus:outline-none placeholder:text-gray500 placeholder:font-family-inter placeholder:font-normal bg-gray300`}
         />
 
         {rightIcon &&

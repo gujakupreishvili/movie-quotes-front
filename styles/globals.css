@@ -21,8 +21,11 @@
   --font-family-montserrat: "Montserrat", sans-serif;
 
   --color-gray300: #d9d9d9;
-  --color-gray600:#6C757D;
+  --color-gray600: #6c757d;
   --color-cream: #ddccaa;
   --color-red: #e31221;
+  --color-red300: #dc3545;
   --color-darkPurple: #222030;
+  --color-blue: #0d6efd;
+  --color-blue100: #0d6efd40;
 }
