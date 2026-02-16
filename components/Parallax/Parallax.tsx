@@ -3,7 +3,7 @@ import { useParallax } from "./useParallax";
 
 export default function Parallax({ image, text, movie }: parallaxProps) {
   const isFixed = useParallax();
-  const imageSrc = typeof image === "string" ? image : image.src;
+
 
   return (
     <div
@@ -11,7 +11,7 @@ export default function Parallax({ image, text, movie }: parallaxProps) {
         isFixed ? "bg-fixed" : ""
       }`}
       style={{
-        backgroundImage: `url(${imageSrc})`,
+        backgroundImage: `url(${image?.src ?? image})`,
       }}
     >
       <div className="flex items-center h-screen  bg-opacity-30 px-8">
