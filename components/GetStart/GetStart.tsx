@@ -1,6 +1,7 @@
 import { Button } from "@/components";
 import { useGetStart } from "./useGetStart";
-import LoginModal from "@/modal/authModal/LoginModal";
+import AuthModal from "@/modal/authModal/AuthModal";
+
 
 export default function GetStart() {
   const { modalParam, handleGetStarted } = useGetStart();
@@ -13,7 +14,7 @@ export default function GetStart() {
         type="button"
         onClick={handleGetStarted}
       />
-      {modalParam && <LoginModal />}
+      {modalParam && <AuthModal />}
     </>
   );
 }
