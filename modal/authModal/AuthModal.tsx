@@ -5,6 +5,8 @@ import { ModalType } from "./type";
 import { GoogleButton } from "@/components";
 import ForgotPasswordModal from "./ForgotPasswordModal/ForgotPasswordModal";
 import ResetPasswordModal from "./ResetPasswordModal/ResetPasswordModal";
+import SignUpModal from "./SignUpModal/SignUpModal";
+import IsActivatedModal from "./IsActivatedModal/IsActivatedModal";
 
 export default function AuthModal() {
   const { modalParam } = useCheckModal();
@@ -28,6 +30,8 @@ export default function AuthModal() {
       )}
       {modalParam === ModalType.FORGOT && <ForgotPasswordModal />}
       {modalParam === ModalType.RESET && <ResetPasswordModal />}
+      {modalParam === ModalType.SIGNUP && <SignUpModal />}
+      {modalParam === ModalType.ISACTIVATED && <IsActivatedModal />}
     </Authlayout>
   );
 }
