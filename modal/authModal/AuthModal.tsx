@@ -2,10 +2,9 @@ import LoginForm from "@/components/Form/LoginForm/LoginForm";
 import Authlayout from "@/layout/authlayout/Authlayout";
 import { useCheckModal } from "./useCheckModal";
 import { ModalType } from "./type";
-import { ArrowLeftIcon, GoogleButton } from "@/components";
-import ForgotPasswordForm from "@/components/Form/ForgotPasswordForm/ForgotPasswordForm";
-import Link from "next/link";
+import { GoogleButton } from "@/components";
 import ForgotPasswordModal from "./ForgotPasswordModal/ForgotPasswordModal";
+import ResetPasswordModal from "./ResetPasswordModal/ResetPasswordModal";
 
 export default function AuthModal() {
   const { modalParam } = useCheckModal();
@@ -28,6 +27,7 @@ export default function AuthModal() {
         </>
       )}
       {modalParam === ModalType.FORGOT && <ForgotPasswordModal />}
+      {modalParam === ModalType.RESET && <ResetPasswordModal />}
     </Authlayout>
   );
 }
