@@ -40,7 +40,6 @@ export const useLogin = () => {
       ...data,
       remember_me: rememberMe,
     };
-    console.log('Final loginData:', loginData);
     loginMutation.mutate(loginData);
   };
 
