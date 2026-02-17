@@ -1,6 +1,3 @@
-// import type { resetPasswordSchema } from "@/utils/validation";
-// import type z from "zod";
-
 import {
   FieldErrors,
   UseFormHandleSubmit,

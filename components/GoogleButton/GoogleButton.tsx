@@ -1,8 +1,8 @@
 import { Button, GoogleIcon } from "@/components";
-import { googleProsp } from "./type";
 import { useGoogleLogin } from "./useGoogleLogin";
+import { googleProps } from "./type";
 
-export default function GoogleButton({ text }: googleProsp) {
+export default function GoogleButton({ text }: googleProps) {
   const { handleGoogleLogin } = useGoogleLogin();
 
   return (
