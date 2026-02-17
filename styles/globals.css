@@ -1,1 +1,31 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: url("/fonts/helvetica-neue/HelveticaNeueMedium.otf");
+}
+
+@font-face {
+  font-family: "Helvetica Neue LT GEO";
+  src: url("/fonts/helvetica-georgian/Helvetica Neue LT GEO 65 Medium.ttf");
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat/Montserrat-VariableFont_wght.ttf");
+}
+
+@theme {
+  --font-family-helvetica: "Helvetica Neue", sans-serif;
+  --font-family-helvetica-geo: "Helvetica Neue LT GEO", sans-serif;
+  --font-family-montserrat: "Montserrat", sans-serif;
+
+  --color-gray300: #d9d9d9;
+  --color-gray600: #6c757d;
+  --color-cream: #ddccaa;
+  --color-red: #e31221;
+  --color-red300: #dc3545;
+  --color-darkPurple: #222030;
+  --color-blue: #0d6efd;
+  --color-blue100: #0d6efd40;
+}
