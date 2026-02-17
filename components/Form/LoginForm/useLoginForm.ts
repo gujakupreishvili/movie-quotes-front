@@ -1,7 +1,6 @@
 "use client";
 import { useForm } from "react-hook-form";
 import type { AxiosError, AxiosResponse } from "axios";
-
 import { useState } from "react";
 import { TSLoginSchema } from "./type";
 import { loginSchema } from "@/utils/validation/loginValidationSchema";
@@ -12,8 +11,12 @@ import { ErrorType, LoginResponseType } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { ROUTES } from "@/config/routesConfig";
+import { useTranslation } from "next-i18next";
+import { loginTransalteType } from "@/types/loginTranslateType/loginTranslateType";
 
 export const useLogin = () => {
+  const { t } = useTranslation("auth");
+  const typedT = t as (key: keyof loginTransalteType) => string;
   const [rememberMe, setRememberMe] = useState(false);
   const router = useRouter();
 
@@ -57,5 +60,6 @@ export const useLogin = () => {
     error: loginMutation.error,
     rememberMe,
     setRememberMe,
+    typedT
   };
 };

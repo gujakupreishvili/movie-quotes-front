@@ -10,6 +10,7 @@ export default function LoginForm() {
     errors,
     rememberMe,
     setRememberMe,
+    typedT,
   } = useLogin();
   return (
     <form
@@ -18,16 +19,16 @@ export default function LoginForm() {
     >
       <Input
         register={register("login")}
-        label="Email"
-        placeholder="Example@gmail.com or username"
+        label={typedT("email")}
+        placeholder={typedT("emailPlaceholder")}
         type="text"
         error={errors.login}
       />
       <Input
         register={register("password")}
-        label="Create Password"
-        placeholder="must be 3 characters"
-        type="password"
+        label={typedT("passwordPlaceholder")}
+        placeholder={typedT("passwordPlaceholder")}
+        type={typedT("password")}
         rightIcon={CloseEyeIcon}
         error={errors.password}
       />
@@ -39,16 +40,19 @@ export default function LoginForm() {
             onChange={(e) => setRememberMe(e.target.checked)}
           />
           <p className="text-base text-white font-family-helvetica font-medium">
-            Remember me
+            {typedT("rememberMe")}
           </p>
         </div>
-        <Link href={"?modal=forgot" } className="text-base font-family-helvetica font-normal text-blue underline cursor-pointer">
-          Forgot Password?
+        <Link
+          href={"?modal=forgot"}
+          className="text-base font-family-helvetica font-normal text-blue underline cursor-pointer"
+        >
+          {typedT("forgotPassword")}
         </Link>
       </div>
       <Button
         type="submit"
-        text="Sig in"
+        text={typedT("signIn")}
         className="w-full bg-red text-white text-base font-family-helvetica font-medium py-1.5 rounded-xs"
       />
     </form>
