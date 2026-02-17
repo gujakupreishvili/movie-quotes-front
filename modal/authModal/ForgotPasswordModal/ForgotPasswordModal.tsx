@@ -16,7 +16,7 @@ export default function ForgotPasswordModal() {
             Forgot password?
           </h1>
           <p className="text-gray600 font-family-helvetica font-normal text-base mt-2 w-[85%] text-center">
-            Enter the email and we'll send an email with instructions to reset
+            Enter the email and we&apos;ll send an email with instructions to reset
             your password
           </p>
           <ForgotPasswordForm
