@@ -7,8 +7,12 @@ import { useForm } from "react-hook-form";
 import { TSforgotPasswordSchema } from "./type";
 import { forogotPasswordSchema } from "@/utils/validation/forgotPasswordValidationSchema";
 import { useState } from "react";
+import { useTranslation } from "next-i18next";
+import { forgotPasswordTranslateType } from "@/types/ForgotPasswordTranslateType/ForgotPasswordTranslateType";
 
 export const useForgotPassword = () => {
+  const { t } = useTranslation("auth");
+  const typedT = (key: keyof forgotPasswordTranslateType) => t(`ForgotPassword.${key}`)
   const [send, setSend] = useState(false)
 
   const {
@@ -39,6 +43,7 @@ export const useForgotPassword = () => {
     handleSubmit,
     errors,
     onSubmit,
-    send
+    send,
+    typedT
   };
 };

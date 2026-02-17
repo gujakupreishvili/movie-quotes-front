@@ -1,3 +1,4 @@
+import { forgotPasswordTranslateType } from "@/types/ForgotPasswordTranslateType/ForgotPasswordTranslateType";
 import { forogotPasswordSchema } from "@/utils/validation/forgotPasswordValidationSchema";
 import {
   FieldErrors,
@@ -13,4 +14,5 @@ export type forgotPasswordProps = {
   onSubmit: (data: TSforgotPasswordSchema) => void;
   register: UseFormRegister<TSforgotPasswordSchema>;
   errors: FieldErrors<TSforgotPasswordSchema>;
+  typedT: (key: keyof forgotPasswordTranslateType) => string;
 };
