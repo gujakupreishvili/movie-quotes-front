@@ -32,5 +32,5 @@ export default function Home() {
         movie="The Royal Tenenbaums,2001 "
       />
     </div>
-  );
+  )
 }
