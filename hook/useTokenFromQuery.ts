@@ -1,3 +1,4 @@
+import { STORAGE_KEYS } from "@/config/storageKeys";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
 
@@ -6,7 +7,7 @@ export const useTokenFromQuery = () => {
   const chekcToken = () => {
     const { token } = router.query;
     if (token) {
-      localStorage.setItem("token", token as string);
+      localStorage.setItem(STORAGE_KEYS.TOKEN, token as string);
       router.replace("/news-feed", undefined, { shallow: true });
     }
   };
