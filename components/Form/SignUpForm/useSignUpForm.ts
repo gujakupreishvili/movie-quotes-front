@@ -6,8 +6,12 @@ import { useForm } from "react-hook-form";
 import { TSsignUpSchema } from "./type";
 import { signUpSchema } from "@/utils/validation/signUpValidationSchemta";
 import { useState } from "react";
+import { useTranslation } from "next-i18next";
+import { signUpTranslateType } from "@/types/signUpTranslateType/signUpTranslateType";
 
 export const useSignUpForm = () => {
+  const { t } = useTranslation("auth");
+  const typedT = (key: keyof signUpTranslateType) => t(`SignUp.${key}`)
   const [send, setSend] = useState(false);
   const {
     register,
@@ -38,5 +42,6 @@ export const useSignUpForm = () => {
     errors,
     onSubmit,
     send,
+    typedT
   };
 };

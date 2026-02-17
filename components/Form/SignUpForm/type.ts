@@ -1,3 +1,4 @@
+import { signUpTranslateType } from "@/types/signUpTranslateType/signUpTranslateType";
 import { signUpSchema } from "@/utils/validation/signUpValidationSchemta";
 import {
   FieldErrors,
@@ -13,4 +14,5 @@ export type signUpProps = {
   onSubmit: (data: TSsignUpSchema) => void;
   register: UseFormRegister<TSsignUpSchema>;
   errors: FieldErrors<TSsignUpSchema>;
+  typedT: (key: keyof signUpTranslateType) => string;
 };
