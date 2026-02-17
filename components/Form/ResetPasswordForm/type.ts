@@ -1,3 +1,4 @@
+import { resetPasswordTranslateType } from "@/types/ResetPasswordTranslateType/ResetPasswordTranslateType";
 import {
   FieldErrors,
   UseFormHandleSubmit,
@@ -17,4 +18,5 @@ export type resetPasswordProps = {
   onSubmit: (data: TSresetPasswordSchema) => void;
   register: UseFormRegister<TSresetPasswordSchema>;
   errors: FieldErrors<TSresetPasswordSchema>;
+  typedT: (key: keyof resetPasswordTranslateType) => string;
 };

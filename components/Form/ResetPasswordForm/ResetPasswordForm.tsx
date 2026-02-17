@@ -6,6 +6,7 @@ export default function ResetPasswordForm({
   onSubmit,
   register,
   errors,
+  typedT
 }: resetPasswordProps) {
   return (
     <form
@@ -14,23 +15,23 @@ export default function ResetPasswordForm({
     >
       <Input
         register={register("password")}
-        label="New Password"
-        placeholder="At least 8 & max.15 lower case characters"
+        label={typedT("password")}
+        placeholder={typedT("passwordPlaceholder")}
         type="password"
         rightIcon={CloseEyeIcon}
         error={errors.password}
       />
       <Input
         register={register("confirmPassword")}
-        label="Confrim Password"
-        placeholder="repaet password"
+        label={typedT("confirm")}
+        placeholder={typedT("confirmPasswordPlaceholder")}
         type="password"
         rightIcon={CloseEyeIcon}
         error={errors.confirmPassword}
       />
       <Button
         type="submit"
-        text="Reset password"
+        text={typedT("resetPassword")}
         className="w-full bg-red text-white text-base font-family-helvetica font-medium py-1.5 rounded-xs"
       />
     </form>
