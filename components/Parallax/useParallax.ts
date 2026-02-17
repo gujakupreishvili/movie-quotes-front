@@ -6,8 +6,6 @@ export const useParallax = () => {
   const handleScroll = useCallback(() => {
     const heroHeight = window.innerHeight * 0.8;
     const scrolled = window.scrollY;
-    console.log(heroHeight,"herro")
-    console.log(scrolled,"scrolle")
 
     if (scrolled >= heroHeight) {
       setIsFixed(true);
