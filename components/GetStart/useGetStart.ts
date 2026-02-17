@@ -1,3 +1,4 @@
+import { ROUTES } from "@/config/routesConfig";
 import { isUserLoggedIn } from "@/hook/useIsUserLoggedIn";
 import { useRouter } from "next/router";
 
@@ -7,7 +8,7 @@ export const useGetStart = () => {
     const isLoggedIn = isUserLoggedIn();
 
     if (isLoggedIn) {
-      router.push("/dashboard");
+      router.push(ROUTES.NEWSFEED);
     } else {
       router.push({
         pathname: router.pathname,
