@@ -2,35 +2,38 @@ import landing1 from "@/assets/landing-01.jpg";
 import landing2 from "@/assets/landing-02.jpg";
 import landing3 from "@/assets/landing-03.jpg";
 import { GetStart, Header, Parallax } from "@/components";
+import { getTranslations } from "@/helper/getTranslations";
+import { useTranslation } from "next-i18next";
 
+export const getStaticProps = getTranslations(["landing",  "auth"]);
 export default function Home() {
+  const { t } = useTranslation("landing");
   return (
     <div>
       <Header />
-      <div className=" bg-[#08080D] h-[80vh] w-full flex flex-col items-center justify-center gap-4 ">
+      <div className="bg-[#08080D] h-[80vh] w-full flex flex-col items-center justify-center gap-4">
         <p className="text-2xl lg:text-6xl font-family-montserrat font-bold text-cream text-center w-[85%] lg:w-[50%]">
-          Find any quote in millions of movie lines
+          {t("greeting")}
         </p>
         <GetStart />
       </div>
-
       <Parallax
         image={landing1}
-        text="“You have to leave somethig behind to go forward”"
-        movie="Interstellar, 2014"
+        text={t("quote1")}
+        movie={t("author1")}
       />
 
       <Parallax
         image={landing2}
-        text=" “ I think we’re just gonna haveto be secretly in love with earch other and leave it that “"
-        movie="The Royal Tenenbaums,2001"
+        text={t("quote2")}
+        movie={t("author2")}
       />
 
       <Parallax
         image={landing3}
-        text=" “I think we’re just gonna hav to be secretly in love with earch other and leave it that “ "
-        movie="The Royal Tenenbaums,2001 "
+        text={t("quote3")}
+        movie={t("author3")}
       />
     </div>
-  )
+  );
 }
