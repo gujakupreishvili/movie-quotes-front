@@ -8,11 +8,13 @@ import { signUpSchema } from "@/utils/validation/signUpValidationSchemta";
 import { useState } from "react";
 import { useTranslation } from "next-i18next";
 import { signUpTranslateType } from "@/types/signUpTranslateType/signUpTranslateType";
+import { useRouter } from "next/router";
 
 export const useSignUpForm = () => {
   const { t } = useTranslation("auth");
-  const typedT = (key: keyof signUpTranslateType) => t(`SignUp.${key}`)
+  const typedT = (key: keyof signUpTranslateType) => t(`SignUp.${key}`);
   const [send, setSend] = useState(false);
+  const router = useRouter();
   const {
     register,
     handleSubmit,
@@ -22,7 +24,7 @@ export const useSignUpForm = () => {
     resolver: zodResolver(signUpSchema),
   });
   const SignUpMutation = useMutation({
-    mutationFn: signUpRequest,
+    mutationFn: (data: TSsignUpSchema) => signUpRequest(data, router.locale),
     onSuccess: () => {
       reset();
       setSend(true);
@@ -33,7 +35,6 @@ export const useSignUpForm = () => {
   });
   const onSubmit = (data: TSsignUpSchema) => {
     SignUpMutation.mutate(data);
-    console.log(data, "data");
   };
 
   return {
@@ -42,6 +43,6 @@ export const useSignUpForm = () => {
     errors,
     onSubmit,
     send,
-    typedT
+    typedT,
   };
 };
