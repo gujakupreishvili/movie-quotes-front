@@ -9,7 +9,7 @@ import { STORAGE_KEYS } from "@/config/storageKeys";
 import { useMutation } from "@tanstack/react-query";
 import { ErrorType, LoginResponseType } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router";
 import { ROUTES } from "@/config/routesConfig";
 import { useTranslation } from "next-i18next";
 import { loginTransalteType } from "@/types/loginTranslateType/loginTranslateType";
@@ -35,7 +35,7 @@ export const useLogin = () => {
       console.log(response, "response");
       reset();
       localStorage.setItem(STORAGE_KEYS.TOKEN, response.data.token);
-      router.push(ROUTES.NEWSFEED);
+      router.push(ROUTES.NEWSFEED, undefined, { locale: router.locale });
     },
     onError: (error: AxiosError<ErrorType>) => {
       console.log(error);
@@ -49,7 +49,6 @@ export const useLogin = () => {
     };
     loginMutation.mutate(loginData);
   };
-
   return {
     register,
     handleSubmit,
