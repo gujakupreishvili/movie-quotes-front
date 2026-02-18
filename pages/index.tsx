@@ -5,13 +5,13 @@ import { GetStart, Header, Parallax } from "@/components";
 import { getTranslations } from "@/helper/getTranslations";
 import { useTranslation } from "next-i18next";
 
-export const getStaticProps = getTranslations(["landing",  "auth"]);
+export const getStaticProps = getTranslations(["landing",  "auth", "header"]);
 export default function Home() {
   const { t } = useTranslation("landing");
   return (
     <div>
       <Header />
-      <div className="bg-[#08080D] h-[80vh] w-full flex flex-col items-center justify-center gap-4">
+      <div className="bg-darkgray h-[80vh] w-full flex flex-col items-center justify-center gap-4">
         <p className="text-2xl lg:text-6xl font-family-montserrat font-bold text-cream text-center w-[85%] lg:w-[50%]">
           {t("greeting")}
         </p>
