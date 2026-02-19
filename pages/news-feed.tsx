@@ -1,14 +1,20 @@
-import { Header } from "@/components";
+import { SearchMoviesQuotes, WriteNewQuote } from "@/components";
 import { getTranslations } from "@/helper/getTranslations";
 import { useTokenFromQuery } from "@/hook/useTokenFromQuery";
+import InnerPageLayout from "@/layout/innerPageLayout/InnerPageLayout";
+import { useState } from "react";
 
-export const getStaticProps = getTranslations(["header"]);
+export const getStaticProps = getTranslations(["header", "sidebar"]);
 export default function NewsFeed() {
   useTokenFromQuery();
   return (
-    <div>
-      <Header />
-      <p>News Feed</p>
-    </div>
+    <InnerPageLayout>
+       <div className="flex flex-col w-full max-w-235">
+        <div className="lg:w-[85%] max-w-222.5 flex items-center  gap-5">
+          <WriteNewQuote />
+          <SearchMoviesQuotes />
+        </div>
+       </div>
+    </InnerPageLayout>
   );
 }

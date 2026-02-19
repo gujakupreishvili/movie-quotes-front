@@ -9,5 +9,6 @@ export * from "./GoogleButton";
 export * from "./ChangeLanguage";
 export * from "./Bell";
 export * from "./Search";
-export * from "./Hamburger"
-
+export * from "./Hamburger";
+export * from "./WriteNewQuote";
+export * from "./SearchMoviesQuotes";
