@@ -10,3 +10,4 @@ export { default as SearchIcon } from "./SearchIcon";
 export { default as HamburgerIcon } from "./HamburgerIcon";
 export { default as HouseIcon } from "./HouseIcon";
 export { default as MoviesIcon } from "./MoviesIcon";
+export {default as  WriteIcon} from  "./WriteICon"
