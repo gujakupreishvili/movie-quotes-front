@@ -1,4 +1,3 @@
-"use client";
 import { useForm } from "react-hook-form";
 import type { AxiosError, AxiosResponse } from "axios";
 import { useState } from "react";
@@ -32,7 +31,6 @@ export const useLogin = () => {
   const loginMutation = useMutation({
     mutationFn: loginRequest,
     onSuccess: (response: AxiosResponse<LoginResponseType>) => {
-      console.log(response, "response");
       reset();
       localStorage.setItem(STORAGE_KEYS.TOKEN, response.data.token);
       router.push(ROUTES.NEWSFEED, undefined, { locale: router.locale });
