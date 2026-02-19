@@ -3,7 +3,8 @@ import { useHamburger } from "./useHamburger";
 import Link from "next/link";
 
 export default function Hamburger() {
-  const { checkModal, isModalOpen, typedT, modalRef } = useHamburger();
+  const { checkModal, isModalOpen, typedT, modalRef, isMoviesPage, isNewsFeed} =
+    useHamburger();
   return (
     <div className="lg:hidden ">
       <Button
@@ -28,15 +29,15 @@ export default function Hamburger() {
               </p>
             </div>
           </Link>
-          <Link href="" className="flex items-center gap-5">
-            <HouseIcon />
+          <Link href="news-feed" className="flex items-center gap-5">
+            <HouseIcon className={`w-6 h-6 ${isNewsFeed ? "text-red" : "text-white"}`}/>
             <h2 className="text-white font-family-helvetica font-medium text-xl">
               {typedT("newsFeed")}
             </h2>
           </Link>
 
-          <Link href="" className="flex items-center gap-5">
-            <MoviesIcon />
+          <Link href="movies" className="flex items-center gap-5">
+            <MoviesIcon    className={`w-6 h-6 ${isMoviesPage ? "text-red" : "text-white"}`} />
             <h2 className="text-white font-family-helvetica font-medium text-xl">
               {typedT("listMovies")}
             </h2>
