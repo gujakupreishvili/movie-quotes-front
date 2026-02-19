@@ -6,6 +6,7 @@ export default function ForgotPasswordForm({
   onSubmit,
   register,
   errors,
+  typedT,
 }: forgotPasswordProps) {
   return (
     <form
@@ -14,14 +15,14 @@ export default function ForgotPasswordForm({
     >
       <Input
         register={register("email")}
-        label="Email"
-        placeholder="Example@gmail.com"
+        label={typedT("email")}
+        placeholder={typedT("emailPlaceholder")}
         type="text"
         error={errors.email}
       />
       <Button
         type="submit"
-        text="Send instructions"
+        text={typedT("sendInstruction")}
         className="w-full bg-red text-white text-base font-family-helvetica font-medium py-1.5 rounded-xs"
       />
     </form>

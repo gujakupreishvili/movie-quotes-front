@@ -6,6 +6,7 @@ export default function SignUpForm({
   onSubmit,
   register,
   errors,
+  typedT
 }: signUpProps) {
   return (
     <form
@@ -14,37 +15,37 @@ export default function SignUpForm({
     >
       <Input
         register={register("name")}
-        label="Username"
-        placeholder="Your username"
+        label={typedT("userName")}
+        placeholder={typedT("userNamePlaceholder")}
         type="text"
         error={errors.name}
       />
       <Input
         register={register("email")}
-        label="Email"
-        placeholder="Example@gmail.com"
+        label={typedT('email')}
+        placeholder={typedT("emailPlaceholder")}
         type="email"
         error={errors.email}
       />
       <Input
         register={register("password")}
-        label="Create Password"
-        placeholder="At least 8 & max.15 lower case characters"
+        label={typedT("createPassword")}
+        placeholder={typedT("passwordPlaceholder")}
         type="password"
         rightIcon={CloseEyeIcon}
         error={errors.password}
       />
       <Input
         register={register("password_confirmation")}
-        label="Confirm password"
-        placeholder="Confirm password"
+        label={typedT("confirmPassword")}
+        placeholder={typedT("confirmPasswordPlaceholder")}
         type="password"
         rightIcon={CloseEyeIcon}
         error={errors.password_confirmation}
       />
       <Button
         type="submit"
-        text="Register"
+        text={typedT("register")}
         className="w-full bg-red text-white text-base font-family-helvetica font-medium py-1.5 rounded-xs"
       />
     </form>

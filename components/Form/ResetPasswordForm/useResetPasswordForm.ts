@@ -8,8 +8,12 @@ import { TSresetPasswordSchema } from "./type";
 import { resetPasswordSchema } from "@/utils/validation/resetPasswordValidationSchema";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { useTranslation } from "next-i18next";
+import { resetPasswordTranslateType } from "@/types/ResetPasswordTranslateType/ResetPasswordTranslateType";
 
 export const useResetPasswordForm = () => {
+  const { t } = useTranslation("auth");
+  const typedT = (key: keyof resetPasswordTranslateType) =>t(`ResetPassword.${key}`);
   const [send, setSend] = useState(false);
   const searchParams = useSearchParams();
 
@@ -51,5 +55,6 @@ export const useResetPasswordForm = () => {
     errors,
     onSubmit,
     send,
+    typedT,
   };
 };

@@ -7,9 +7,15 @@ import { useForm } from "react-hook-form";
 import { TSforgotPasswordSchema } from "./type";
 import { forogotPasswordSchema } from "@/utils/validation/forgotPasswordValidationSchema";
 import { useState } from "react";
+import { useTranslation } from "next-i18next";
+import { forgotPasswordTranslateType } from "@/types/ForgotPasswordTranslateType/ForgotPasswordTranslateType";
+import { useRouter } from "next/router";
 
 export const useForgotPassword = () => {
+  const { t } = useTranslation("auth");
+  const typedT = (key: keyof forgotPasswordTranslateType) => t(`ForgotPassword.${key}`)
   const [send, setSend] = useState(false)
+  const router = useRouter();
 
   const {
     register,
@@ -21,7 +27,7 @@ export const useForgotPassword = () => {
   });
 
   const ForgotPasswordMutation = useMutation({
-    mutationFn: forgotPasswordRequest,
+    mutationFn: (data: TSforgotPasswordSchema) => forgotPasswordRequest(data, router.locale),
     onSuccess: () => {
       reset();
       setSend(true)
@@ -39,6 +45,7 @@ export const useForgotPassword = () => {
     handleSubmit,
     errors,
     onSubmit,
-    send
+    send,
+    typedT
   };
 };

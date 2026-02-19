@@ -1,0 +1,20 @@
+export type signUpTranslateType = {
+  createAccount: string;
+  startYourJourney: string;
+  userName: string;
+  userNamePlaceholder: string;
+  email: string;
+  emailPlaceholder: string;
+  createPassword: string;
+  passwordPlaceholder: string;
+  confirmPassword: string;
+  confirmPasswordPlaceholder: string;
+  register: string;
+  signUpWithGoogle: string;
+  alreadyHaveAnAccount: string;
+  login: string;
+  thankyou: string;
+  checkEmail: string;
+  goToEmail: string;
+  accountActivated:string;
+};
