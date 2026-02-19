@@ -5,36 +5,37 @@ import Link from "next/link";
 import SuccessMessage from "./SuccessMessage";
 
 export default function SignUpModal() {
-  const { send, handleSubmit, onSubmit, register, errors } = useSignUpForm();
+  const { send, handleSubmit, onSubmit, register, errors,typedT } = useSignUpForm();
   return (
     <>
       {!send ? (
         <div className="flex flex-col justify-center items-center">
           <h1 className="text-white font-family-helvetica font-medium text-4xl">
-            Create an account
+            {typedT("createAccount")}
           </h1>
           <p className="text-gray600 font-family-helvetica font-normal text-base mt-2 w-[85%] text-center">
-            Start your journey!
+           {typedT("startYourJourney")}
           </p>
           <SignUpForm
             handleSubmit={handleSubmit}
             onSubmit={onSubmit}
             register={register}
             errors={errors}
+            typedT={typedT}
           />
-          <GoogleButton text="Sign up with Google" />
+          <GoogleButton text={typedT("signUpWithGoogle")} />
           <p className="text-gray600 font-normal font-family-helvetica text-base mt-6 ">
-            Already have an account?
+           {typedT("alreadyHaveAnAccount")}
             <Link
               href={"?modal=login"}
               className="text-blue underline cursor-pointer"
             >
-              Log in
+              {typedT("login")}
             </Link>
           </p>
         </div>
       ) : (
-        <SuccessMessage />
+        <SuccessMessage typedT={typedT} />
       )}
     </>
   );
