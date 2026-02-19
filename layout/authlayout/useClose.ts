@@ -20,8 +20,6 @@ export const useClose = () => {
       router.push(pathname);
     }
   };
-  console.log(pathname, "pathname")
-  console.log(router, "router")
   return {
     handleBackdropClick,
     modalRef
