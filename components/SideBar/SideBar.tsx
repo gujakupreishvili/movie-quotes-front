@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { HouseIcon, MoviesIcon } from "@/components";
-import { useTranslation } from "next-i18next";
-import { sideBarTranslateType } from "@/types/SideBarTranslateType/SideBarTranslateType";
+import { useSideBar } from "./useSideBar";
+import { useRouter } from "next/router";
+
 
 export default function SideBar() {
-  const { t } = useTranslation("sidebar");
-  const typedT = t as (key: keyof sideBarTranslateType) => string;
+  const {typedT, isNewsFeed, isMoviesPage} = useSideBar()
+
+
   return (
     <div className=" w-[30%]  h-screen px-11 hidden lg:flex flex-col gap-12  ">
       <Link href="/" className="flex gap-5 items-center">
@@ -19,15 +21,15 @@ export default function SideBar() {
           </p>
         </div>
       </Link>
-      <Link href="" className="flex items-center gap-5">
-        <HouseIcon />
+      <Link href="/news-feed" className="flex items-center gap-5">
+      <HouseIcon className={`w-6 h-6 ${isNewsFeed ? "text-red" : "text-white"}`}/>
         <h2 className="text-white font-family-helvetica font-medium text-xl">
           {typedT("newsFeed")}
         </h2>
       </Link>
 
-      <Link href="" className="flex items-center gap-5">
-        <MoviesIcon />
+      <Link href="/movies" className="flex items-center gap-5">
+        <MoviesIcon className={`w-6 h-6 ${isMoviesPage ? "text-red" : "text-white"}`} />
         <h2 className="text-white font-family-helvetica font-medium text-xl">
           {typedT("listMovies")}
         </h2>
