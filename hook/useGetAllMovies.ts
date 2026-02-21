@@ -4,15 +4,17 @@ import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { moviesTranslateType } from "@/types/MoviesTranslateType/moviesTranslateType";
+import { useOpenPopUp } from "./useOpenPopUp";
 
 export const useGetAllMovies = () => {
   const { t } = useTranslation("movies");
   const typedT = t as (key: keyof moviesTranslateType) => string;
+  const { isPopUp, handlePopUp} = useOpenPopUp()
   const router = useRouter();
   const locale = router.locale || "en";
   const { data, isLoading, error } = useQuery({
     queryKey: [QUERY.MOVIES, locale],
     queryFn: () => getMovies(locale),
   });
-  return { data, isLoading, error, typedT };
+  return { data, isLoading, error, typedT,isPopUp, handlePopUp };
 };
