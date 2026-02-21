@@ -1,7 +1,7 @@
 import { Button, PlusIcon, SearchIcon, UserMovie } from "@/components";
 import MovieForm from "@/components/Form/MovieForm/MovieForm";
 import { getTranslations } from "@/helper/getTranslations";
-import { useGetAllMovies } from "@/hook/useGetAllMovies";
+import { useGetAllMovies } from "@/hook/Movieshook/useGetAllMovies";
 import InnerPageLayout from "@/layout/innerPageLayout/InnerPageLayout";
 import InnerPagePopUpLayout from "@/layout/innerPagePopUpLayout/InnerPagePopUpLayout";
 
