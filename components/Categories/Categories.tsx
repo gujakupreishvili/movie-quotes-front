@@ -1,0 +1,64 @@
+import { useChooseCategoris } from "./useChooseCategories";
+import { categoriedataProps, categoriprops } from "./categoriesType";
+
+export default function Categories({ register }: categoriprops) {
+  const {
+    data,
+    isOpne,
+    handleCategoriesIsOpen,
+    pushCategories,
+    selectCategpries,
+    RemoveFromCategories,
+  } = useChooseCategoris(register);
+  return (
+    <>
+      <div
+        onClick={handleCategoriesIsOpen}
+        className="flex items-center justify-between border border-gray600 pr-2 py-1 relative"
+      >
+        {selectCategpries.length > 0 ? (
+          <div className="flex flex-row flex-wrap gap-2 px-3 py-1">
+            {selectCategpries.map((id) => {
+              const genre = data?.data?.genres.find(
+                (g: categoriedataProps) => g.id === id
+              );
+              return (
+                <div className="flex items-center justify-between bg-gray600 px-2 gap-2 rounded-sm">
+                  <p key={id} className="text-white">
+                    {genre?.name}
+                  </p>
+                  <p
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      RemoveFromCategories(id);
+                    }}
+                    className="text-white cursor-pointer "
+                  >
+                    x
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="text-white">Categories</p>
+        )}
+        {isOpne && (
+          <div className=" absolute bg-gray900 top-8.75 z-20 w-full p-3 ">
+            {data?.data?.genres.map((res: categoriedataProps) => (
+              <div
+                onClick={() => pushCategories(res.id)}
+                key={res.id}
+                className="flex flex-row flex-wrap"
+              >
+                <p className="text-white px-2 py-1 bg-slate rounde-lg cursor-pointer">
+                  {res.name}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
