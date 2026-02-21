@@ -10,5 +10,7 @@ export { default as SearchIcon } from "./SearchIcon";
 export { default as HamburgerIcon } from "./HamburgerIcon";
 export { default as HouseIcon } from "./HouseIcon";
 export { default as MoviesIcon } from "./MoviesIcon";
-export {default as  WriteIcon} from  "./WriteICon"
-export {default as PlusIcon} from "./PlusIcon"
+export { default as WriteIcon } from "./WriteICon";
+export { default as PlusIcon } from "./PlusIcon";
+export { default as CloseIcon } from "./CloseIcon";
+export { default as PhotoIcon } from "./PhotoIcon";
