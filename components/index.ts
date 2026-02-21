@@ -14,3 +14,4 @@ export * from "./WriteNewQuote";
 export * from "./SearchMoviesQuotes";
 export * from "./UserMovies";
 export * from "./UploadImg";
+export * from "./Categories"
