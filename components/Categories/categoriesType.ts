@@ -8,4 +8,5 @@ export type categoriedataProps ={
 export type  categoriprops ={
   register: UseFormRegisterReturn;
   typedT: (key: keyof moviesTranslateType) => string;
+  hasError?: boolean;
 }
