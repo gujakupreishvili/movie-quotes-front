@@ -1,6 +1,10 @@
 {
-  "listOfMovies":"ჩემი ფილმების სია",
+  "listOfMovies": "ჩემი ფილმების სია",
   "total": "ჯამში",
   "searchPlaceholder": "ძიება",
-  "addMovie": "ფილმის დამატება"
+  "addMovie": "ფილმის დამატება",
+  "popUpName": "ფილმის დამატება",
+  "genres": "ჟანრები",
+  "uploadImg": "სურათის ატვირთვა",
+  "chooseFile": "ფაილის არჩევა"
 }

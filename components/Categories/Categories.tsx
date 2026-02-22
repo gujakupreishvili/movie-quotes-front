@@ -1,7 +1,7 @@
 import { useChooseCategoris } from "./useChooseCategories";
 import { categoriedataProps, categoriprops } from "./categoriesType";
 
-export default function Categories({ register }: categoriprops) {
+export default function Categories({ register ,typedT }: categoriprops) {
   const {
     data,
     isOpne,
@@ -41,7 +41,7 @@ export default function Categories({ register }: categoriprops) {
             })}
           </div>
         ) : (
-          <p className="text-white px-3">Categories</p>
+          <p className="text-white px-3">{typedT("genres")}</p>
         )}
         {isOpne && (
           <div className=" absolute bg-gray900 top-8.75 z-20 w-full p-3 ">
