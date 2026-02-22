@@ -41,7 +41,7 @@ export default function Movies() {
         <UserMovie data={data} />
         {isPopUp && (
           <InnerPagePopUpLayout name="Add movie" onClose={handlePopUp}>
-            <MovieForm />
+            <MovieForm onClose={handlePopUp} />
           </InnerPagePopUpLayout>
         )}
       </div>

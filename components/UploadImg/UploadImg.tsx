@@ -1,14 +1,9 @@
 import { PhotoIcon } from "@/components";
-import { useRef, useState } from "react";
-import { UseFormRegisterReturn } from "react-hook-form";
 import { useUploadImg } from "./useUploadImg";
+import { uploadImgProps } from "./uploadImgType";
 
-interface UploadImgProps {
-  register?: UseFormRegisterReturn;
-}
-
-export default function UploadImg({ register }: UploadImgProps) {
-  const {preview, handleChange, handleRemove, inputRef } = useUploadImg(register)
+export default function UploadImg({ register }: uploadImgProps) {
+  const {preview, handleChange,  inputRef } = useUploadImg({register})
 
   return (
     <div className={`flex items-center justify-between border border-gray600 pl-4 pr-2 ${preview && "h-22"} h-17.5`}>

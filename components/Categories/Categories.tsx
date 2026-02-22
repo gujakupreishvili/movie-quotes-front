@@ -41,7 +41,7 @@ export default function Categories({ register }: categoriprops) {
             })}
           </div>
         ) : (
-          <p className="text-white">Categories</p>
+          <p className="text-white px-3">Categories</p>
         )}
         {isOpne && (
           <div className=" absolute bg-gray900 top-8.75 z-20 w-full p-3 ">
