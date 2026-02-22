@@ -1,8 +1,9 @@
 import { Button, Categories, Input, UploadImg } from "@/components";
 import { useCreateMovie } from "@/hook/Movieshook/useCreateMovie";
+import { MoviesProps } from "./type";
 
-export default function MovieForm() {
-  const { register, handleSubmit, errors, onSubmit} = useCreateMovie();
+export default function MovieForm({onClose}: MoviesProps) {
+  const { register, handleSubmit, errors, onSubmit} = useCreateMovie({onClose});
 
   return (
     <form
@@ -38,7 +39,7 @@ export default function MovieForm() {
         <p className="text-red text-sm">{errors.title.ka.message}</p>
       )}
       <Categories register={register("genres")} />
-      
+
       <div className="flex items-center justify-between border border-gray600 pr-2">
         <Input
           type="text"

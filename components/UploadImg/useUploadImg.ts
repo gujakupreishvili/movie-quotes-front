@@ -1,9 +1,10 @@
 import { useRef, useState } from "react";
+import { UseFormRegisterReturn } from "react-hook-form";
+import { uploadImgProps } from "./uploadImgType";
 
-export const useUploadImg = (register: any) => {
+export const useUploadImg = ({ register }: uploadImgProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<string | null>(null);
-
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -24,5 +25,5 @@ export const useUploadImg = (register: any) => {
     handleChange,
     handleRemove,
     preview,
-  }
-}
+  };
+};
