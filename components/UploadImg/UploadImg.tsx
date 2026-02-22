@@ -2,18 +2,26 @@ import { PhotoIcon } from "@/components";
 import { useUploadImg } from "./useUploadImg";
 import { uploadImgProps } from "./uploadImgType";
 
-export default function UploadImg({ register }: uploadImgProps) {
-  const {preview, handleChange,  inputRef } = useUploadImg({register})
+export default function UploadImg({ register, typedT }: uploadImgProps) {
+  const { preview, handleChange, inputRef } = useUploadImg({ register });
 
   return (
-    <div className={`flex items-center justify-between border border-gray600 pl-4 pr-2 ${preview && "h-22"} h-17.5`}>
+    <div
+      className={`flex items-center justify-between border border-gray600 pl-4 pr-2 ${
+        preview && "h-22"
+      } h-17.5`}
+    >
       <div className="flex items-center gap-3 w-[50%]">
         {preview ? (
-          <img src={preview} alt="preview" className="h-20 w-full  rounded object-fill" />
+          <img
+            src={preview}
+            alt="preview"
+            className="h-20 w-full  rounded object-fill"
+          />
         ) : (
           <>
-          <PhotoIcon />
-          <p className="text-white">Upload image</p>
+            <PhotoIcon />
+            <p className="text-white">{typedT?.("uploadImg")}</p>
           </>
         )}
       </div>
@@ -23,7 +31,7 @@ export default function UploadImg({ register }: uploadImgProps) {
           onClick={() => inputRef.current?.click()}
           className="bg-[#9747FF66] px-3 py-1 text-white"
         >
-          Choose file
+         {typedT?.("chooseFile")}
         </button>
       </div>
       <input

@@ -2,5 +2,10 @@
   "listOfMovies":"My list of movies",
   "total":"Total",
   "searchPlaceholder":"Search",
-  "addMovie":"Add movie"
+  "addMovie":"Add movie",
+  "popUpName": "Add movie",
+  "genres": "Genres",
+  "uploadImg":"Upload image",
+  "chooseFile":"Choose file"
+
 }
