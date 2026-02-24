@@ -1,4 +1,5 @@
 export const QUERY = {
   MOVIES: "movies",
-  CATEGORIES: 'categories'
+  CATEGORIES: 'categories',
+  NEWSFEED_SHOW_QUERY_KEY : "newsFeed",
 }
