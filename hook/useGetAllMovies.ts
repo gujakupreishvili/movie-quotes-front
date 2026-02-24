@@ -3,11 +3,12 @@ import { getMovies } from "@/services/moviesRequest";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
-import { moviesTranslateType } from "@/types/MoviesTranslateType/moviesTranslateType";
+import { MoviesTranslateType } from "@/types/MoviesTranslateType/type";
+
 
 export const useGetAllMovies = () => {
   const { t } = useTranslation("movies");
-  const typedT = t as (key: keyof moviesTranslateType) => string;
+  const typedT = t as (key: keyof MoviesTranslateType) => string;
   const router = useRouter();
   const locale = router.locale || "en";
   const { data, isLoading, error } = useQuery({

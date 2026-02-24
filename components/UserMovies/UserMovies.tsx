@@ -1,7 +1,6 @@
 import { userMovieProps, UserMoviesProps } from "./userMoviesType";
 
 export default function UserMovies({data}: UserMoviesProps) {
-  console.log(data,"დატააა")
   return (
     <div className="flex flex-wrap mt-10">
       {data?.data?.movies?.map((res: userMovieProps) => (
