@@ -13,7 +13,7 @@ export const useGetAllMovies = () => {
   const router = useRouter();
   const locale = router.locale || "en";
   const { data, isLoading, error } = useQuery({
-    queryKey: [QUERY.MOVIES, locale],
+    queryKey: [QUERY.MOVIES_SHOW_QUERY_KEY, locale],
     queryFn: () => getMovies(locale),
   });
   return { data, isLoading, error, typedT, isPopUp, handlePopUp };

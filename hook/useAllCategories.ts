@@ -7,7 +7,7 @@ export const useAllCategories = () => {
   const router = useRouter();
   const locale = router.locale || "en";
   const {data, isLoading, error}  = useQuery({
-    queryKey: [QUERY.CATEGORIES, locale],
+    queryKey: [QUERY.CATEGORIES_SHOW_QUERY_KEY, locale],
     queryFn: () => getCategories(locale),
   })
   return {data, isLoading, error}
