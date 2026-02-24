@@ -1,4 +1,4 @@
-export type moviesTranslateType = {
+export type MoviesTranslateType = {
   listOfMovies: string;
   total: string;
   searchPlaceholder: string;
