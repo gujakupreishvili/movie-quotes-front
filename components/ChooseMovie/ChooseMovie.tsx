@@ -7,7 +7,6 @@ import { TSQuoteSchema } from "../Form/QuoteForm/type";
 
 export default function ChooseMovie({ register }: ChooseMovieProps) {
   const { openMovie, toggleOpenMovie, data, selectedMovie, handleSelectMovie } =useChooseMovie({register})
-  console.log(selectedMovie?.id)
   return (
     <div className="flex flex-col">
       <div
