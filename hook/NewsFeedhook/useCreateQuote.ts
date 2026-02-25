@@ -7,10 +7,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "next-i18next";
+import { WriteQuoteTranslations } from "@/types/WriteQuoteTranslateType/type";
 
 export const useCreateQuote = ({ onClose }: Close) => {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const { t } = useTranslation("createQuote");
+  const typedT = t as (key: keyof WriteQuoteTranslations) => string;
 
   const {
     register,
@@ -45,5 +49,6 @@ export const useCreateQuote = ({ onClose }: Close) => {
     handleSubmit,
     errors,
     onSubmit,
+    typedT,
   };
 };

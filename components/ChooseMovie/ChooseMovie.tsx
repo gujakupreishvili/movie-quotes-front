@@ -3,10 +3,9 @@ import { useChooseMovie } from "./useChooseMovie";
 import { userMovieProps } from "@/components/UserMovies/userMoviesType";
 import { ChooseMovieProps } from "./type";
 
-
-
-export default function ChooseMovie({ register }: ChooseMovieProps) {
-  const { openMovie, toggleOpenMovie, data, selectedMovie, handleSelectMovie } =useChooseMovie({register})
+export default function ChooseMovie({ register, typedT }: ChooseMovieProps) {
+  const { openMovie, toggleOpenMovie, data, selectedMovie, handleSelectMovie } =
+    useChooseMovie({ register });
   return (
     <div className="flex flex-col">
       <div
@@ -16,7 +15,7 @@ export default function ChooseMovie({ register }: ChooseMovieProps) {
         <div className="flex items-center gap-4">
           <MoviesIcon className="text-white w-6 h-6" />
           <p className="text-white">
-            {selectedMovie ? selectedMovie.title : "ChooseMovie"}
+            {selectedMovie ? selectedMovie.title : typedT?.("chooseMovie")}
           </p>
         </div>
         <ArrwoDown

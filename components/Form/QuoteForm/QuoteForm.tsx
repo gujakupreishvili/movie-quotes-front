@@ -4,7 +4,7 @@ import { Button, ChooseMovie, UploadImg } from "@/components";
 
 
 export default function QuoteForm({ onClose }: Close) {
-  const { register, handleSubmit, errors, onSubmit } = useCreateQuote({
+  const { register, handleSubmit, errors, onSubmit, typedT } = useCreateQuote({
     onClose,
   });
   return (
@@ -46,13 +46,14 @@ export default function QuoteForm({ onClose }: Close) {
       <UploadImg
         register={register("quote_image")}
         hasError={!!errors.quote_image}
+        typedT={typedT}
       />
       {errors.quote_image && (
         <p className="text-red300 text-sm -mt-4">
           {errors.quote_image.message as string}
         </p>
       )}
-      <ChooseMovie register={register('movie_id')} />
+      <ChooseMovie register={register('movie_id')} typedT={typedT} />
       {errors.movie_id && (
         <p className="text-red300 text-sm -mt-4">
           {errors.movie_id.message as string}
@@ -60,7 +61,7 @@ export default function QuoteForm({ onClose }: Close) {
       )}
 
       <Button
-        text="Add quote"
+        text={typedT("post")}
         type="submit"
         className="bg-red text-white font-family-helvetica text-xl rounded-sm mb-10 py-2 flex items-center justify-center"
       />
