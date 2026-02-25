@@ -2,7 +2,7 @@ import { ArrwoDown, MoviesIcon } from "@/components";
 import { useChooseMovie } from "./useChooseMovie";
 import { userMovieProps } from "@/components/UserMovies/userMoviesType";
 import { ChooseMovieProps } from "./type";
-import { TSQuoteSchema } from "../Form/QuoteForm/type";
+
 
 
 export default function ChooseMovie({ register }: ChooseMovieProps) {
