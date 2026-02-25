@@ -16,3 +16,5 @@ export * from "./UserMovies";
 export * from "./UploadImg";
 export * from "./Categories"
 export * from "./GetNewsFeed"
+export * from "./ChooseMovie"
+
