@@ -14,7 +14,8 @@ export * from "./WriteNewQuote";
 export * from "./SearchMoviesQuotes";
 export * from "./UserMovies";
 export * from "./UploadImg";
-export * from "./Categories"
-export * from "./GetNewsFeed"
-export * from "./ChooseMovie"
-
+export * from "./Categories";
+export * from "./GetNewsFeed";
+export * from "./ChooseMovie";
+export * from "./ProfileMobile";
+export * from "./ProfileDesktop";
