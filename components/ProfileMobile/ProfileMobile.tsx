@@ -4,7 +4,7 @@ import { useGetUserInfo } from "@/hook/UserHook/useGetUserInfo";
 import Link from "next/link";
 
 export default function ProfileMobile() {
-  const { data } = useGetUserInfo();
+  const { data, loginWithGoogle } = useGetUserInfo();
   return (
     <div className="lg:hidden flex flex-col w-full">
       <Link href={ROUTES.NEWSFEED} className="mx-4 mb-8">
@@ -16,33 +16,59 @@ export default function ProfileMobile() {
           alt="profile img"
           className="w-47 h-47 rounded-[97px]"
         />
-        <p className="text-white text-xl font-family-helvetica font-medium pt-2 pb-15">
-          Upload new photo
-        </p>
+        {!loginWithGoogle && (
+          <p className="text-white text-xl font-family-helvetica font-medium pt-2 pb-15">
+            Upload new photo
+          </p>
+        )}
         <div className="flex flex-col gap-8 w-full">
-        <div className="flex flex-col w-full">
-          <p className="text-white text-base font-family-helvetica font-normal">Username</p>
-          <div className="flex items-center justify-between pb-4 border-b border-gray600 pt-2">
-            <p className="text-white text-lg font-family-helvetica font-normal">{data?.data.name}</p>
-            <p className="text-gray500 font-family-helvetica font-normal">Edit</p>
+          <div className="flex flex-col w-full">
+            <p className="text-white text-base font-family-helvetica font-normal">
+              Username
+            </p>
+            <div className="flex items-center justify-between pb-4 border-b border-gray600 pt-2">
+              <p className="text-white text-lg font-family-helvetica font-normal">
+                {data?.data.name}
+              </p>
+              {!loginWithGoogle && (
+                <p className="text-gray500 font-family-helvetica font-normal">
+                  Edit
+                </p>
+              )}
+            </div>
           </div>
-        </div>
 
-        <div className="flex flex-col w-full">
-          <p className="text-white text-base font-family-helvetica font-normal">Email</p>
-          <div className="flex items-center justify-between pb-4 border-b border-gray600 pt-2">
-            <p className="text-white text-lg font-family-helvetica font-normal">{data?.data.email}</p>
-            <p className="text-gray500 font-family-helvetica font-normal">Edit</p>
+          <div className="flex flex-col w-full">
+            <p className="text-white text-base font-family-helvetica font-normal">
+              Email
+            </p>
+            <div className="flex items-center justify-between pb-4 border-b border-gray600 pt-2">
+              <p className="text-white text-lg font-family-helvetica font-normal">
+                {data?.data.email}
+              </p>
+              {!loginWithGoogle && (
+                <p className="text-gray500 font-family-helvetica font-normal">
+                  Edit
+                </p>
+              )}
+            </div>
           </div>
-        </div>
 
-        <div className="flex flex-col w-full mb-10">
-          <p className="text-white text-base font-family-helvetica font-normal">Password</p>
-          <div className="flex items-center justify-between pb-4 border-b border-gray600 pt-2">
-            <p className="text-white text-lg font-family-helvetica font-normal">••••••••••••</p>
-            <p className="text-gray500 font-family-helvetica font-normal">Edit</p>
+          <div className="flex flex-col w-full mb-10">
+            <p className="text-white text-base font-family-helvetica font-normal">
+              Password
+            </p>
+            <div className="flex items-center justify-between pb-4 border-b border-gray600 pt-2">
+              <p className="text-white text-lg font-family-helvetica font-normal">
+                ••••••••••••
+              </p>
+              {!loginWithGoogle && (
+                <p className="text-gray500 font-family-helvetica font-normal">
+                  Edit
+                </p>
+              )}
+            </div>
           </div>
-        </div>
         </div>
       </div>
     </div>

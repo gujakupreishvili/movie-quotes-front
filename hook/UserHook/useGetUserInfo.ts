@@ -9,5 +9,6 @@ export const useGetUserInfo = () => {
     queryKey: [GETUSERINFO_SHOW_QUERY_KEY],
     queryFn: () => getUserInfo(),
   });
-  return { data };
+  const loginWithGoogle = !!data?.data.google_id;
+  return { data , loginWithGoogle};
 };
