@@ -1,6 +1,7 @@
 import { Button, HamburgerIcon, HouseIcon, MoviesIcon } from "@/components";
 import { useHamburger } from "./useHamburger";
 import Link from "next/link";
+import { ROUTES } from "@/config/routesConfig";
 
 export default function Hamburger() {
   const { checkModal, isModalOpen, typedT, modalRef, isMoviesPage, isNewsFeed} =
@@ -18,7 +19,7 @@ export default function Hamburger() {
           ref={modalRef}
           className="absolute w-[90%] max-w-95.5 bg-slate h-[75vh] top-0 z-50 left-0 px-11 pt-10 flex flex-col gap-12 "
         >
-          <Link href="/" className="flex gap-5 items-center">
+          <Link href={ROUTES.PROFILE} className="flex gap-5 items-center">
             <div className="h-10 w-10 rounded-3xl bg-white">img</div>
             <div className="flex flex-col">
               <p className="text-xl font-family-helvetica font-normal text-white">
