@@ -2,7 +2,7 @@ import { WriteIcon } from "@/components";
 import { useOpenPopUp } from "@/hook/useOpenPopUp";
 import InnerPagePopUpLayout from "@/layout/innerPagePopUpLayout/InnerPagePopUpLayout";
 
-import QuoteForm from "../Form/QuoteForm/QuoteForm";
+import QuoteForm from "@/components/Form/QuoteForm/QuoteForm";
 
 export default function WriteNewQuote() {
   const { isPopUp, handlePopUp } = useOpenPopUp();
