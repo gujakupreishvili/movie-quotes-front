@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
 import { sideBarTranslateType } from "@/types/SideBarTranslateType/SideBarTranslateType";
+import { useCheckRoute } from "@/hook/useCheckRoute";
 
 export const useHamburger = () => {
   const { t } = useTranslation("sidebar");
   const typedT = t as (key: keyof sideBarTranslateType) => string;
+  const { isNewsFeed, isMoviesPage } = useCheckRoute();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -16,7 +18,10 @@ export const useHamburger = () => {
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
+      if (
+        modalRef.current &&
+        !modalRef.current.contains(event.target as Node)
+      ) {
         setIsModalOpen(false);
       }
     };
@@ -35,5 +40,7 @@ export const useHamburger = () => {
     isModalOpen,
     checkModal,
     modalRef,
+    isMoviesPage,
+    isNewsFeed,
   };
 };
