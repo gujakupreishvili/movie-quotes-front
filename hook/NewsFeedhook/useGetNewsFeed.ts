@@ -1,4 +1,4 @@
-import { QUERY } from "@/config/queryKeyConfig";
+import { NEWSFEED_SHOW_QUERY_KEY } from "@/config/queryKeyConfig";
 import { getNewsFeed } from "@/services/getNewsFeed";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/router";
@@ -8,7 +8,7 @@ export const useGetNewsFeed = () => {
   const locale = router.locale || "en";
 
   const {data, isLoading, error} = useQuery({
-    queryKey: [QUERY.NEWSFEED_SHOW_QUERY_KEY, locale],
+    queryKey: [NEWSFEED_SHOW_QUERY_KEY, locale],
     queryFn: () => getNewsFeed(locale),
   })
  return {data, isLoading, error};
