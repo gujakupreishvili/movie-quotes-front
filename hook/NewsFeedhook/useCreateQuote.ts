@@ -1,5 +1,5 @@
 import { Close, TSQuoteSchema } from "@/components/Form/QuoteForm/type";
-import { QUERY } from "@/config/queryKeyConfig";
+
 import { createQuoteRequest } from "@/services/createQuoteRequest";
 import { ErrorType } from "@/types";
 import { quoteValidationSchema } from "@/utils/validation/quoteValidationSchema";
@@ -9,6 +9,7 @@ import { useRouter } from "next/router";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "next-i18next";
 import { WriteQuoteTranslations } from "@/types/WriteQuoteTranslateType/type";
+import { NEWSFEED_SHOW_QUERY_KEY } from "@/config/queryKeyConfig";
 
 export const useCreateQuote = ({ onClose }: Close) => {
   const router = useRouter();
@@ -31,7 +32,7 @@ export const useCreateQuote = ({ onClose }: Close) => {
     onSuccess: () => {
       reset();
       queryClient.invalidateQueries({
-        queryKey: [QUERY.NEWSFEED_SHOW_QUERY_KEY],
+        queryKey: [NEWSFEED_SHOW_QUERY_KEY],
       });
       onClose?.();
     },
