@@ -1,12 +1,6 @@
 import { Button } from "@/components";
 import { useUpdateUserInfo } from "@/hook/UserHook/useUpdateUserInfo";
-
-
-interface UpdateUserInputProps {
-  lable: string;
-  field: 'name' | 'email' | 'password';
-  onCancel: () => void;
-}
+import { UpdateUserInputProps } from "./type";
 
 export default function UpdateUserInput({ lable, field, onCancel }: UpdateUserInputProps) {
   const { register, handleSubmit, onSubmit, isPending } = useUpdateUserInfo(onCancel);
