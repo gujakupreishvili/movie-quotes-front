@@ -1,12 +1,16 @@
-import { ArrowLeftIcon } from "@/components";
+import { ArrowLeftIcon, UpdateUserInput } from "@/components";
 import { ROUTES } from "@/config/routesConfig";
 import { useGetUserInfo } from "@/hook/UserHook/useGetUserInfo";
 import Link from "next/link";
-import UpdateUserInput from "../UpdateUserInput/UpdateUserInput";
 
 export default function ProfileMobile() {
-  const { data, loginWithGoogle, activeEdit, handleSetActiveEdit, handleCancelEdit } =
-    useGetUserInfo();
+  const {
+    data,
+    loginWithGoogle,
+    activeEdit,
+    handleSetActiveEdit,
+    handleCancelEdit,
+  } = useGetUserInfo();
 
   return (
     <div className="lg:hidden flex flex-col w-full">
@@ -16,11 +20,19 @@ export default function ProfileMobile() {
       {activeEdit ? (
         <UpdateUserInput
           lable={
-            activeEdit === 'username' ? 'Enter new User Name' :
-            activeEdit === 'email' ? 'Enter new Email' :
-            'Enter new Password'
+            activeEdit === "username"
+              ? "Enter new User Name"
+              : activeEdit === "email"
+              ? "Enter new Email"
+              : "Enter new Password"
           }
-          field={activeEdit === 'username' ? 'name' : activeEdit === 'email' ? 'email' : 'password'}
+          field={
+            activeEdit === "username"
+              ? "name"
+              : activeEdit === "email"
+              ? "email"
+              : "password"
+          }
           onCancel={handleCancelEdit}
         />
       ) : (
@@ -46,7 +58,7 @@ export default function ProfileMobile() {
                 </p>
                 {!loginWithGoogle && (
                   <p
-                    onClick={() => handleSetActiveEdit('username')}
+                    onClick={() => handleSetActiveEdit("username")}
                     className="text-gray500 font-family-helvetica font-normal"
                   >
                     Edit
@@ -65,7 +77,7 @@ export default function ProfileMobile() {
                 </p>
                 {!loginWithGoogle && (
                   <p
-                    onClick={() => handleSetActiveEdit('email')}
+                    onClick={() => handleSetActiveEdit("email")}
                     className="text-gray500 font-family-helvetica font-normal"
                   >
                     Edit
@@ -84,7 +96,7 @@ export default function ProfileMobile() {
                 </p>
                 {!loginWithGoogle && (
                   <p
-                    onClick={() => handleSetActiveEdit('password')}
+                    onClick={() => handleSetActiveEdit("password")}
                     className="text-gray500 font-family-helvetica font-normal"
                   >
                     Edit
