@@ -6,7 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { useForm } from "react-hook-form";
-import { QUERY } from "@/config/queryKeyConfig";
+import { MOVIES_SHOW_QUERY_KEY } from "@/config/queryKeyConfig";
+
 
 export const useCreateMovie = ({onClose}: MoviesProps) => {
   const router = useRouter();
@@ -26,7 +27,7 @@ export const useCreateMovie = ({onClose}: MoviesProps) => {
 
     onSuccess: () => {
       reset();
-      queryClient.invalidateQueries({ queryKey: [QUERY.MOVIES] });
+      queryClient.invalidateQueries({ queryKey: [MOVIES_SHOW_QUERY_KEY] });
       onClose?.();
     },
 
