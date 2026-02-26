@@ -11,4 +11,3 @@ export { default as HamburgerIcon } from "./HamburgerIcon";
 export { default as HouseIcon } from "./HouseIcon";
 export { default as MoviesIcon } from "./MoviesIcon";
 export {default as  WriteIcon} from  "./WriteICon"
-export {default as PlusIcon} from "./PlusIcon"

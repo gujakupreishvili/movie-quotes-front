@@ -1,1 +1,0 @@
-export {default as UserMovie} from "./UserMovies"

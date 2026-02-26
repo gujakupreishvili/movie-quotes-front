@@ -12,4 +12,3 @@ export * from "./Search";
 export * from "./Hamburger";
 export * from "./WriteNewQuote";
 export * from "./SearchMoviesQuotes";
-export * from "./UserMovies"
