@@ -1,19 +1,21 @@
 import { Button, PlusIcon, SearchIcon, UserMovie } from "@/components";
 import { getTranslations } from "@/helper/getTranslations";
+import { useGetAllMovies } from "@/hook/useGetAllMovies";
 import InnerPageLayout from "@/layout/innerPageLayout/InnerPageLayout";
 
-export const getStaticProps = getTranslations(["header", "sidebar"]);
+export const getStaticProps = getTranslations(["header", "sidebar", "movies"]);
 export default function Movies() {
+  const { data, typedT } = useGetAllMovies();
   return (
     <InnerPageLayout>
       <div className="flex flex-col w-full max-w-225 px-5">
         <div className="flex items-start justify-between w-full">
-          <div className="flex flex-col">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:gap-2">
             <h3 className="text-white font-family-helvetica text-2xl font-medium">
-              My list of movies{" "}
+             {typedT("listOfMovies")}
             </h3>
             <p className="text-base font-family-helvetica font-normal text-white">
-              total(25)
+              ({typedT("total")} 25)
             </p>
           </div>
           <div className="flex items-center gap-4">
@@ -21,19 +23,19 @@ export default function Movies() {
               <SearchIcon className="h-5 w-5" />
               <input
                 type="text"
-                placeholder="Search"
+                placeholder={typedT("searchPlaceholder")}
                 className="w-15.75 focus:w-60 placeholder:text-gray300 outline-none transition-all duration-300 focus:border-b focus:border-gray600 text-white"
               />
             </div>
             <Button
               type="button"
               icon={PlusIcon}
-              text="Add movie"
+              text={typedT("addMovie")}
               className="flex items-center gap-2 bg-red h-10 rounded-sm px-4 text-white font-family-helvetica font-normal"
             />
           </div>
         </div>
-        <UserMovie />
+        <UserMovie data={data} />
       </div>
     </InnerPageLayout>
   );
