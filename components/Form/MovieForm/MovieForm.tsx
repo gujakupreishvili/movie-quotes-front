@@ -3,7 +3,7 @@ import { useCreateMovie } from "@/hook/Movieshook/useCreateMovie";
 import { MoviesProps } from "./type";
 
 export default function MovieForm({onClose}: MoviesProps) {
-  const { register, handleSubmit, errors, onSubmit} = useCreateMovie({onClose});
+  const { register, handleSubmit, errors, onSubmit, typedT} = useCreateMovie({onClose});
 
   return (
     <form
@@ -38,7 +38,7 @@ export default function MovieForm({onClose}: MoviesProps) {
       {errors.title?.ka && (
         <p className="text-red text-sm">{errors.title.ka.message}</p>
       )}
-      <Categories register={register("genres")} />
+      <Categories register={register("genres")} typedT={typedT} />
 
       <div className="flex items-center justify-between border border-gray600 pr-2">
         <Input
@@ -105,7 +105,7 @@ export default function MovieForm({onClose}: MoviesProps) {
       {errors.description?.ka && (
         <p className="text-red text-sm">{errors.description.ka.message}</p>
       )}
-      <UploadImg register={register("poster")} />
+      <UploadImg register={register("poster")} typedT={typedT} />
       {errors.poster && (
         <p className="text-red text-sm">{errors.poster.message as string}</p>
       )}
@@ -113,7 +113,7 @@ export default function MovieForm({onClose}: MoviesProps) {
       <Button
         type="submit"
         className="bg-red text-white font-family-helvetica text-xl rounded-sm mb-10 py-2 flex items-center justify-center"
-        text="Add movie"
+        text={typedT("addMovie")}
       />
     </form>
   );

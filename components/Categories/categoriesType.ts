@@ -1,3 +1,4 @@
+import { moviesTranslateType } from "@/types/MoviesTranslateType/moviesTranslateType";
 import { UseFormRegisterReturn } from "react-hook-form";
 
 export type categoriedataProps ={
@@ -6,4 +7,5 @@ export type categoriedataProps ={
 }
 export type  categoriprops ={
   register: UseFormRegisterReturn;
+  typedT: (key: keyof moviesTranslateType) => string;
 }
