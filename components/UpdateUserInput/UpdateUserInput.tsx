@@ -35,11 +35,16 @@ export default function UpdateUserInput({
                 />
               </div>
               {field === "password" && (
-                <input
-                  type="password"
-                  {...register("password_confirmation")}
-                  placeholder="Confirm password"
-                />
+                <>
+                  <p className="text-start w-full mt-3 text-sm font-family-helvetica font-normal text-white">
+                    Confrim password
+                  </p>
+                  <input
+                    type="password"
+                    className="bg-gray-300 h-10 rounded-sm w-full outline-none pl-3"
+                    {...register("password_confirmation")}
+                  />
+                </>
               )}
             </div>
             <div className="flex items-center px-4 w-full justify-between mt-7">
