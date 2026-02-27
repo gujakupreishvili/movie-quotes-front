@@ -1,4 +1,5 @@
 import { SearchMoviesQuotes, WriteNewQuote } from "@/components";
+import GetNewsFeed from "@/components/GetNewsFeed/GetNewsFeed";
 import { getTranslations } from "@/helper/getTranslations";
 import { useTokenFromQuery } from "@/hook/useTokenFromQuery";
 import InnerPageLayout from "@/layout/innerPageLayout/InnerPageLayout";
@@ -14,6 +15,7 @@ export default function NewsFeed() {
           <WriteNewQuote />
           <SearchMoviesQuotes />
         </div>
+        <GetNewsFeed />
        </div>
     </InnerPageLayout>
   );
