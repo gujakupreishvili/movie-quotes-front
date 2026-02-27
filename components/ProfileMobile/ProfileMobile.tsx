@@ -44,6 +44,7 @@ export default function ProfileMobile() {
               src={data?.data.avatar}
               alt="profile img"
               className="w-47 h-47 rounded-[97px]"
+              referrerPolicy="no-referrer"
             />
           )}
           <div className="flex flex-col gap-8 w-full">
@@ -66,7 +67,9 @@ export default function ProfileMobile() {
               </div>
             </div>
 
-            <div className={`flex flex-col w-full ${loginWithGoogle && "mb-34"}`}>
+            <div
+              className={`flex flex-col w-full ${loginWithGoogle && "mb-34"}`}
+            >
               <p className="text-white text-base font-family-helvetica font-normal">
                 Email
               </p>

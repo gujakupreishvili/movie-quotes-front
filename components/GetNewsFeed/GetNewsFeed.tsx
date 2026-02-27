@@ -16,6 +16,7 @@ export default function GetNewsFeed() {
               src={res.author.avatar}
               alt="avatar"
               className="w-10 h-10 rounded-3xl"
+              referrerPolicy="no-referrer"
             />
             
             <p className="text-white lg:text-xl text-base font-family-helvetica">
