@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 
-export type innerPagePopUpLayoutProps = {
+export type InnerPagePopUpLayoutProps = {
   children: ReactNode;
   name:string;
   onClose: () => void;
