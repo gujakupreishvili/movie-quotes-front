@@ -14,3 +14,5 @@ export { default as WriteIcon } from "./WriteICon";
 export { default as PlusIcon } from "./PlusIcon";
 export { default as CloseIcon } from "./CloseIcon";
 export { default as PhotoIcon } from "./PhotoIcon";
+export { default as CommentIcon } from "./CommentIcon";
+export { default as HeartIcon } from "./HeartIcon";
