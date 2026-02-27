@@ -7,8 +7,10 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { updateUserValidationSchema } from "@/utils/validation/updateUserValidationSchemta";
 import { ErrorType } from "@/types";
+import { useState } from "react";
 
 export const useUpdateUserInfo = (onCancel: () => void) => {
+  const [showConfirm, setShowConfirm] = useState(false);
   const queryClient = useQueryClient();
   const router = useRouter();
 
@@ -16,6 +18,7 @@ export const useUpdateUserInfo = (onCancel: () => void) => {
     register,
     formState: { errors },
     handleSubmit,
+    watch
   } = useForm<TSUpdateUserSchema>({
     resolver: zodResolver(updateUserValidationSchema),
   });
@@ -47,5 +50,8 @@ export const useUpdateUserInfo = (onCancel: () => void) => {
     isPending,
     isError,
     isSuccess,
+    watch,
+    setShowConfirm,
+    showConfirm
   };
 };
