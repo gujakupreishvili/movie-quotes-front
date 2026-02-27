@@ -1,11 +1,10 @@
-import { MOVIES_SHOW_QUERY_KEY } from "@/config/queryKeyConfig";
 import { getMovies } from "@/services/moviesRequest";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { MoviesTranslateType } from "@/types/MoviesTranslateType/type";
 import { useOpenPopUp } from "@/hook/useOpenPopUp";
-
+import { MOVIES_SHOW_QUERY_KEY } from "@/config/queryKeyConfig";
 
 export const useGetAllMovies = () => {
   const { t } = useTranslation("movies");
