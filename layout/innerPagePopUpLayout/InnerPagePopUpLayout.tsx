@@ -1,12 +1,13 @@
-import { innerPagePopUpLayoutProps } from "./innerPagePopUpLayoutProps";
+
 import { Button, CloseIcon } from "@/components";
 import { useClosePopUp } from "@/hook/useClosePopUp";
+import { InnerPagePopUpLayoutProps } from "./type";
 
 export default function InnerPagePopUpLayout({
   children,
   name,
   onClose,
-}: innerPagePopUpLayoutProps) {
+}: InnerPagePopUpLayoutProps) {
   const { handleBackdropClick, modalRef } = useClosePopUp(onClose);
   return (
     <div
