@@ -1,7 +1,7 @@
 import { useChooseCategoris } from "./useChooseCategories";
 import { categoriedataProps, categoriprops } from "./categoriesType";
 
-export default function Categories({ register ,typedT }: categoriprops) {
+export default function Categories({ register ,typedT , hasError }: categoriprops) {
   const {
     data,
     isOpne,
@@ -14,7 +14,7 @@ export default function Categories({ register ,typedT }: categoriprops) {
     <>
       <div
         onClick={handleCategoriesIsOpen}
-        className="flex items-center justify-between border border-gray600 pr-2 py-1 relative"
+        className={`flex items-center justify-between border ${hasError ? "border-red300" : "border-gray600 "} pr-2 py-1 relative`}
       >
         {selectCategpries.length > 0 ? (
           <div className="flex flex-row flex-wrap gap-2 px-3 py-1">

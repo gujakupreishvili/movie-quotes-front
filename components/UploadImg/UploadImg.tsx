@@ -2,12 +2,12 @@ import { PhotoIcon } from "@/components";
 import { useUploadImg } from "./useUploadImg";
 import { uploadImgProps } from "./uploadImgType";
 
-export default function UploadImg({ register, typedT }: uploadImgProps) {
+export default function UploadImg({ register, typedT , hasError }: uploadImgProps) {
   const { preview, handleChange, inputRef } = useUploadImg({ register });
 
   return (
     <div
-      className={`flex items-center justify-between border border-gray600 pl-4 pr-2 ${
+      className={`flex items-center justify-between border ${hasError ? "border-red300" : "border-gray600"}  pl-4 pr-2 ${
         preview && "h-22"
       } h-17.5`}
     >
