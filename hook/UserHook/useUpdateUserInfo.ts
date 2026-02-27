@@ -18,10 +18,25 @@ export const useUpdateUserInfo = (onCancel: () => void) => {
     register,
     formState: { errors },
     handleSubmit,
-    watch
+    watch,
+    trigger
   } = useForm<TSUpdateUserSchema>({
     resolver: zodResolver(updateUserValidationSchema),
   });
+
+  const handleEditClick = async (field: keyof TSUpdateUserSchema, fieldValue: string | undefined) => {
+    if (!fieldValue?.trim()) return;
+  
+    const isValid = await trigger(field);
+    if (!isValid) return;
+  
+    if (field === "password") {
+      const isConfirmValid = await trigger("password_confirmation");
+      if (!isConfirmValid) return;
+    }
+  
+    setShowConfirm(true);
+  };
 
   const { mutate, isPending, isError, isSuccess } = useMutation({
     mutationFn: (data: TSUpdateUserSchema) =>
@@ -52,6 +67,7 @@ export const useUpdateUserInfo = (onCancel: () => void) => {
     isSuccess,
     watch,
     setShowConfirm,
-    showConfirm
+    showConfirm,
+    handleEditClick
   };
 };

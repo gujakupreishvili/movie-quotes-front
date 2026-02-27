@@ -15,6 +15,8 @@ export default function UpdateUserInput({
     watch,
     setShowConfirm,
     showConfirm,
+    errors,
+    handleEditClick,
   } = useUpdateUserInfo(onCancel);
   const fieldValue = watch(field);
 
@@ -33,6 +35,7 @@ export default function UpdateUserInput({
                   type={field === "password" ? "password" : "text"}
                   {...register(field)}
                 />
+                <p className="text-red300 font-family-helvetica text-sm pt-1">{errors[field]?.message}</p>
               </div>
               {field === "password" && (
                 <>
@@ -44,6 +47,7 @@ export default function UpdateUserInput({
                     className="bg-gray-300 h-10 rounded-sm w-full outline-none pl-3"
                     {...register("password_confirmation")}
                   />
+                  <p className="text-red300 font-family-helvetica text-sm pt-1 w-full text-start">{errors?.password_confirmation?.message}</p>
                 </>
               )}
             </div>
@@ -57,7 +61,7 @@ export default function UpdateUserInput({
               <Button
                 type="button"
                 text="Edit"
-                onClick={() => fieldValue?.trim() && setShowConfirm(true)}
+                onClick={() => handleEditClick(field, fieldValue)}
                 className="bg-red text-white px-2 rounded-sm w-17.25 h-9.5"
               />
             </div>
