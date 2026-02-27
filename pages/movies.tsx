@@ -1,18 +1,20 @@
 import { Button, PlusIcon, SearchIcon, UserMovie } from "@/components";
+import MovieForm from "@/components/Form/MovieForm/MovieForm";
 import { getTranslations } from "@/helper/getTranslations";
 import { useGetAllMovies } from "@/hook/useGetAllMovies";
 import InnerPageLayout from "@/layout/innerPageLayout/InnerPageLayout";
+import InnerPagePopUpLayout from "@/layout/innerPagePopUpLayout/InnerPagePopUpLayout";
 
 export const getStaticProps = getTranslations(["header", "sidebar", "movies"]);
 export default function Movies() {
-  const { data, typedT } = useGetAllMovies();
+  const { data, typedT, isPopUp, handlePopUp } = useGetAllMovies();
   return (
     <InnerPageLayout>
       <div className="flex flex-col w-full max-w-225 px-5">
         <div className="flex items-start justify-between w-full">
           <div className="flex flex-col lg:flex-row lg:items-center lg:gap-2">
             <h3 className="text-white font-family-helvetica text-2xl font-medium">
-             {typedT("listOfMovies")}
+              {typedT("listOfMovies")}
             </h3>
             <p className="text-base font-family-helvetica font-normal text-white">
               ({typedT("total")} 25)
@@ -28,6 +30,7 @@ export default function Movies() {
               />
             </div>
             <Button
+              onClick={handlePopUp}
               type="button"
               icon={PlusIcon}
               text={typedT("addMovie")}
@@ -36,6 +39,11 @@ export default function Movies() {
           </div>
         </div>
         <UserMovie data={data} />
+        {isPopUp && (
+          <InnerPagePopUpLayout name="Add movie" onClose={handlePopUp}>
+            <MovieForm />
+          </InnerPagePopUpLayout>
+        )}
       </div>
     </InnerPageLayout>
   );

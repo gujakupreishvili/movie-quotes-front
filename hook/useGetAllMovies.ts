@@ -15,5 +15,5 @@ export const useGetAllMovies = () => {
     queryKey: [MOVIES_SHOW_QUERY_KEY, locale],
     queryFn: () => getMovies(locale),
   });
-  return { data, isLoading, error, typedT };
+  return { data, isLoading, error, typedT,isPopUp, handlePopUp };
 };
