@@ -1,0 +1,73 @@
+import { updateUserInfo } from "@/services/updateUserInfo";
+import { TSUpdateUserSchema } from "@/types/UserType.ts/type";
+import { GETUSERINFO_SHOW_QUERY_KEY } from "@/config/queryKeyConfig";
+import { useRouter } from "next/router";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { updateUserValidationSchema } from "@/utils/validation/updateUserValidationSchemta";
+import { ErrorType } from "@/types";
+import { useState } from "react";
+
+export const useUpdateUserInfo = (onCancel: () => void) => {
+  const [showConfirm, setShowConfirm] = useState(false);
+  const queryClient = useQueryClient();
+  const router = useRouter();
+
+  const {
+    register,
+    formState: { errors },
+    handleSubmit,
+    watch,
+    trigger
+  } = useForm<TSUpdateUserSchema>({
+    resolver: zodResolver(updateUserValidationSchema),
+  });
+
+  const handleEditClick = async (field: keyof TSUpdateUserSchema, fieldValue: string | undefined) => {
+    if (!fieldValue?.trim()) return;
+  
+    const isValid = await trigger(field);
+    if (!isValid) return;
+  
+    if (field === "password") {
+      const isConfirmValid = await trigger("password_confirmation");
+      if (!isConfirmValid) return;
+    }
+  
+    setShowConfirm(true);
+  };
+
+  const { mutate, isPending, isError, isSuccess } = useMutation({
+    mutationFn: (data: TSUpdateUserSchema) =>
+      updateUserInfo(router.locale ?? "en", data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [GETUSERINFO_SHOW_QUERY_KEY],
+      });
+      onCancel();
+    },
+
+    onError: (error: ErrorType) => {
+      console.log(error?.response?.data, "errror");
+    },
+  });
+
+  const onSubmit = (data: TSUpdateUserSchema) => {
+    mutate(data);
+  };
+
+  return {
+    register,
+    handleSubmit,
+    onSubmit,
+    errors,
+    isPending,
+    isError,
+    isSuccess,
+    watch,
+    setShowConfirm,
+    showConfirm,
+    handleEditClick
+  };
+};

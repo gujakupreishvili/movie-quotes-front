@@ -1,3 +1,6 @@
+
+import { updateUserValidationSchema } from "@/utils/validation/updateUserValidationSchemta";
+import type z from "zod";
 export type User = {
   id: number;
   name: string;
@@ -8,3 +11,5 @@ export type User = {
   created_at: string;
   updated_at: string;
 };
+
+export type TSUpdateUserSchema = z.infer<typeof updateUserValidationSchema>;

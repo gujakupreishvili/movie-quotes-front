@@ -19,3 +19,5 @@ export * from "./GetNewsFeed";
 export * from "./ChooseMovie";
 export * from "./ProfileMobile";
 export * from "./ProfileDesktop";
+export * from "./UpdateUserInput";
+export * from "./AvatarUpload";
