@@ -1,14 +1,17 @@
 import { ErrorType } from "@/types";
-import { TSMovieSchema } from "@/components/Form/MovieForm/type";
+import { MoviesProps, TSMovieSchema } from "@/components/Form/MovieForm/type";
 import { createMoviesRequest } from "@/services/createMovieRequest";
 import { movieValidationSchema } from "@/utils/validation/movieValidationSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { useForm } from "react-hook-form";
+import { MOVIES_SHOW_QUERY_KEY } from "@/config/queryKeyConfig";
 
-export const useCreateMovie = () => {
+
+export const useCreateMovie = ({onClose}: MoviesProps) => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const {
     register,
     handleSubmit,
@@ -24,6 +27,8 @@ export const useCreateMovie = () => {
 
     onSuccess: () => {
       reset();
+      queryClient.invalidateQueries({ queryKey: [MOVIES_SHOW_QUERY_KEY] });
+      onClose?.();
     },
 
     onError: (error: ErrorType) => {
@@ -31,20 +36,9 @@ export const useCreateMovie = () => {
     },
   });
 
-  // const onSubmit = (data: TSMovieSchema) => {
-
-  //   console.log("submitting", data); // ← დაამატე
-  //   movieMutation.mutate(data);
-  // };
   const onSubmit = (data: TSMovieSchema) => {
-    const finalData = {
-      ...data,
-    };
-    console.log("submitting", data); // ← დაა
-  
-    movieMutation.mutate(finalData);
+      movieMutation.mutate(data)
   };
-  console.log("errors", errors);
   return {
     register,
     handleSubmit,

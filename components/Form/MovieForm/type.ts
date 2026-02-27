@@ -3,3 +3,6 @@ import z from "zod";
 
 export type TSMovieSchema = z.infer<typeof movieValidationSchema>;
 
+export type MoviesProps = {
+  onClose: () => void;
+}
