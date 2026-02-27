@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, UpdateUserInput } from "@/components";
+import { ArrowLeftIcon, AvatarUpload, UpdateUserInput } from "@/components";
 import { ROUTES } from "@/config/routesConfig";
 import { useGetUserInfo } from "@/hook/UserHook/useGetUserInfo";
 import Link from "next/link";
@@ -37,15 +37,14 @@ export default function ProfileMobile() {
         />
       ) : (
         <div className="w-full bg-darkPurple flex flex-col justify-start items-center pt-6 px-4 rounded-tl-2xl rounded-tr-2xl">
-          <img
-            src={data?.data.avatar}
-            alt="profile img"
-            className="w-47 h-47 rounded-[97px]"
-          />
-          {!loginWithGoogle && (
-            <p className="text-white text-xl font-family-helvetica font-medium pt-2 pb-15">
-              Upload new photo
-            </p>
+          {!loginWithGoogle ? (
+            <AvatarUpload currentAvatar={data?.data.avatar ?? ""} />
+          ) : (
+            <img
+              src={data?.data.avatar}
+              alt="profile img"
+              className="w-47 h-47 rounded-[97px]"
+            />
           )}
           <div className="flex flex-col gap-8 w-full">
             <div className="flex flex-col w-full">
