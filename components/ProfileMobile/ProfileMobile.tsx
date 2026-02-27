@@ -66,7 +66,7 @@ export default function ProfileMobile() {
               </div>
             </div>
 
-            <div className="flex flex-col w-full">
+            <div className={`flex flex-col w-full ${loginWithGoogle && "mb-34"}`}>
               <p className="text-white text-base font-family-helvetica font-normal">
                 Email
               </p>
@@ -84,25 +84,26 @@ export default function ProfileMobile() {
                 )}
               </div>
             </div>
-
-            <div className="flex flex-col w-full mb-10">
-              <p className="text-white text-base font-family-helvetica font-normal">
-                Password
-              </p>
-              <div className="flex items-center justify-between pb-4 border-b border-gray600 pt-2">
-                <p className="text-white text-lg font-family-helvetica font-normal">
-                  ••••••••••••
+            {!loginWithGoogle && (
+              <div className="flex flex-col w-full mb-10">
+                <p className="text-white text-base font-family-helvetica font-normal">
+                  Password
                 </p>
-                {!loginWithGoogle && (
-                  <p
-                    onClick={() => handleSetActiveEdit("password")}
-                    className="text-gray500 font-family-helvetica font-normal"
-                  >
-                    Edit
+                <div className="flex items-center justify-between pb-4 border-b border-gray600 pt-2">
+                  <p className="text-white text-lg font-family-helvetica font-normal">
+                    ••••••••••••
                   </p>
-                )}
+                  {!loginWithGoogle && (
+                    <p
+                      onClick={() => handleSetActiveEdit("password")}
+                      className="text-gray500 font-family-helvetica font-normal"
+                    >
+                      Edit
+                    </p>
+                  )}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       )}
