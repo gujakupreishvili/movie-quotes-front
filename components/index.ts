@@ -21,3 +21,4 @@ export * from "./ProfileMobile";
 export * from "./ProfileDesktop";
 export * from "./UpdateUserInput";
 export * from "./AvatarUpload";
+export * from "./AvatarUploadDesktop"
