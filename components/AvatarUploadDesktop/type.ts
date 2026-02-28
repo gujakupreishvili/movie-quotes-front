@@ -6,6 +6,7 @@ export type AvatarUploadDesktopProps = {
   preview: string;
   onFileChange: (file: File) => void;
   register: UseFormRegister<TSUpdateUserSchema>;
+  googleLogin: boolean;
 };
 
 export type UseAvatarUploadDesktopProps = Pick<AvatarUploadDesktopProps, "onFileChange" | "register">;
