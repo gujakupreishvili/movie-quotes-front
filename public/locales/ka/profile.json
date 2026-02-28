@@ -1,0 +1,19 @@
+{
+  "uploadNewPhoto": "ატვირთე ახალი ფოტო",
+  "userName": "მომხმარებლის სახელი",
+  "email": "ელფოსტა",
+  "password": "პაროლი",
+  "edit": "რედაქტირება",
+  "enterNewUserName": "შეიყვანე ახალი მომხმარებლის სახელი",
+  "enterNewEmail": "შეიყვანე ახალი ელფოსტა",
+  "enterNewPassword": "შეიყვანე ახალი პაროლი",
+  "confirmPassword": "დაადასტურე პაროლი",
+  "cancel": "გაუქმება",
+  "areYouSure": "დარწმუნებული ხარ რომ გინდა ცვლილებების შენახვა?",
+  "saveChanges": "ცვლილებების შენახვა",
+  "passwordShouldContain": "პაროლი უნდა შეიცავდეს:",
+  "eightOrMoreCharacters": "8 ან მეტი სიმბოლო",
+  "atLeastOneLowercaseCharacter": "მინიმუმ ერთ პატარა ასოს",
+  "newPassword": "ახალი პაროლი",
+  "confirmNewPassword": "დაადასტურე ახალი პაროლი"
+}
