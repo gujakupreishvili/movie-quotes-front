@@ -10,7 +10,7 @@ export const updateUserInfo = (locale: string, data: TSUpdateUserSchema) => {
   if (data.email) formData.append("email", data.email);
   if (data.password) formData.append("password", data.password);
   if (data.password_confirmation) formData.append("password_confirmation", data.password_confirmation);
-  if (data.avatar instanceof FileList)  formData.append("avatar", data.avatar[0]);
+  if (data.avatar instanceof FileList && data.avatar.length > 0) formData.append("avatar", data.avatar[0]);
 
   return axiosInstance.put(`/api/update/${finalLocale}`, formData, {
     headers: {
