@@ -15,8 +15,6 @@ export const useGetUserInfo = () => {
     Set<"username" | "email" | "password">
   >(new Set());
 
-
-
   const { data } = useQuery<AxiosResponse<User>>({
     queryKey: [GETUSERINFO_SHOW_QUERY_KEY],
     queryFn: () => getUserInfo(),
@@ -39,7 +37,7 @@ export const useGetUserInfo = () => {
   const handleCancelAll = () => {
     setActiveEdits(new Set());
     setActiveEdit(null);
-    setAvatarPreview("")
+    setAvatarPreview("");
     reset();
   };
   const isEditing = (field: "username" | "email" | "password") =>
@@ -58,10 +56,18 @@ export const useGetUserInfo = () => {
   };
   const loginWithGoogle = !!data?.data.google_id;
 
-  const { onSubmit, handleSubmit, register, errors ,reset, avatarPreview, setAvatarPreview } =
-    useUpdateUserInfo(() =>handleCancelAll());
+  const {
+    onSubmit,
+    handleSubmit,
+    register,
+    errors,
+    reset,
+    avatarPreview,
+    setAvatarPreview,
+    watch,
+  } = useUpdateUserInfo(() => handleCancelAll());
 
-    const showButtons = activeEdits.size > 0 || !!avatarPreview;
+  const showButtons = activeEdits.size > 0 || !!avatarPreview;
   return {
     data,
     loginWithGoogle,
@@ -80,7 +86,7 @@ export const useGetUserInfo = () => {
     errors,
     avatarPreview,
     setAvatarPreview,
-    showButtons
-
+    showButtons,
+    watch,
   };
 };
