@@ -3,6 +3,7 @@ import { updateUserInfo } from "@/services/updateUserInfo";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { GETUSERINFO_SHOW_QUERY_KEY } from "@/config/queryKeyConfig";
 import { useRouter } from "next/router";
+import { TSUpdateUserSchema } from "@/types/UserType.ts/type";
 
 export const useAvatarUpload = (currentAvatar: string) => {
   const [preview, setPreview] = useState<string>(currentAvatar);
@@ -12,9 +13,13 @@ export const useAvatarUpload = (currentAvatar: string) => {
 
   const { mutate, isPending } = useMutation({
     mutationFn: (file: File) => {
-      const formData = new FormData();
-      formData.append("avatar", file);
-      return updateUserInfo(router.locale ?? "en", formData as any);
+      return updateUserInfo(router.locale ?? "en", {
+        avatar: (() => {
+          const dt = new DataTransfer();
+          dt.items.add(file);
+          return dt.files;
+        })(),
+      } as TSUpdateUserSchema);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [GETUSERINFO_SHOW_QUERY_KEY] });
