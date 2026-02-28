@@ -1,3 +1,4 @@
+import { useUpdateUserInfo } from "@/hook/UserHook/useUpdateUserInfo";
 import { GETUSERINFO_SHOW_QUERY_KEY } from "@/config/queryKeyConfig";
 import { getUserInfo } from "@/services/getUserInfo";
 import { User } from "@/types/UserType.ts/type";
@@ -6,19 +7,80 @@ import { AxiosResponse } from "axios";
 import { useState } from "react";
 
 export const useGetUserInfo = () => {
-  const [activeEdit, setActiveEdit] = useState<'username' | 'email' | 'password' | null>(null);
+  const [activeEdit, setActiveEdit] = useState<
+    "username" | "email" | "password" | null
+  >(null);
+
+  const [activeEdits, setActiveEdits] = useState<
+    Set<"username" | "email" | "password">
+  >(new Set());
+
+
+
   const { data } = useQuery<AxiosResponse<User>>({
     queryKey: [GETUSERINFO_SHOW_QUERY_KEY],
     queryFn: () => getUserInfo(),
   });
 
-  const handleSetActiveEdit = (field: 'username' | 'email' | 'password') => {
+  const handleSetActiveEdit = (field: "username" | "email" | "password") => {
     setActiveEdit(field);
   };
 
   const handleCancelEdit = () => {
     setActiveEdit(null);
   };
+
+  const handleSetActiveEditDesktop = (
+    field: "username" | "email" | "password"
+  ) => {
+    setActiveEdits((prev) => new Set(prev).add(field));
+  };
+
+  const handleCancelAll = () => {
+    setActiveEdits(new Set());
+    setActiveEdit(null);
+    setAvatarPreview("")
+    reset();
+  };
+  const isEditing = (field: "username" | "email" | "password") =>
+    activeEdits.has(field);
+
+  const getLabel = (field: "username" | "email" | "password") => {
+    if (field === "username") return "Enter new User Name";
+    if (field === "email") return "Enter new Email";
+    return "Enter new Password";
+  };
+
+  const getField = (field: "username" | "email" | "password") => {
+    if (field === "username") return "name";
+    if (field === "email") return "email";
+    return "password";
+  };
   const loginWithGoogle = !!data?.data.google_id;
-  return { data , loginWithGoogle , activeEdit, handleSetActiveEdit, handleCancelEdit };
+
+  const { onSubmit, handleSubmit, register, errors ,reset, avatarPreview, setAvatarPreview } =
+    useUpdateUserInfo(() =>handleCancelAll());
+
+    const showButtons = activeEdits.size > 0 || !!avatarPreview;
+  return {
+    data,
+    loginWithGoogle,
+    activeEdit,
+    handleSetActiveEdit,
+    handleCancelEdit,
+    isEditing,
+    handleSetActiveEditDesktop,
+    handleCancelAll,
+    activeEdits,
+    getLabel,
+    getField,
+    onSubmit,
+    handleSubmit,
+    register,
+    errors,
+    avatarPreview,
+    setAvatarPreview,
+    showButtons
+
+  };
 };
