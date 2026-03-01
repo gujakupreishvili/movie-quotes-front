@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { UseAvatarUploadDesktopProps } from "./type";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "next-i18next";
 import { ProfileTranslate } from "@/types/ProfileTranslateType/type";
 
 export const useAvatarUploadDesktop = ({
