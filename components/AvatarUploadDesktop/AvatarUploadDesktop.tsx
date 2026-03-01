@@ -8,7 +8,7 @@ export default function AvatarUploadDesktop({
   register,
   googleLogin,
 }: AvatarUploadDesktopProps) {
-  const { rest, handleFileChange, registerRef, openFilePicker } =
+  const { rest, handleFileChange, registerRef, openFilePicker, typedT } =
     useAvatarUploadDesktop({ onFileChange, register });
 
   return (
@@ -31,7 +31,7 @@ export default function AvatarUploadDesktop({
           onClick={openFilePicker}
           className="text-white font-family-helvetica font-normal text-xl mb-0 cursor-pointer"
         >
-          Upload new photo
+         {typedT("uploadNewPhoto")}
         </p>
       )}
     </div>

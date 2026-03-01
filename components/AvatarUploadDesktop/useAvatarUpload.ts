@@ -1,5 +1,7 @@
 import { useRef } from "react";
 import { UseAvatarUploadDesktopProps } from "./type";
+import { useTranslation } from "react-i18next";
+import { ProfileTranslate } from "@/types/ProfileTranslateType/type";
 
 export const useAvatarUploadDesktop = ({
   onFileChange,
@@ -7,6 +9,9 @@ export const useAvatarUploadDesktop = ({
 }: UseAvatarUploadDesktopProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const { ref, onChange, ...rest } = register("avatar");
+  const { t } = useTranslation("profile");
+  const typedT = t as (key: keyof ProfileTranslate) => string;
+
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -27,5 +32,6 @@ export const useAvatarUploadDesktop = ({
     handleFileChange,
     registerRef,
     openFilePicker,
+    typedT
   };
 };

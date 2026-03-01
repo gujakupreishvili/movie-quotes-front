@@ -2,7 +2,7 @@ import { AvatarProps } from "./type";
 import { useAvatarUpload } from "./useAvatarUpload";
 
 export default function AvatarUpload({ currentAvatar }: AvatarProps) {
-  const { preview, inputRef, isPending, handleChange } =
+  const { preview, inputRef, isPending, handleChange, typedT } =
     useAvatarUpload(currentAvatar);
 
   return (
@@ -27,7 +27,7 @@ export default function AvatarUpload({ currentAvatar }: AvatarProps) {
         onClick={() => inputRef.current?.click()}
         className="text-white text-xl font-family-helvetica font-medium pt-2 pb-15 cursor-pointer"
       >
-        {isPending ? "Uploading..." : "Upload new photo"}
+        {typedT("uploadNewPhoto")}
       </p>
     </div>
   );
