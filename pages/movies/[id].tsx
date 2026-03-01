@@ -1,10 +1,17 @@
+import MoviesInnerInfo from "@/components/MoviesInnerInfo/MoviesInnerInfo";
+import { getTranslations } from "@/helper/getTranslations";
 
+import InnerPageLayout from "@/layout/innerPageLayout/InnerPageLayout";
 
-export default function  MoviePage() {
+export const getServerSideProps = getTranslations([
+  "header",
+  "sidebar",
+  "movies",
+]);
+export default function MoviePage() {
   return (
-    <div>
-      <h1>MOvie</h1>
-      
-    </div>
-  )
+    <InnerPageLayout>
+      <MoviesInnerInfo />
+    </InnerPageLayout>
+  );
 }
