@@ -27,3 +27,4 @@ export * from "./PasswordRules";
 export * from "./UpdateMovieIcon";
 export * from "./RemoveMovieIcon";
 export * from "./MoviesInnerInfo";
+export * from "./MoviesQuote"

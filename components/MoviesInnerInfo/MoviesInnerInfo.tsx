@@ -3,6 +3,7 @@ import { Genre } from "./type";
 import {
   Button,
   EditIcon,
+  MoviesQoute,
   PlusIcon,
   RemoveMovieIcon,
   TrashIcon,
@@ -66,6 +67,7 @@ export default function MoviesInnerInfo() {
           <hr className="bg-gray-600 w-full h-0.5 mb-15 lg:hidden" />
         </div>
       </div>
+      <MoviesQoute />
     </div>
   );
 }
