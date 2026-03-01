@@ -26,3 +26,4 @@ export * from "./UpdateUserInputDesktop";
 export * from "./PasswordRules";
 export * from "./UpdateMovieIcon";
 export * from "./RemoveMovieIcon";
+export * from "./MoviesInnerInfo";
