@@ -14,7 +14,8 @@
   "saveChanges": " შენახვა",
   "passwordShoulContainc": "პაროლი უნდა შეიცავდეს:",
   "8 or more characters": "8 ან მეტი სიმბოლო",
-  "15 lowercase character": "მინიმუმ ერთ პატარა ასოს",
+  "15 lowercase character": " 15 სიმბოლო მაქსიმუმ",
   "newPassword": "ახალი პაროლი",
-  "confrimNewPassword": "დაადასტურე ახალი პაროლი"
+  "confrimNewPassword": "დაადასტურე ახალი პაროლი",
+  "myProfile": "ჩემი პროფილი"
 }

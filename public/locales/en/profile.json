@@ -14,7 +14,8 @@
   "saveChanges": "Confrim",
   "passwordShoulContainc": "Passwords should contain:",
   "8 or more characters": "8 or more characters",
-  "15 lowercase character": "15 lowercase character",
+  "15 lowercase character": "15 characters maximum",
   "newPassword": "New password",
-  "confrimNewPassword": "Confirm new password"
+  "confrimNewPassword": "Confirm new password",
+  "myProfile": "My profile"
 }
