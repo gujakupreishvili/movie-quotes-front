@@ -8,12 +8,16 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { updateUserValidationSchema } from "@/utils/validation/updateUserValidationSchemta";
 import { ErrorType } from "@/types";
 import { useState } from "react";
+import { useTranslation } from "next-i18next";
+import { ProfileTranslate } from "@/types/ProfileTranslateType/type";
 
 export const useUpdateUserInfo = (onCancel: () => void) => {
   const [showConfirm, setShowConfirm] = useState(false);
   const queryClient = useQueryClient();
   const [avatarPreview, setAvatarPreview] = useState<string>("");
   const router = useRouter();
+  const { t } = useTranslation("profile");
+  const typedT = t as (key: keyof ProfileTranslate) => string;
 
   const {
     register,
@@ -74,6 +78,7 @@ export const useUpdateUserInfo = (onCancel: () => void) => {
     handleEditClick,
     reset,
     avatarPreview,
-    setAvatarPreview
+    setAvatarPreview,
+    typedT
   };
 };

@@ -10,6 +10,7 @@ export default function ProfileMobile() {
     activeEdit,
     handleSetActiveEdit,
     handleCancelEdit,
+    typedT
   } = useGetUserInfo();
 
   return (
@@ -21,10 +22,10 @@ export default function ProfileMobile() {
         <UpdateUserInput
           lable={
             activeEdit === "username"
-              ? "Enter new User Name"
+              ? typedT("enternewUserName")
               : activeEdit === "email"
-              ? "Enter new Email"
-              : "Enter new Password"
+              ? typedT("enternewEmail")
+              : typedT("enternewPassword")
           }
           field={
             activeEdit === "username"
@@ -50,7 +51,7 @@ export default function ProfileMobile() {
           <div className="flex flex-col gap-8 w-full">
             <div className="flex flex-col w-full">
               <p className="text-white text-base font-family-helvetica font-normal">
-                Username
+               {typedT("userName")}
               </p>
               <div className="flex items-center justify-between pb-4 border-b border-gray600 pt-2">
                 <p className="text-white text-lg font-family-helvetica font-normal">
@@ -61,7 +62,7 @@ export default function ProfileMobile() {
                     onClick={() => handleSetActiveEdit("username")}
                     className="text-gray500 font-family-helvetica font-normal"
                   >
-                    Edit
+                    {typedT("edit")}
                   </p>
                 )}
               </div>
@@ -71,7 +72,7 @@ export default function ProfileMobile() {
               className={`flex flex-col w-full ${loginWithGoogle && "mb-34"}`}
             >
               <p className="text-white text-base font-family-helvetica font-normal">
-                Email
+             { typedT("email")}
               </p>
               <div className="flex items-center justify-between pb-4 border-b border-gray600 pt-2">
                 <p className="text-white text-lg font-family-helvetica font-normal">
@@ -82,7 +83,7 @@ export default function ProfileMobile() {
                     onClick={() => handleSetActiveEdit("email")}
                     className="text-gray500 font-family-helvetica font-normal"
                   >
-                    Edit
+                    {typedT("edit")}
                   </p>
                 )}
               </div>
@@ -90,7 +91,7 @@ export default function ProfileMobile() {
             {!loginWithGoogle && (
               <div className="flex flex-col w-full mb-10">
                 <p className="text-white text-base font-family-helvetica font-normal">
-                  Password
+                  {typedT("password")}
                 </p>
                 <div className="flex items-center justify-between pb-4 border-b border-gray600 pt-2">
                   <p className="text-white text-lg font-family-helvetica font-normal">
@@ -101,7 +102,7 @@ export default function ProfileMobile() {
                       onClick={() => handleSetActiveEdit("password")}
                       className="text-gray500 font-family-helvetica font-normal"
                     >
-                      Edit
+                      {typedT("edit")}
                     </p>
                   )}
                 </div>

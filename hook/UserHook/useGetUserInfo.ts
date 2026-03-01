@@ -65,6 +65,7 @@ export const useGetUserInfo = () => {
     avatarPreview,
     setAvatarPreview,
     watch,
+    typedT
   } = useUpdateUserInfo(() => handleCancelAll());
 
   const showButtons = activeEdits.size > 0 || !!avatarPreview;
@@ -88,5 +89,6 @@ export const useGetUserInfo = () => {
     setAvatarPreview,
     showButtons,
     watch,
+    typedT
   };
 };
