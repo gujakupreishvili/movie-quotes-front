@@ -24,3 +24,4 @@ export * from "./AvatarUpload";
 export * from "./AvatarUploadDesktop";
 export * from "./UpdateUserInputDesktop";
 export * from  "./PasswordRules"
+export * from "./UpdateMovieIcon"
