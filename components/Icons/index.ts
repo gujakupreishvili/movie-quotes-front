@@ -16,3 +16,5 @@ export { default as CloseIcon } from "./CloseIcon";
 export { default as PhotoIcon } from "./PhotoIcon";
 export { default as CommentIcon } from "./CommentIcon";
 export { default as HeartIcon } from "./HeartIcon";
+export { default as EditIcon } from "./EditIcon";
+export { default as TrashIcon } from "./TrashIcon";
