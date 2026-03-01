@@ -6,7 +6,6 @@ import { useRouter } from "next/router"
 export const useGetMovieById = () => {
   const route = useRouter();
   const { id } = route.query;
-  console.log("ID:", id)
   const {data} = useQuery({
     queryKey: [GETMOVIEBYID_SHOW_QUERY_KEY, id],
     queryFn: () => getMovieById(Number(id), route.locale ?? "en"),
