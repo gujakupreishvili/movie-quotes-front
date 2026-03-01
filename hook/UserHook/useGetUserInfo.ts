@@ -44,9 +44,9 @@ export const useGetUserInfo = () => {
     activeEdits.has(field);
 
   const getLabel = (field: "username" | "email" | "password") => {
-    if (field === "username") return "Enter new User Name";
-    if (field === "email") return "Enter new Email";
-    return "Enter new Password";
+    if (field === "username") return typedT("enternewUserName");
+    if (field === "email") return typedT("enternewEmail");
+    return typedT("enternewPassword");
   };
 
   const getField = (field: "username" | "email" | "password") => {

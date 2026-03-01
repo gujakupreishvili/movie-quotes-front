@@ -17,4 +17,5 @@ export type ProfileTranslate = {
   "15 lowercase character": string;
   newPassword: string;
   confrimNewPassword: string;
+  myProfile: string;
 };

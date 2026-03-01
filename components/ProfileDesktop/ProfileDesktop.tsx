@@ -24,12 +24,13 @@ export default function ProfileDesktop() {
     showButtons,
     watch,
     loginWithGoogle,
+    typedT
   } = useGetUserInfo();
 
   return (
     <div className="hidden lg:flex w-full flex-col">
       <p className="text-white font-family-helvetica mb-34 text-lg px-4 w-full text-start">
-        My profile
+       {typedT("myProfile")}
       </p>
       <form
         onSubmit={handleSubmit((data) => {
@@ -47,7 +48,7 @@ export default function ProfileDesktop() {
 
           <div className="flex flex-col w-[80%]">
             <p className="text-white font-family-helvetica text-base">
-              Username
+             {typedT("userName")}
             </p>
             <div className="flex items-center gap-6">
               <p className="bg-gray-300 text-black w-[80%] h-10 flex items-center rounded-sm px-4">
@@ -58,7 +59,7 @@ export default function ProfileDesktop() {
                   onClick={() => handleSetActiveEditDesktop("username")}
                   className="text-white font-family-helvetica font-medium cursor-pointer"
                 >
-                  Edit
+                  {typedT("edit")}
                 </p>
               )}
             </div>
@@ -73,7 +74,7 @@ export default function ProfileDesktop() {
           </div>
 
           <div className="flex flex-col w-[80%]">
-            <p className="text-white font-family-helvetica text-base">Email</p>
+            <p className="text-white font-family-helvetica text-base">{typedT("email")}</p>
             <div className="flex items-center gap-6">
               <p className="bg-gray-300 text-black w-[80%] h-10 flex items-center rounded-sm px-4">
                 {data?.data.email}
@@ -83,7 +84,7 @@ export default function ProfileDesktop() {
                   onClick={() => handleSetActiveEditDesktop("email")}
                   className="text-white font-family-helvetica font-medium cursor-pointer"
                 >
-                  Edit
+                  {typedT("edit")}
                 </p>
               )}
             </div>
@@ -99,7 +100,7 @@ export default function ProfileDesktop() {
           {!loginWithGoogle && (
             <div className="flex flex-col w-[80%]">
               <p className="text-white font-family-helvetica text-base">
-                Password
+                {typedT("password")}
               </p>
               <div className="flex items-center gap-6">
                 <p className="bg-gray-300 text-black w-[80%] h-10 flex items-center rounded-sm px-4 text-2xl">
@@ -110,7 +111,7 @@ export default function ProfileDesktop() {
                     onClick={() => handleSetActiveEditDesktop("password")}
                     className="text-white font-family-helvetica font-medium cursor-pointer"
                   >
-                    Edit
+                    {typedT("edit")}
                   </p>
                 )}
               </div>
@@ -135,12 +136,12 @@ export default function ProfileDesktop() {
                 setAvatarPreview("");
               }}
               className="text-white font-family-helvetica font-medium cursor-pointer"
-              text="Cancel"
+              text={typedT("cancle")}
             />
             <Button
               type="submit"
               className="bg-red text-white  font-medium text-base h-10 rounded-sm px-2"
-              text="Save changes"
+              text={typedT("saveChanges")}
             />
           </div>
         )}
