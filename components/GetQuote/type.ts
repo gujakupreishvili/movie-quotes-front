@@ -13,3 +13,6 @@ export type QuoteBothLocales = {
     avatar: string;
   };
 };
+export type GetQuoteProps =  {
+  id: number;
+}
