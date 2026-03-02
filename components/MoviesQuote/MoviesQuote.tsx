@@ -62,16 +62,19 @@ export default function MoviesQuote({ data }: MoviesQuoteProps) {
                     <HeartIcon />
                   </div>
                 </div>
-                <div
-                  className="lg:hidden relative"
-                  onClick={() =>
-                    setIsOpen(isOpen === quote.id ? null : quote.id)
-                  }
-                >
-                  <DotsIcon />
-
+                <div className="lg:hidden relative">
+                  <div
+                    onClick={() =>
+                      setIsOpen(isOpen === quote.id ? null : quote.id)
+                    }
+                  >
+                    <DotsIcon />
+                  </div>
                   {isOpen === quote.id && (
-                    <div className="flex lg:hidden absolute -top-44 -right-2 ">
+                    <div
+                      className="flex lg:hidden absolute -top-44 -right-2"
+                      onClick={(e) => e.stopPropagation()}
+                    >
                       <QuoteOptions quoteId={quote.id} />
                     </div>
                   )}
