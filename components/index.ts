@@ -29,3 +29,4 @@ export * from "./RemoveMovieIcon";
 export * from "./MoviesInnerInfo";
 export * from "./MoviesQuote";
 export * from "./QuoteOptions";
+export * from  "./GetQuote";
