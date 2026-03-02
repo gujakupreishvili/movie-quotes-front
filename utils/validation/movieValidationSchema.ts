@@ -17,7 +17,7 @@ const baseMovieSchema = z.object({
     ka: z.string().min(1, "რეჟისორი (KA) სავალდებულოა").regex(georgianRegex, "მხოლოდ ქართული ასოები"),
   }),
   release_year: z.number().max(new Date().getFullYear(), "არასწორი წელი"),
-  genres: z.array(z.number()),
+  genres: z.array(z.number()).min(1, "Genre is required"),
 });
 
 export const createMovieSchema = baseMovieSchema.extend({
