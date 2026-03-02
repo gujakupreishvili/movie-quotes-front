@@ -1,11 +1,13 @@
 import { useAllCategories } from "@/hook/useAllCategories";
 import { useState } from "react";
-import { UseFormRegisterReturn } from "react-hook-form";
+import { UseChooseCategoriesProps } from "./type";
 
-export const useChooseCategoris = (register: UseFormRegisterReturn) => {
+
+
+export const useChooseCategoris = ({ register, defaultGenres }: UseChooseCategoriesProps) => {
   const [isOpne, setIsOpen] = useState(false);
   const { data } = useAllCategories();
-  const [selectCategpries, setSelectCategories] = useState<number[]>([]);
+  const [selectCategpries, setSelectCategories] = useState<number[]>(defaultGenres ?? []);
 
   const handleCategoriesIsOpen = () => {
     setIsOpen((prev) => !prev);
@@ -24,8 +26,21 @@ export const useChooseCategoris = (register: UseFormRegisterReturn) => {
       return updated;
     });
   };
+
   const RemoveFromCategories = (id: number) => {
-    setSelectCategories((prev) => prev.filter((item) => item !== id));
+    setSelectCategories((prev) => {
+      const updated = prev.filter((item) => item !== id);
+
+      register.onChange({
+        target: { name: register.name, value: updated },
+      });
+
+      return updated;
+    });
+
+    register.onBlur({
+      target: { name: register.name },
+    });
   };
 
   return {
@@ -34,6 +49,6 @@ export const useChooseCategoris = (register: UseFormRegisterReturn) => {
     handleCategoriesIsOpen,
     pushCategories,
     selectCategpries,
-    RemoveFromCategories
+    RemoveFromCategories,
   };
 };

@@ -1,7 +1,7 @@
 import { useChooseCategoris } from "./useChooseCategories";
-import { categoriedataProps, categoriprops } from "./categoriesType";
+import { categoriedataProps, categoriprops } from "./type";
 
-export default function Categories({ register ,typedT , hasError }: categoriprops) {
+export default function Categories({ register ,typedT , hasError ,defaultGenres }: categoriprops) {
   const {
     data,
     isOpne,
@@ -9,7 +9,7 @@ export default function Categories({ register ,typedT , hasError }: categoriprop
     pushCategories,
     selectCategpries,
     RemoveFromCategories,
-  } = useChooseCategoris(register);
+  } = useChooseCategoris({register, defaultGenres});
   return (
     <>
       <div

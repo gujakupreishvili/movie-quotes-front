@@ -9,4 +9,10 @@ export type  categoriprops ={
   register: UseFormRegisterReturn;
   typedT: (key: keyof MoviesTranslateType) => string;
   hasError?: boolean;
+  defaultGenres?: number[];
+}
+export type UseChooseCategoriesProps = {
+  register: UseFormRegisterReturn;
+  defaultGenres?: number[];
+
 }
