@@ -2,10 +2,12 @@ import { EditIcon, EyeIcon, TrashIcon } from "@/components";
 import InnerPagePopUpLayout from "@/layout/innerPagePopUpLayout/InnerPagePopUpLayout";
 import { QuoteOptionsProps } from "./type";
 import { useQuoteOptions } from "./useQuoteOptios";
+import GetQoute from "../GetQuote/GetQoute";
 
-export default function QuoteOptions(quoteId: QuoteOptionsProps) {
+export default function QuoteOptions({quoteId}: QuoteOptionsProps) {
   const { setCheck, handlePopUp, isPopUp, check } = useQuoteOptions();
   return (
+    <>
     <div className="flex flex-col bg-gray800  w-50  z-10  pl-8 py-6 rounded-lg gap-5">
       <div
         className="flex items-center gap-4"
@@ -36,9 +38,10 @@ export default function QuoteOptions(quoteId: QuoteOptionsProps) {
           Delete
         </p>
       </div>
-      {isPopUp && check === "view" && (
+    </div>
+    {isPopUp && check === "view" && (
         <InnerPagePopUpLayout name="View quote" onClose={handlePopUp}>
-          <h1 className="text">I will add view</h1>
+          <GetQoute id={quoteId} />
         </InnerPagePopUpLayout>
       )}
 
@@ -47,6 +50,6 @@ export default function QuoteOptions(quoteId: QuoteOptionsProps) {
          <h1>edit</h1>
         </InnerPagePopUpLayout>
       )}
-    </div>
+    </>
   );
 }
