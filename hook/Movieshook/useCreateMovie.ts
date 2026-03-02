@@ -1,7 +1,7 @@
 import { ErrorType } from "@/types";
-import { MoviesProps, TSMovieSchema } from "@/components/Form/MovieForm/type";
+import { MoviesProps,  } from "@/components/Form/MovieForm/type";
 import { createMoviesRequest } from "@/services/createMovieRequest";
-import { movieValidationSchema } from "@/utils/validation/movieValidationSchema";
+import { createMovieSchema, TSMovieSchema, updateMovieSchema } from "@/utils/validation/movieValidationSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/router";
@@ -24,7 +24,7 @@ export const useCreateMovie = ({onClose, defaultValues}: MoviesProps) => {
     formState: { errors },
     reset,
   } = useForm<TSMovieSchema>({
-    resolver: zodResolver(movieValidationSchema),
+    resolver: zodResolver(defaultValues ? updateMovieSchema : createMovieSchema),
   });
 
   useEffect(() => {
@@ -44,6 +44,7 @@ export const useCreateMovie = ({onClose, defaultValues}: MoviesProps) => {
         },
         release_year: defaultValues.release_year,
         genres: defaultValues.genres.map((g) => g.id),
+        poster: undefined, 
       });
     }
   }, [defaultValues, reset]);
@@ -60,7 +61,7 @@ export const useCreateMovie = ({onClose, defaultValues}: MoviesProps) => {
         formData.append("description[ka]", data.description.ka);
         formData.append("release_year", String(data.release_year));
         data.genres.forEach((id) => formData.append("genres[]", String(id)));
-        if (data.poster?.[0]) {
+        if (data.poster instanceof FileList && data.poster[0]) {
           formData.append("poster", data.poster[0]);
         }
         return updateMovieRequest(defaultValues.id, router.locale ?? "en", formData);
