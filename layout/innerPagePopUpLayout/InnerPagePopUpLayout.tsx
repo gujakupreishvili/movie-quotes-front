@@ -16,7 +16,7 @@ export default function InnerPagePopUpLayout({
     >
       <div
         ref={modalRef}
-        className="bg-slate flex flex-col  lg:rounded-xl w-full  max-w-150"
+        className="bg-slate flex flex-col  lg:rounded-xl w-full  max-w-170"
       >
         <div className="flex relative w-full items-center justify-center py-7 lg:py-4 border-b border-gray600 ">
           <p className="text-white font-family-helvetica font-medium text-5 lg:text-6">{name}</p>
