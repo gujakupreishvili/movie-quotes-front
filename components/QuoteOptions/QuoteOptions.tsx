@@ -1,8 +1,7 @@
-import { EditIcon, EyeIcon, TrashIcon } from "@/components";
+import { EditIcon, EyeIcon, GetQoute, TrashIcon } from "@/components";
 import InnerPagePopUpLayout from "@/layout/innerPagePopUpLayout/InnerPagePopUpLayout";
 import { QuoteOptionsProps } from "./type";
 import { useQuoteOptions } from "./useQuoteOptios";
-import GetQoute from "../GetQuote/GetQoute";
 
 export default function QuoteOptions({quoteId}: QuoteOptionsProps) {
   const { setCheck, handlePopUp, isPopUp, check } = useQuoteOptions();
