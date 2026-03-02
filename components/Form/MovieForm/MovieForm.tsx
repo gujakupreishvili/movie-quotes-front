@@ -2,15 +2,22 @@ import { Button, Categories, Input, UploadImg } from "@/components";
 import { useCreateMovie } from "@/hook/Movieshook/useCreateMovie";
 import { MoviesProps } from "./type";
 
-export default function MovieForm({onClose}: MoviesProps) {
-  const { register, handleSubmit, errors, onSubmit, typedT} = useCreateMovie({onClose});
+export default function MovieForm({ onClose, defaultValues }: MoviesProps) {
+  const { register, handleSubmit, errors, onSubmit, typedT } = useCreateMovie({
+    onClose,
+    defaultValues,
+  });
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
       className="flex flex-col px-4 gap-4 overflow-y-auto max-h-[73vh] lg:max-h-[90vh]"
     >
-      <div className={`flex items-center justify-between border ${errors.title?.en ? "border-red300" : "border-gray600"}  pr-2 rounded-xm` }>
+      <div
+        className={`flex items-center justify-between border ${
+          errors.title?.en ? "border-red300" : "border-gray600"
+        }  pr-2 rounded-xm`}
+      >
         <Input
           type="text"
           className="bg-slate border-none px-none text-white outline-none"
@@ -24,7 +31,11 @@ export default function MovieForm({onClose}: MoviesProps) {
       {errors.title?.en && (
         <p className="text-red300 text-sm -mt-4">{errors.title.en.message}</p>
       )}
-      <div className={`flex items-center justify-between border ${errors.title?.ka ? "border-red300" : "border-gray600"}  pr-2 rounded-xm` }>
+      <div
+        className={`flex items-center justify-between border ${
+          errors.title?.ka ? "border-red300" : "border-gray600"
+        }  pr-2 rounded-xm`}
+      >
         <Input
           type="text"
           className="bg-slate border-none px-none text-white outline-none"
@@ -38,12 +49,20 @@ export default function MovieForm({onClose}: MoviesProps) {
       {errors.title?.ka && (
         <p className="text-red300 text-sm -mt-4">{errors.title.ka.message}</p>
       )}
-      <Categories register={register("genres")} typedT={typedT}  hasError={!!errors.genres} />
+      <Categories
+        register={register("genres")}
+        typedT={typedT}
+        hasError={!!errors.genres}
+      />
       {errors.genres && (
         <p className="text-red300 text-sm -mt-4">{errors.genres.message}</p>
       )}
 
-      <div className={`flex items-center justify-between border ${errors.release_year ? "border-red300" : "border-gray600"}  pr-2`}>
+      <div
+        className={`flex items-center justify-between border ${
+          errors.release_year ? "border-red300" : "border-gray600"
+        }  pr-2`}
+      >
         <Input
           type="text"
           className="bg-slate border-none px-none text-white outline-none"
@@ -52,9 +71,15 @@ export default function MovieForm({onClose}: MoviesProps) {
         />
       </div>
       {errors.release_year && (
-        <p className="text-red300 text-sm -mt-4">{errors.release_year.message}</p>
+        <p className="text-red300 text-sm -mt-4">
+          {errors.release_year.message}
+        </p>
       )}
-      <div className={`flex items-center justify-between border ${errors.director?.en ? "border-red300" : "border-gray600 "} pr-2`}>
+      <div
+        className={`flex items-center justify-between border ${
+          errors.director?.en ? "border-red300" : "border-gray600 "
+        } pr-2`}
+      >
         <Input
           type="text"
           className="bg-slate border-none px-none text-white outline-none"
@@ -66,9 +91,15 @@ export default function MovieForm({onClose}: MoviesProps) {
         </p>
       </div>
       {errors.director?.en && (
-        <p className="text-red300 text-sm -mt-4">{errors.director.en.message}</p>
+        <p className="text-red300 text-sm -mt-4">
+          {errors.director.en.message}
+        </p>
       )}
-        <div className={`flex items-center justify-between border ${errors.director?.ka ? "border-red300" : "border-gray600 "} pr-2`}>
+      <div
+        className={`flex items-center justify-between border ${
+          errors.director?.ka ? "border-red300" : "border-gray600 "
+        } pr-2`}
+      >
         <Input
           type="text"
           className="bg-slate border-none px-none text-white outline-none"
@@ -80,9 +111,15 @@ export default function MovieForm({onClose}: MoviesProps) {
         </p>
       </div>
       {errors.director?.ka && (
-        <p className="text-red300 text-sm -mt-4">{errors.director.ka.message}</p>
+        <p className="text-red300 text-sm -mt-4">
+          {errors.director.ka.message}
+        </p>
       )}
-      <div className={`flex items-start justify-between border ${errors.description?.en  ? "border-red300" : "border-gray600 "} pr-2 py-1`}>
+      <div
+        className={`flex items-start justify-between border ${
+          errors.description?.en ? "border-red300" : "border-gray600 "
+        } pr-2 py-1`}
+      >
         <textarea
           {...register("description.en")}
           className="outline-none w-full placeholder:text-gray500 text-white pl-3 bg-transparent"
@@ -93,9 +130,15 @@ export default function MovieForm({onClose}: MoviesProps) {
         </p>
       </div>
       {errors.description?.en && (
-        <p className="text-red300 text-sm -mt-4">{errors.description.en.message}</p>
+        <p className="text-red300 text-sm -mt-4">
+          {errors.description.en.message}
+        </p>
       )}
-        <div className={`flex items-start justify-between border ${errors.description?.ka  ? "border-red300" : "border-gray600 "} pr-2 py-1`}>
+      <div
+        className={`flex items-start justify-between border ${
+          errors.description?.ka ? "border-red300" : "border-gray600 "
+        } pr-2 py-1`}
+      >
         <textarea
           {...register("description.ka")}
           className="outline-none w-full placeholder:text-gray500 text-white pl-3 bg-transparent"
@@ -106,11 +149,20 @@ export default function MovieForm({onClose}: MoviesProps) {
         </p>
       </div>
       {errors.description?.ka && (
-        <p className="text-red300 text-sm -mt-4">{errors.description.ka.message}</p>
+        <p className="text-red300 text-sm -mt-4">
+          {errors.description.ka.message}
+        </p>
       )}
-      <UploadImg register={register("poster")} typedT={typedT} hasError={!!errors.poster} />
+      <UploadImg
+        register={register("poster")}
+        typedT={typedT}
+        hasError={!!errors.poster}
+        currentImage={defaultValues?.poster_url}
+      />
       {errors.poster && (
-        <p className="text-red300 text-sm -mt-4">{errors.poster.message as string}</p>
+        <p className="text-red300 text-sm -mt-4">
+          {errors.poster.message as string}
+        </p>
       )}
 
       <Button
