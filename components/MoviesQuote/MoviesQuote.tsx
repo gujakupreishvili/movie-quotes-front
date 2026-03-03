@@ -75,7 +75,7 @@ export default function MoviesQuote({ data }: MoviesQuoteProps) {
                       className="flex lg:hidden absolute -top-44 -right-2"
                       onClick={(e) => e.stopPropagation()}
                     >
-                      <QuoteOptions quoteId={quote.id} />
+                      <QuoteOptions quoteId={quote.id}  onClose={() => setIsOpen(null)} />
                     </div>
                   )}
                 </div>
@@ -91,7 +91,7 @@ export default function MoviesQuote({ data }: MoviesQuoteProps) {
               </div>
               {isOpen === quote.id && (
                 <div className="hidden lg:flex absolute  top-9 right-2 z-50">
-                  <QuoteOptions quoteId={quote.id} />
+                  <QuoteOptions quoteId={quote.id}  onClose={() => setIsOpen(null)} />
                 </div>
               )}
             </div>

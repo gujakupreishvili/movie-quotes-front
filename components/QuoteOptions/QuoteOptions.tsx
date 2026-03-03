@@ -3,15 +3,15 @@ import InnerPagePopUpLayout from "@/layout/innerPagePopUpLayout/InnerPagePopUpLa
 import { QuoteOptionsProps } from "./type";
 import { useQuoteOptions } from "./useQuoteOptios";
 
-export default function QuoteOptions({quoteId}: QuoteOptionsProps) {
-  const { setCheck, handlePopUp, isPopUp, check } = useQuoteOptions();
+export default function QuoteOptions({quoteId ,onClose}: QuoteOptionsProps) {
+  const { setCheck, handleClose, isPopUp, check, handleOptionClick } = useQuoteOptions({onClose});
   return (
     <>
     <div className="flex flex-col bg-gray800  w-50  z-10  pl-8 py-6 rounded-lg gap-5">
       <div
         className="flex items-center gap-4"
         onClick={() => {
-          setCheck("view"), handlePopUp();
+          handleOptionClick("view");
         }}
       >
         <EyeIcon />
@@ -22,7 +22,7 @@ export default function QuoteOptions({quoteId}: QuoteOptionsProps) {
       <div
         className="flex items-center gap-4"
         onClick={() => {
-          setCheck("edit"), handlePopUp();
+          handleOptionClick("edi");
         }}
       >
         <EditIcon />
@@ -39,13 +39,13 @@ export default function QuoteOptions({quoteId}: QuoteOptionsProps) {
       </div>
     </div>
     {isPopUp && check === "view" && (
-        <InnerPagePopUpLayout name="View quote" onClose={handlePopUp}>
+        <InnerPagePopUpLayout name="View quote" onClose={handleClose}>
           <GetQoute id={quoteId} />
         </InnerPagePopUpLayout>
       )}
 
       {isPopUp && check === "edit" && (
-        <InnerPagePopUpLayout name="View quote" onClose={handlePopUp}>
+        <InnerPagePopUpLayout name="View quote" onClose={handleClose}>
          <h1>edit</h1>
         </InnerPagePopUpLayout>
       )}
