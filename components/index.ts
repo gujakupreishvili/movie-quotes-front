@@ -31,3 +31,4 @@ export * from "./MoviesQuote";
 export * from "./QuoteOptions";
 export * from  "./GetQuote";
 export * from  "./QuoteEditIcon"
+export * from "./AddNewQuoteFromMoviesInnerPage"
