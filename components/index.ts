@@ -29,6 +29,7 @@ export * from "./RemoveMovieIcon";
 export * from "./MoviesInnerInfo";
 export * from "./MoviesQuote";
 export * from "./QuoteOptions";
-export * from  "./GetQuote";
-export * from  "./QuoteEditIcon"
-export * from "./AddNewQuoteFromMoviesInnerPage"
+export * from "./GetQuote";
+export * from "./QuoteEditIcon";
+export * from "./AddNewQuoteFromMoviesInnerPage";
+export * from "./MovieForQuote";
