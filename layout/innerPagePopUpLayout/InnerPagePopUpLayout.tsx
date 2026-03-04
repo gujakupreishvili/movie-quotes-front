@@ -1,6 +1,8 @@
 import { Button, CloseIcon, QuoteEditIcon } from "@/components";
 import { useClosePopUp } from "@/hook/useClosePopUp";
 import { InnerPagePopUpLayoutProps } from "./type";
+import { useTranslation } from "next-i18next";
+import { MovieInnerTranslate } from "@/types/ MovieInnerTranslateType/type";
 
 export default function InnerPagePopUpLayout({
   children,
@@ -12,6 +14,8 @@ export default function InnerPagePopUpLayout({
   removeSlot
 }: InnerPagePopUpLayoutProps) {
   const { handleBackdropClick, modalRef } = useClosePopUp(onClose);
+  const { t } = useTranslation("movieInner");
+  const typedT = t as (key: keyof MovieInnerTranslate) => string;
   return (
     <div
       onClick={handleBackdropClick}
@@ -29,7 +33,7 @@ export default function InnerPagePopUpLayout({
             {edit && removeSlot && <div className="h-4 w-px bg-gray600"></div>}
             {removeSlot && removeSlot} 
             {!edit && removeSlot && (
-              <p className="hidden lg:flex text-gray500 -ml-5">Delete</p>
+              <p className="hidden lg:flex text-gray500 -ml-5">{typedT("delete")}</p>
             )}
           </div>
           <p className="text-white font-family-helvetica font-medium text-5 lg:text-6">

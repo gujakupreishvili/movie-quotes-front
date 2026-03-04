@@ -1,10 +1,12 @@
 import { Button, PlusIcon } from "@/components";
 import { useOpenPopUp } from "@/hook/useOpenPopUp";
 import InnerPagePopUpLayout from "@/layout/innerPagePopUpLayout/InnerPagePopUpLayout";
-import QuoteForm from "../Form/QuoteForm/QuoteForm";
+import QuoteForm from "@/components/Form/QuoteForm/QuoteForm";
+import { MovieInnerTranslate } from "@/types/ MovieInnerTranslateType/type";
 
-export default function AddNewQuoteFromMoviesInnerPage() {
-  const { isPopUp, handlePopUp } = useOpenPopUp();
+export default function AddNewQuoteFromMoviesInnerPage({typedT}: {typedT: (key: keyof MovieInnerTranslate) => string;}) {
+  const { isPopUp, handlePopUp,} = useOpenPopUp();
+
   return (
     <>
     <div>
@@ -12,7 +14,7 @@ export default function AddNewQuoteFromMoviesInnerPage() {
       onClick={handlePopUp}
         type="button"
         icon={PlusIcon}
-        text="Add qoute"
+        text={typedT("addNewQuote")}
         className="bg-red flex items-center px-3 py-1.5 rounded-sm gap-2 text-white font-family-helvetica-geo"
       />
     </div>

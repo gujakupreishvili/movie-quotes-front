@@ -4,5 +4,6 @@ export type UploadQuoteImgProps = {
   register?: UseFormRegisterReturn;
   hasError?: boolean;
   currentImage?: string;
+  typedT?:
 };
 

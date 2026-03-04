@@ -1,13 +1,20 @@
-import { EditIcon, EyeIcon, GetQoute, RemoveQuoteIcon, TrashIcon } from "@/components";
+import {
+  EditIcon,
+  EyeIcon,
+  GetQoute,
+  RemoveQuoteIcon,
+} from "@/components";
 import InnerPagePopUpLayout from "@/layout/innerPagePopUpLayout/InnerPagePopUpLayout";
 import { QuoteOptionsProps } from "./type";
 import { useQuoteOptions } from "./useQuoteOptios";
 import UpdateQuoteForm from "@/components/Form/updateQuoteForm/UpdateQuoteForm";
 
-
-export default function QuoteOptions({ quoteId, onClose }: QuoteOptionsProps) {
+export default function QuoteOptions({
+  quoteId,
+  onClose,
+  typedT,
+}: QuoteOptionsProps) {
   const {
-    setCheck,
     handleClose,
     isPopUp,
     check,
@@ -15,7 +22,6 @@ export default function QuoteOptions({ quoteId, onClose }: QuoteOptionsProps) {
     handleSwitchToEdit,
     data,
   } = useQuoteOptions({ onClose, quoteId });
-
 
   return (
     <>
@@ -28,7 +34,7 @@ export default function QuoteOptions({ quoteId, onClose }: QuoteOptionsProps) {
         >
           <EyeIcon />
           <p className="text-white font-family-helvetica-geo font-normal">
-            view quote
+            {typedT && typedT("viewQuote")}
           </p>
         </div>
         <div
@@ -39,15 +45,15 @@ export default function QuoteOptions({ quoteId, onClose }: QuoteOptionsProps) {
         >
           <EditIcon />
           <p className="text-white font-family-helvetica-geo font-normal">
-            Edit
+            {typedT &&  typedT("edit")}
           </p>
         </div>
-        <RemoveQuoteIcon id ={quoteId} text="Delete" />
+        <RemoveQuoteIcon id={quoteId} text={typedT && typedT("delete")} />
       </div>
       {isPopUp && check === "view" && (
         <InnerPagePopUpLayout
           onClose={handleClose}
-          name="View quote"
+          name={typedT && typedT("viewQuote")}
           removeSlot={<RemoveQuoteIcon id={quoteId} />}
           edit={EditIcon}
           quoteId={quoteId}
@@ -59,12 +65,13 @@ export default function QuoteOptions({ quoteId, onClose }: QuoteOptionsProps) {
 
       {isPopUp && check === "edit" && (
         <InnerPagePopUpLayout
-          name="Edit quote"
+          name={typedT && typedT("editQuote")}
           onClose={handleClose}
           removeSlot={<RemoveQuoteIcon id={quoteId} />}
         >
           <UpdateQuoteForm
             onClose={handleClose}
+            typedT={typedT}
             defaultValues={
               data
                 ? {
