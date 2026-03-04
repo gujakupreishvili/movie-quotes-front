@@ -1,7 +1,8 @@
 import { useGetQuoteById } from "@/hook/NewsFeedhook/useGetQuoteById";
-import { CommentIcon, HeartIcon } from "@/components";
+import { CommentIcon, Like} from "@/components";
 import { Comment } from "@/components/GetNewsFeed/type";
 import { GetQuoteProps } from "./type";
+
 
 export default function GetQoute({ id }: GetQuoteProps) {
   const { data } = useGetQuoteById(id);
@@ -27,10 +28,7 @@ export default function GetQoute({ id }: GetQuoteProps) {
           <p className="text-white">{data?.comments?.length}</p>
           <CommentIcon />
         </div>
-        <div className="flex items-center gap-3">
-          <p className="text-white">{data?.likes_count}</p>
-          <HeartIcon />
-        </div>
+       {data && <Like quoteId={data.id} likesCount={data.likes_count} isLiked={data.is_liked} />}
       </div>
       <hr className="bg-gray-600 w-full h-0.5 border-none" />
       <div className="h-100">
