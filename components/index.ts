@@ -35,3 +35,4 @@ export * from "./AddNewQuoteFromMoviesInnerPage";
 export * from "./MovieForQuote";
 export * from "./RemoveQuoteIcon"
 export * from "./Like"
+export * from "./Quotecomment"
