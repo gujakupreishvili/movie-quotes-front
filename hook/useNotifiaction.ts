@@ -1,6 +1,6 @@
 import echo from '@/lib/echo';
 import { useEffect, useState } from 'react';
-export const useNotifications = (userId: number) => {
+export const useNotifications = (userId: number | undefined) => {
   const [unreadCount, setUnreadCount] = useState(0);
 
   useEffect(() => {
