@@ -33,6 +33,7 @@ export * from "./GetQuote";
 export * from "./QuoteEditIcon";
 export * from "./AddNewQuoteFromMoviesInnerPage";
 export * from "./MovieForQuote";
-export * from "./RemoveQuoteIcon"
-export * from "./Like"
-export * from "./Quotecomment"
+export * from "./RemoveQuoteIcon";
+export * from "./Like";
+export * from "./Quotecomment";
+export * from "./GetNotification";
