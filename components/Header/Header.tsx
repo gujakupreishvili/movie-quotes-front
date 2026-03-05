@@ -1,9 +1,8 @@
-import { Button } from "../Button";
-import { Bell, ChangeLanguage, Hamburger, Search } from "@/components";
+import { Bell, Button, ChangeLanguage, Hamburger, Search } from "@/components";
 import { useHeader } from "./useHeader";
 
 export default function Header() {
-  const { typedT, isAuth, isHomePage } = useHeader();
+  const { typedT, isAuth, isHomePage , unreadCount } = useHeader();
   return (
     <header
       className={`fixed flex it justify-between w-full px-4 lg:px-17.5  ${
@@ -24,7 +23,7 @@ export default function Header() {
       )}
       <div className="flex gap-9 items-center">
         {!isHomePage && <Search />}
-        {isAuth && <Bell />}
+        {isAuth && <Bell unreadCount={unreadCount} />}
         <ChangeLanguage />
         {isHomePage && (
           <div className="flex flex-row-reverse lg:flex-row gap-2">
