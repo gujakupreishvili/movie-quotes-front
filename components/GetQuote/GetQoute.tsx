@@ -1,37 +1,46 @@
 import { useGetQuoteById } from "@/hook/NewsFeedhook/useGetQuoteById";
-import { CommentIcon, Like} from "@/components";
+import { CommentIcon, Like, QuoteComment } from "@/components";
 import { Comment } from "@/components/GetNewsFeed/type";
 import { GetQuoteProps } from "./type";
-
 
 export default function GetQoute({ id }: GetQuoteProps) {
   const { data } = useGetQuoteById(id);
 
   return (
-    <div className="flex flex-col px-4 gap-4 h-[80vh] overflow-y-auto">
-      <div className="flex items-start justify-between border border-gray600 px-2 py-1 h-14 rounded-xs">
+    <div className="flex flex-col px-4 gap-4 h-[75vh] lg:h-[77vh] mb-5">
+      <div className="flex items-start justify-between border border-gray600 px-2 py-1 h-14 rounded-xs shrink-0">
         <h1 className="text-white">{data?.quote_en}</h1>
         <p className="text-gray600">Eng</p>
       </div>
-      <div className="flex items-start justify-between border border-gray600 px-2 py-1 h-14 rounded-xs">
+
+      <div className="flex items-start justify-between border border-gray600 px-2 py-1 h-14 rounded-xs shrink-0">
         <h1 className="text-white">{data?.quote_ka}</h1>
         <p className="text-gray600">ქარ</p>
       </div>
-      <div className="w-full h-70 rounded-xs">
+
+      <div className="w-full h-48 rounded-xs shrink-0">
         <img
           src={data?.image}
           className="object-cover w-full h-full rounded-sm"
         />
       </div>
-      <div className=" flex items-center gap-5">
+
+      <div className="flex items-center gap-5 shrink-0">
         <div className="flex items-center gap-3">
           <p className="text-white">{data?.comments?.length}</p>
           <CommentIcon />
         </div>
-       {data && <Like quoteId={data.id} likesCount={data.likes_count} isLiked={data.is_liked} />}
+        {data && (
+          <Like
+            quoteId={data.id}
+            likesCount={data.likes_count}
+            isLiked={data.is_liked}
+          />
+        )}
       </div>
-      <hr className="bg-gray-600 w-full h-0.5 border-none" />
-      <div className="h-100">
+
+      <hr className="bg-gray-600 w-full h-0.5 border-none shrink-0" />
+      <div className="flex-1 overflow-y-auto min-h-0">
         {data?.comments?.map((comment: Comment) => (
           <div key={comment?.id}>
             <div className="flex items-center gap-3">
@@ -47,13 +56,8 @@ export default function GetQoute({ id }: GetQuoteProps) {
           </div>
         ))}
       </div>
-      <div className="flex  gap-3 mb-10">
-        <div className="h-10 w-10 rounded-3xl bg-white">img</div>
-        <input
-          type="text"
-          placeholder="Write a comment"
-          className="bg-gray800 w-full outline-none rounded-sm px-3 text-white font-family-helvetica"
-        />
+      <div className="shrink-0">
+        <QuoteComment id={id} />
       </div>
     </div>
   );
