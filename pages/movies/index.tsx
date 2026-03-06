@@ -7,7 +7,7 @@ import InnerPagePopUpLayout from "@/layout/innerPagePopUpLayout/InnerPagePopUpLa
 
 export const getStaticProps = getTranslations(["header", "sidebar", "movies"]);
 export default function Movies() {
-  const { data, typedT, isPopUp, handlePopUp } = useGetAllMovies();
+  const { data, typedT, isPopUp, handlePopUp, setSearch } = useGetAllMovies();
   return (
     <InnerPageLayout>
       <div className="flex flex-col w-full max-w-225 px-5">
@@ -26,6 +26,7 @@ export default function Movies() {
               <input
                 type="text"
                 placeholder={typedT("searchPlaceholder")}
+                onChange={(e) => setSearch(e.target.value)}
                 className="w-15.75 focus:w-60 placeholder:text-gray300 outline-none transition-all duration-300 focus:border-b focus:border-gray600 text-white"
               />
             </div>
