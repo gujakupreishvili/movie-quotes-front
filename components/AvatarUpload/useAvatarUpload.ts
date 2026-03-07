@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { updateUserInfo } from "@/services/updateUserInfo";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { GETUSERINFO_SHOW_QUERY_KEY } from "@/config/queryKeyConfig";
@@ -14,6 +14,12 @@ export const useAvatarUpload = (currentAvatar: string) => {
   const router = useRouter();
   const { t } = useTranslation("profile");
   const typedT = t as (key: keyof ProfileTranslate) => string;
+
+  useEffect(() => {
+    if (currentAvatar) {
+      setPreview(currentAvatar);
+    }
+  }, [currentAvatar]);
 
   const { mutate, isPending } = useMutation({
     mutationFn: (file: File) => {
