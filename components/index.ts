@@ -23,4 +23,7 @@ export * from "./UpdateUserInput";
 export * from "./AvatarUpload";
 export * from "./AvatarUploadDesktop";
 export * from "./UpdateUserInputDesktop";
-export * from  "./PasswordRules"
+export * from "./PasswordRules";
+export * from "./UpdateMovieIcon";
+export * from "./RemoveMovieIcon";
+export * from "./MoviesInnerInfo";

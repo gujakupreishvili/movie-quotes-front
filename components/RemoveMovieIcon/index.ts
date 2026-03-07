@@ -1,0 +1,1 @@
+export {default as RemoveMovieIcon} from "./RemoveMovieIcon"
