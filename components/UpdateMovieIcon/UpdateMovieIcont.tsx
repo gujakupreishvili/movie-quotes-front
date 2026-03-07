@@ -1,5 +1,5 @@
 import { EditIcon } from "@/components";
 
-export default function UpdateMovieIcont() {
+export default function UpdateMovieIcon() {
   return <EditIcon />;
 }
