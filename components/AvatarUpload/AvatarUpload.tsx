@@ -10,6 +10,7 @@ export default function AvatarUpload({ currentAvatar }: AvatarProps) {
       <img
         src={preview}
         alt="profile img"
+        referrerPolicy="no-referrer"
         className={`w-47 h-47 rounded-[97px] cursor-pointer ${
           isPending ? "opacity-50" : ""
         }`}
