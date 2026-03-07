@@ -1,7 +1,6 @@
 import { TSUpdateUserSchema } from "@/types/UserType.ts/type";
 import { UpdateUserInputDesktopProps } from "./type";
 import { CloseEyeIcon } from "@/components";
-import { useState } from "react";
 import { useUpdateUserDesktop } from "./useUpdateUserInputDesktop";
 
 export default function UpdateUserInputDesktop({
@@ -15,6 +14,7 @@ export default function UpdateUserInputDesktop({
     showPassword,
     setShowConfirmPassword,
     setShowPassword,
+    typedT
   } = useUpdateUserDesktop();
 
   return (
@@ -47,7 +47,7 @@ export default function UpdateUserInputDesktop({
       {field === "password" && (
         <>
           <p className="text-white font-family-helvetica text-base mt-6">
-            Confirm password
+            {typedT("confrimNewPassword")}
           </p>
           <div className="relative w-[80%]">
             <input

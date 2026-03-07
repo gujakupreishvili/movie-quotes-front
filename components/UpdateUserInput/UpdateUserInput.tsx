@@ -17,6 +17,7 @@ export default function UpdateUserInput({
     showConfirm,
     errors,
     handleEditClick,
+    typedT
   } = useUpdateUserInfo(onCancel);
   const fieldValue = watch(field);
 
@@ -40,7 +41,7 @@ export default function UpdateUserInput({
               {field === "password" && (
                 <>
                   <p className="text-start w-full mt-3 text-sm font-family-helvetica font-normal text-white">
-                    Confrim password
+                    {typedT("confrimNewPassword")}
                   </p>
                   <input
                     type="password"
@@ -56,13 +57,13 @@ export default function UpdateUserInput({
                 onClick={onCancel}
                 className="text-gray500 text-lg font-family-helvetica font-normal"
               >
-                Cancel
+                {typedT("cancle")}
               </p>
               <Button
                 type="button"
-                text="Edit"
+                text={typedT("edit")}
                 onClick={() => handleEditClick(field, fieldValue)}
-                className="bg-red text-white px-2 rounded-sm w-17.25 h-9.5"
+                className="bg-red text-white px-3 rounded-sm  h-9.5"
               />
             </div>
           </>
@@ -75,19 +76,19 @@ export default function UpdateUserInput({
             }}
           >
             <div className="bg-darkPurple absolute  rounded-tl-lg rounded-tr-lg flex flex-col justify-center items-center h-58.75 px-4 w-[80%]">
-              <p className="text-white text-lg font-family-helvetica">
-                Are you sure to make changes?
+              <p className="text-white text-lg font-family-helvetica text-center">
+               {typedT("areYouSure")}
               </p>
               <div className="flex items-center px-4 w-full justify-between mt-7">
                 <p
                   onClick={() => setShowConfirm(false)}
                   className="text-gray500 text-lg font-family-helvetica font-normal"
                 >
-                  Cancel
+               {typedT("cancle")}
                 </p>
                 <Button
                   type="submit"
-                  text={isPending ? "Saving..." : "Confirm"}
+                  text={isPending ? "Saving..." : typedT("saveChanges")}
                   className="bg-red text-white px-2 rounded-sm w-20.25 h-9.5"
                 />
               </div>

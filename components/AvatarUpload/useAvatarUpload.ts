@@ -4,12 +4,16 @@ import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { GETUSERINFO_SHOW_QUERY_KEY } from "@/config/queryKeyConfig";
 import { useRouter } from "next/router";
 import { TSUpdateUserSchema } from "@/types/UserType.ts/type";
+import { useTranslation } from "next-i18next";
+import { ProfileTranslate } from "@/types/ProfileTranslateType/type";
 
 export const useAvatarUpload = (currentAvatar: string) => {
   const [preview, setPreview] = useState<string>(currentAvatar);
   const inputRef = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
   const router = useRouter();
+  const { t } = useTranslation("profile");
+  const typedT = t as (key: keyof ProfileTranslate) => string;
 
   const { mutate, isPending } = useMutation({
     mutationFn: (file: File) => {
@@ -41,5 +45,6 @@ export const useAvatarUpload = (currentAvatar: string) => {
     inputRef,
     isPending,
     handleChange,
+    typedT
   };
 };

@@ -1,0 +1,21 @@
+export type ProfileTranslate = {
+  uploadNewPhoto: string;
+  userName: string;
+  email: string;
+  password: string;
+  edit: string;
+  enternewUserName: string;
+  enternewEmail: string;
+  enternewPassword: string;
+  confrimPassword: string;
+  cancle: string;
+  edi: string;
+  areYouSure: string;
+  saveChanges: string;
+  passwordShoulContainc: string;
+  "8 or more characters": string;
+  "15 lowercase character": string;
+  newPassword: string;
+  confrimNewPassword: string;
+  myProfile: string;
+};

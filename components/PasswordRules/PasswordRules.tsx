@@ -2,12 +2,12 @@ import { PasswordRulesProps } from "./type";
 import { usePasswordRules } from "./usePasswordRules";
 
 export default function PasswordRules({ watch }: PasswordRulesProps) {
-  const { isMaxLength, isMinLength } = usePasswordRules({ watch });
+  const { isMaxLength, isMinLength, typedT } = usePasswordRules({ watch });
 
   return (
     <div className="border rounded-xs border-gray600 w-[80%] bg-slate p-6 mt-4">
       <p className="text-white text-sm font-family-helvetica font-normal pb-4">
-        Passwords should contain:
+      {typedT("passwordShoulContainc")}
       </p>
       <div className="flex items-center gap-2 pb-2">
         <div
@@ -20,7 +20,7 @@ export default function PasswordRules({ watch }: PasswordRulesProps) {
             isMinLength ? "text-white" : "text-gray500"
           }`}
         >
-          8 or more characters
+          {typedT("8 or more characters")}
         </p>
       </div>
       <div className="flex items-center gap-2">
@@ -34,7 +34,7 @@ export default function PasswordRules({ watch }: PasswordRulesProps) {
             isMaxLength ? "text-white" : "text-gray500"
           }`}
         >
-          15 lowercase character
+        {typedT("15 lowercase character")}
         </p>
       </div>
     </div>
