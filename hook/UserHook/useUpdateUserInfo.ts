@@ -12,6 +12,7 @@ import { useState } from "react";
 export const useUpdateUserInfo = (onCancel: () => void) => {
   const [showConfirm, setShowConfirm] = useState(false);
   const queryClient = useQueryClient();
+  const [avatarPreview, setAvatarPreview] = useState<string>("");
   const router = useRouter();
 
   const {
@@ -19,7 +20,8 @@ export const useUpdateUserInfo = (onCancel: () => void) => {
     formState: { errors },
     handleSubmit,
     watch,
-    trigger
+    trigger,
+    reset,
   } = useForm<TSUpdateUserSchema>({
     resolver: zodResolver(updateUserValidationSchema),
   });
@@ -45,6 +47,7 @@ export const useUpdateUserInfo = (onCancel: () => void) => {
       queryClient.invalidateQueries({
         queryKey: [GETUSERINFO_SHOW_QUERY_KEY],
       });
+      setAvatarPreview("");
       onCancel();
     },
 
@@ -68,6 +71,9 @@ export const useUpdateUserInfo = (onCancel: () => void) => {
     watch,
     setShowConfirm,
     showConfirm,
-    handleEditClick
+    handleEditClick,
+    reset,
+    avatarPreview,
+    setAvatarPreview
   };
 };
