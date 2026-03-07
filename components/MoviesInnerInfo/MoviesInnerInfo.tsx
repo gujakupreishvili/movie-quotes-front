@@ -3,9 +3,9 @@ import { Genre } from "./type";
 import {
   Button,
   EditIcon,
+  MoviesQoute,
   PlusIcon,
   RemoveMovieIcon,
-  TrashIcon,
   UpdateMovieIcon,
 } from "@/components";
 
@@ -13,8 +13,8 @@ export default function MoviesInnerInfo() {
   const { data } = useGetMovieById();
 
   return (
-    <div className="flex flex-col px-9 w-full">
-      <div className="flex flex-col w-full gap-6 lg:flex-row">
+    <div className="flex flex-col  w-full">
+      <div className="flex flex-col w-full gap-6 lg:flex-row px-9">
         <img
           src={data?.data?.movie.poster_url}
           alt="movie img"
@@ -63,9 +63,10 @@ export default function MoviesInnerInfo() {
               <RemoveMovieIcon />
             </div>
           </div>
-          <hr className="bg-gray-600 w-full h-0.5 mb-15 lg:hidden" />
+          <hr className="bg-gray-600 w-full h-0.5 mb-10 lg:hidden" />
         </div>
       </div>
+      <MoviesQoute data={data?.data.movie.quotes}  />
     </div>
   );
 }
