@@ -2,7 +2,7 @@ import { Bell, Button, ChangeLanguage, Hamburger, Search } from "@/components";
 import { useHeader } from "./useHeader";
 
 export default function Header() {
-  const { typedT, isAuth, isHomePage , unreadCount } = useHeader();
+  const { typedT, isAuth, isHomePage, unreadCount, logOut } = useHeader();
   return (
     <header
       className={`fixed flex it justify-between w-full px-4 lg:px-17.5  ${
@@ -51,6 +51,7 @@ export default function Header() {
         )}
         {!isHomePage && (
           <Button
+            onClick={logOut}
             className="border border-white rounded-sm text-white w-18 lg:w-24 h-10 font-family-helvetica font-normal cursor-pointer  hidden lg:flex items-center justify-center "
             text={typedT("logOut")}
             type="button"
