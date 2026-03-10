@@ -6,5 +6,11 @@
   " markasRead": "Mark as all read",
   "min ago": "min ago",
   "houre ago": "houre ago",
-  "day ago": "day ago"
+  "day ago": "day ago",
+  "Enter" : "Enter",
+  "toSearchMOvie": "to search movies",
+  "toSearchQuote":"to search quotes",
+  "search": "Search"
+
+
 }

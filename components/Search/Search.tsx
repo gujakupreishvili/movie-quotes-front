@@ -22,7 +22,7 @@ export default function Search({ typedT }: { typedT: (key: keyof headerTranslate
               onChange={(e) => handleSearchChange(e.target.value)}
               type="text"
               value={searchValue}
-              placeholder="Search"
+              placeholder={typedT("search")}
               className="text-white placeholder:text-white font-family-helvetica-geo font-medium w-full outline-0"
             />
           </div>

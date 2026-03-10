@@ -7,4 +7,8 @@ export type headerTranslateType = {
   minAgo: string;
   hourAgo: string;
   dayAgo: string;
+  Enter: string;
+  toSearchMOvie: string;
+  toSearchQuote: string;
+  search: string;
 };
