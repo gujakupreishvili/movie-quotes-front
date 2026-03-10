@@ -1,3 +1,4 @@
+import { ROUTES } from "@/config/routesConfig";
 import { useAuth } from "@/hook/useAuth";
 import { useLogOut } from "@/hook/useLogOut";
 import { useNotifications } from "@/hook/useNotifiaction";
@@ -15,12 +16,14 @@ export const useHeader = () => {
   const { data } = useGetUserInfo();
   const { unreadCount } = useNotifications(data?.data.id);
   const {mutate: logOut} = useLogOut()
+  const isNewsFeed = router.pathname === ROUTES.NEWSFEED;
 
   return {
     typedT,
     isAuth,
     isHomePage,
     unreadCount,
-    logOut
+    logOut,
+    isNewsFeed
   };
 };
