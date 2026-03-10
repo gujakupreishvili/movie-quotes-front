@@ -5,10 +5,12 @@ export const useCheckRoute = () => {
   const router = useRouter();
   const isMoviesPage = router.pathname === ROUTES.MOVIES || router.pathname.startsWith("/movies/");
   const isNewsFeed = router.pathname === ROUTES.NEWSFEED;
+  const isProfile = router.pathname ===  ROUTES.PROFILE
 
   return  {
     isMoviesPage,
-    isNewsFeed
+    isNewsFeed,
+    isProfile
   }
 
 }
