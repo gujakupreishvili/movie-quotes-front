@@ -7,15 +7,15 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { useForm } from "react-hook-form";
 import { MOVIES_SHOW_QUERY_KEY } from "@/config/queryKeyConfig";
-
 import { useTranslation } from "next-i18next";
-import { moviesTranslateType } from "@/types/MoviesTranslateType/moviesTranslateType";
+import { MoviesTranslateType } from "@/types/MoviesTranslateType/type";
+
 
 export const useCreateMovie = ({onClose}: MoviesProps) => {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { t } = useTranslation("movies");
-  const typedT = t as (key: keyof moviesTranslateType) => string;
+  const typedT = t as (key: keyof MoviesTranslateType) => string;
   const {
     register,
     handleSubmit,
