@@ -4,4 +4,5 @@ export type WriteQuoteTranslations = {
   chooseFile: string;
   uploadImg: string;
   post: string;
+  searchQoutePlaceholder: string;
 };

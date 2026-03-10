@@ -3,5 +3,6 @@
   "chooseMovie": "ChooseMovie",
   "chooseFile": "ChooseFile",
   "uploadImg": "Upload image",
-  "post": "Post"
+  "post": "Post",
+  "searchQoutePlaceholder":"Enter @ to search movies, Enter # to search quotes"
 }
