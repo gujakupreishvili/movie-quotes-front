@@ -1,8 +1,6 @@
 import { Button, CloseIcon, QuoteEditIcon } from "@/components";
-import { useClosePopUp } from "@/hook/useClosePopUp";
 import { InnerPagePopUpLayoutProps } from "./type";
-import { useTranslation } from "next-i18next";
-import { MovieInnerTranslate } from "@/types/ MovieInnerTranslateType/type";
+import { useInnerPagePopUpLayout } from "./useInnerPagePopUpLayout";
 
 export default function InnerPagePopUpLayout({
   children,
@@ -13,9 +11,8 @@ export default function InnerPagePopUpLayout({
   onEditOpen,
   removeSlot
 }: InnerPagePopUpLayoutProps) {
-  const { handleBackdropClick, modalRef } = useClosePopUp(onClose);
-  const { t } = useTranslation("movieInner");
-  const typedT = t as (key: keyof MovieInnerTranslate) => string;
+  const {handleBackdropClick,modalRef,typedT ,data} = useInnerPagePopUpLayout({onClose})
+
   return (
     <div
       onClick={handleBackdropClick}
@@ -47,9 +44,9 @@ export default function InnerPagePopUpLayout({
           />
         </div>
         {/* this will change with user info */}
-        <div className="flex items-center gap-4 px-4 my-7">
-          <div className="bg-white w-10 h-10 rounded-4xl">img</div>
-          <h3 className="text-white">Kaci vinme</h3>
+        <div className="flex items-center gap-2 px-4 my-7">
+          <img className="bg-white w-10 h-10 rounded-4xl" src={data?.data.avatar} alt="" />
+          <h3 className="text-white">{data?.data.name}</h3>
         </div>
         {children}
       </div>
