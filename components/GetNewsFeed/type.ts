@@ -15,6 +15,7 @@ export type QuoteProps = {
   image: string;
   movie_id: number;
   likes_count: number;
+  is_liked: boolean;
   comments_count: number;
   author: Author;
   comments: Comment[];

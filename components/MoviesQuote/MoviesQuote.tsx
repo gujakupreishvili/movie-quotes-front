@@ -1,11 +1,4 @@
-import {
-  CommentIcon,
-  DotsIcon,
-  HeartIcon,
-  PlusIcon,
-  Button,
-  QuoteOptions,
-} from "@/components";
+import { CommentIcon, DotsIcon, Button, QuoteOptions, Like } from "@/components";
 import { MoviesQuoteProps } from "./type";
 import { useState } from "react";
 import AddNewQuoteFromMoviesInnerPage from "@/components/AddNewQuoteFromMoviesInnerPage/AddNewQuoteFromMoviesInnerPage";
@@ -16,17 +9,17 @@ export default function MoviesQuote({ data, typedT }: MoviesQuoteProps) {
     <div className="flex flex-col gap-6 lg:w-[60%] lg:pl-9 ">
       <div className="flex flex-col px-9 lg:px-0 lg:flex-row lg:items-center lg:mt-7 lg:mb-3 mb-5 ">
         <h2 className="text-white font-family-helvetica-geo font-medium text-2xl lg:hidden">
-         {typedT("addQuote")}
+          {typedT("addQuote")}
         </h2>
         <h2 className="text-white font-family-helvetica-geo font-medium text-2xl hidden lg:flex">
-         {typedT("quote")}
+          {typedT("quote")}
         </h2>
         <p className="text-white font-family-helvetica-geo font-medium text-base lg:pt-1 lg:pl-1">
-          ({typedT('total')} {data?.length})
+          ({typedT("total")} {data?.length})
         </p>
         <div className=" hidden lg:flex w-px h-5 bg-gray600 mt-1 mx-3"></div>
         <div className="hidden lg:flex">
-        <AddNewQuoteFromMoviesInnerPage typedT={typedT}  />
+          <AddNewQuoteFromMoviesInnerPage typedT={typedT} />
         </div>
       </div>
 
@@ -55,10 +48,11 @@ export default function MoviesQuote({ data, typedT }: MoviesQuoteProps) {
                     <p className="text-white">{quote.comments_count}</p>
                     <CommentIcon />
                   </div>
-                  <div className="flex items-center gap-3">
-                    <p className="text-white">{quote.likes_count}</p>
-                    <HeartIcon />
-                  </div>
+                  <Like
+                    quoteId={quote.id}
+                    likesCount={quote.likes_count}
+                    isLiked={quote.is_liked}
+                  />
                 </div>
                 <div className="lg:hidden relative">
                   <div
@@ -73,7 +67,10 @@ export default function MoviesQuote({ data, typedT }: MoviesQuoteProps) {
                       className="flex lg:hidden absolute -top-44 -right-2"
                       onClick={(e) => e.stopPropagation()}
                     >
-                      <QuoteOptions quoteId={quote.id}  onClose={() => setIsOpen(null)} />
+                      <QuoteOptions
+                        quoteId={quote.id}
+                        onClose={() => setIsOpen(null)}
+                      />
                     </div>
                   )}
                 </div>
@@ -89,7 +86,11 @@ export default function MoviesQuote({ data, typedT }: MoviesQuoteProps) {
               </div>
               {isOpen === quote.id && (
                 <div className="hidden lg:flex absolute  top-9 right-2 z-50">
-                  <QuoteOptions quoteId={quote.id}  onClose={() => setIsOpen(null)} typedT={typedT} />
+                  <QuoteOptions
+                    quoteId={quote.id}
+                    onClose={() => setIsOpen(null)}
+                    typedT={typedT}
+                  />
                 </div>
               )}
             </div>

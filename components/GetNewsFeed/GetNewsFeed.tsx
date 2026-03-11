@@ -1,6 +1,7 @@
 import { useGetNewsFeed } from "@/hook/NewsFeedhook/useGetNewsFeed";
 import { Comment, QuoteProps } from "./type";
-import { CommentIcon, HeartIcon } from "@/components";
+import { CommentIcon, Like} from "@/components";
+
 
 export default function GetNewsFeed() {
   const { data } = useGetNewsFeed();
@@ -32,15 +33,12 @@ export default function GetNewsFeed() {
           <p className="text-white font-family-helvetica text-base">({res.release_year})</p>
           </div>
           <img src={res.image} alt="" className="rounded-xl" />
-          <div className="flex items-center gap-5">
-            <div className="flex items-center gap-3 mt-3">
+          <div className="flex items-center gap-5 mt-4">
+            <div className="flex items-center gap-3">
               <p className="text-white">{res.comments_count}</p>
               <CommentIcon />
             </div>
-            <div className="flex items-center gap-3 mt-3">
-              <p className="text-white">{res.likes_count}</p>
-              <HeartIcon />
-            </div>
+            <Like quoteId={res.id} likesCount={res.likes_count} isLiked={res.is_liked} />
           </div>
           <hr className="h-px w-full text-gray600 my-3" />
           <div className="h-50 overflow-y-auto">
