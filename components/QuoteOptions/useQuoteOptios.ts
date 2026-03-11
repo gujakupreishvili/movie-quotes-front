@@ -1,10 +1,13 @@
+import { useGetQuoteById } from "@/hook/NewsFeedhook/useGetQuoteById";
 import { useOpenPopUp } from "@/hook/useOpenPopUp";
 import { useState } from "react";
+import { QuoteOptionsProps } from "./type";
 
 
-export const useQuoteOptions = ({ onClose }: {onClose: ()=> void}) => {
+export const useQuoteOptions = ({ onClose, quoteId }: QuoteOptionsProps) => {
   const [check, setCheck] = useState<string | null>(null);
   const { isPopUp, handlePopUp } = useOpenPopUp();
+  const { data } = useGetQuoteById(quoteId);
 
   const handleClose = () => {
     handlePopUp();
@@ -28,5 +31,6 @@ export const useQuoteOptions = ({ onClose }: {onClose: ()=> void}) => {
     handleClose,
     handleOptionClick,
     handleSwitchToEdit,
+    data
   };
 };

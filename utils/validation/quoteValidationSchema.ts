@@ -2,7 +2,7 @@ import { z } from "zod";
 const georgianRegex = /^[\u10D0-\u10FF\s]+$/;
 const englishRegex = /^[a-zA-Z\s]+$/;
 
-export const quoteValidationSchema = z.object({
+const baseQuoteSchema = z.object({
   quote: z.object({
     en: z
       .string()
@@ -13,6 +13,10 @@ export const quoteValidationSchema = z.object({
       .min(1, "ციტატა (KA) სავალდებულოა")
       .regex(georgianRegex, "მხოლოდ ქართული ასოები"),
   }),
+  movie_id: z.number().min(1, "Movie ID is required"),
+});
+
+export const quoteValidationSchema = baseQuoteSchema.extend({
   quote_image: z
     .custom<FileList>(
       (val) => val instanceof FileList || typeof window === "undefined"
@@ -22,5 +26,19 @@ export const quoteValidationSchema = z.object({
       (files) => files[0]?.type.startsWith("image/"),
       "Only image format is allowed"
     ),
-  movie_id: z.number().min(1, "Movie ID is required"),  
+});
+
+export const updateQuoteValidationSchema = baseQuoteSchema.extend({
+  quote_image: z
+    .custom<FileList | undefined>(
+      (val) =>
+        val === undefined ||
+        val instanceof FileList ||
+        typeof window === "undefined"
+    )
+    .refine(
+      (files) => !(files instanceof FileList) || files.length === 0 || files[0]?.type.startsWith("image/"),
+      "Only image format is allowed"
+    )
+    .optional(),
 });
