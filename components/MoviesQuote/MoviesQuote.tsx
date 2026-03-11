@@ -70,6 +70,7 @@ export default function MoviesQuote({ data, typedT }: MoviesQuoteProps) {
                       <QuoteOptions
                         quoteId={quote.id}
                         onClose={() => setIsOpen(null)}
+                        typedT={typedT}
                       />
                     </div>
                   )}
