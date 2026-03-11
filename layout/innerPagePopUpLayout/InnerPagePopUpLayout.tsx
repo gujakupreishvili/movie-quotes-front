@@ -6,10 +6,10 @@ export default function InnerPagePopUpLayout({
   children,
   name,
   onClose,
-  removeIcon,
   edit,
   quoteId,
   onEditOpen,
+  removeSlot
 }: InnerPagePopUpLayoutProps) {
   const { handleBackdropClick, modalRef } = useClosePopUp(onClose);
   return (
@@ -19,23 +19,17 @@ export default function InnerPagePopUpLayout({
     >
       <div
         ref={modalRef}
-        className="bg-slate flex flex-col lg:rounded-xl w-full max-w-170"
+        className={`bg-slate flex flex-col lg:rounded-xl w-full max-w-170 `}
       >
-        <div className="flex relative w-full items-center justify-center py-7 lg:py-4 border-b border-gray600">
+        <div className={`flex relative w-full items-center justify-center py-7 lg:py-4 border-b border-gray600`}>
           <div className="absolute left-4 flex items-center gap-2">
             {edit && (
               <QuoteEditIcon quoteId={quoteId} onEditOpen={onEditOpen} />
             )}
-            {edit && removeIcon && <div className="h-4 w-px bg-gray600"></div>}
-            {removeIcon && (
-              <div className="flex items-center">
-                <Button type="button" icon={removeIcon} />
-                {!edit && (
-                  <p className="hidden lg:flex text-gray600 font-family-helvetica-geo">
-                    Delete
-                  </p>
-                )}
-              </div>
+            {edit && removeSlot && <div className="h-4 w-px bg-gray600"></div>}
+            {removeSlot && removeSlot} 
+            {!edit && removeSlot && (
+              <p className="hidden lg:flex text-gray500 -ml-5">Delete</p>
             )}
           </div>
           <p className="text-white font-family-helvetica font-medium text-5 lg:text-6">

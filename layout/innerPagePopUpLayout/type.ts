@@ -4,7 +4,7 @@ export type InnerPagePopUpLayoutProps = {
   children: ReactNode;
   name?:string;
   onClose: () => void;
-  removeIcon?: ComponentType;
+  removeSlot?: React.ReactNode;
   edit?: ComponentType; 
   quoteId?:number ;
   onEditOpen?: () => void;
