@@ -13,13 +13,13 @@ export const useNotifications = (userId: number | undefined) => {
   const [unreadCount, setUnreadCount] = useState(findUnreadCount);
   
 
-  const ExtraCount = useRef(0);
+  const extraCount = useRef(0);
   const prevServerCount = useRef(findUnreadCount);
 
   useEffect(() => {
     if (prevServerCount.current !== findUnreadCount) {
       prevServerCount.current = findUnreadCount;
-      ExtraCount.current = 0;
+      extraCount.current = 0;
       setUnreadCount(findUnreadCount);
     }
   }, [findUnreadCount]);
@@ -30,12 +30,12 @@ export const useNotifications = (userId: number | undefined) => {
     echo
       .private(`notifications.${userId}`)
       .listen(".quote.liked", () => {
-        ExtraCount.current += 1;
-        setUnreadCount(prevServerCount.current + ExtraCount.current);
+        extraCount.current += 1;
+        setUnreadCount(prevServerCount.current + extraCount.current);
       })
       .listen(".quote.commented", () => {
-        ExtraCount.current += 1;
-        setUnreadCount(prevServerCount.current + ExtraCount.current);
+        extraCount.current += 1;
+        setUnreadCount(prevServerCount.current + extraCount.current);
       });
 
     return () => {
