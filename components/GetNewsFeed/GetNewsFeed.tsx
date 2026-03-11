@@ -1,6 +1,6 @@
 import { useGetNewsFeed } from "@/hook/NewsFeedhook/useGetNewsFeed";
 import { Comment, QuoteProps } from "./type";
-import { CommentIcon, Like} from "@/components";
+import { CommentIcon, Like, QuoteComment} from "@/components";
 
 
 export default function GetNewsFeed() {
@@ -57,10 +57,7 @@ export default function GetNewsFeed() {
               </div>
             ))}
           </div>
-          <div className="flex  gap-3">
-            <div className="h-10 w-10 rounded-3xl bg-white">img</div>
-            <input type="text" placeholder="Write a comment" className="bg-gray800 w-full outline-none rounded-sm px-3 text-white font-family-helvetica" />
-          </div>
+            <QuoteComment id = {res.id}  />
         </div>
       ))}
     </div>
