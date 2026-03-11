@@ -10,7 +10,7 @@ export default function SignUpForm({
 }: signUpProps) {
   return (
     <form
-      className="flex flex-col items-start w-full gap-6 mt-4 max-w-93.75"
+      className="flex flex-col items-start w-full gap-6 mt-4 "
       onSubmit={handleSubmit(onSubmit)}
     >
       <Input
