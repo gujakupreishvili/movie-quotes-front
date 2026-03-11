@@ -1,3 +1,4 @@
+import { MovieInnerTranslate } from "@/types/ MovieInnerTranslateType/type";
 import { quoteValidationSchema } from "@/utils/validation/quoteValidationSchema";
 import z from "zod";
 
@@ -14,4 +15,5 @@ export type QuoteFormProps = Close & {
     movie_id: number;
     quote_image?: string;
   };
+  typedT?: (key: keyof MovieInnerTranslate) => string
 };

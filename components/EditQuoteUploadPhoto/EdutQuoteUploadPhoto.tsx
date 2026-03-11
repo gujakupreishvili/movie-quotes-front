@@ -1,15 +1,29 @@
-import { PhotoIcon } from "../Icons";
+import { PhotoIcon } from "@/components";
 import { UploadQuoteImgProps } from "./type";
 import { useUploadImg } from "./useUploadImg";
 
-export default function EdutQuoteUploadPhoto({register,hasError, currentImage}:UploadQuoteImgProps) {
-  const {preview, handleChange,inputRef} =useUploadImg({register,currentImage})
+export default function EdutQuoteUploadPhoto({
+  register,
+  currentImage,
+  typedT,
+}: UploadQuoteImgProps) {
+  const { preview, handleChange, inputRef } = useUploadImg({
+    register,
+    currentImage,
+  });
   return (
     <div className="relative">
-      <img src={preview ?? currentImage ?? ""} alt=""  className="w-full h-70 rounded-sm object-cover" />
-      <div  onClick={() => inputRef.current?.click()} className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2  p-4 rounded bg-gray900/85 flex flex-col justify-center items-center">
+      <img
+        src={preview ?? currentImage ?? ""}
+        alt=""
+        className="w-full h-70 rounded-sm object-cover"
+      />
+      <div
+        onClick={() => inputRef.current?.click()}
+        className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2  p-4 rounded bg-gray900/85 flex flex-col justify-center items-center"
+      >
         <PhotoIcon />
-        <p className="text-white">Change photo</p>
+        <p className="text-white">{typedT && typedT("changePhoto")}</p>
       </div>
       <input
         {...register}
@@ -20,9 +34,8 @@ export default function EdutQuoteUploadPhoto({register,hasError, currentImage}:U
         type="file"
         accept="image/*"
         className="hidden"
-        onChange={handleChange} 
+        onChange={handleChange}
       />
-      
     </div>
-  )
+  );
 }

@@ -1,12 +1,13 @@
 import { useUpdateQuoteForm } from "./useUpdateQuoteForm";
-import { QuoteFormProps } from "../QuoteForm/type";
+import { QuoteFormProps } from "@/components/Form/QuoteForm/type";
 import EdutQuoteUploadPhoto from "@/components/EditQuoteUploadPhoto/EdutQuoteUploadPhoto";
 
 export default function UpdateQuoteForm({
   onClose,
   defaultValues,
+  typedT
 }: QuoteFormProps) {
-  const { register, errors, onSubmit, isPending } = useUpdateQuoteForm({
+  const { register, errors, onSubmit, isPending,} = useUpdateQuoteForm({
     onClose,
     defaultValues,
   });
@@ -41,6 +42,7 @@ export default function UpdateQuoteForm({
       )}
      </div>
       <EdutQuoteUploadPhoto 
+         typedT={typedT}
           register={register("quote_image")}
           hasError={!!errors.quote_image?.message}
           currentImage={defaultValues?.quote_image}
@@ -49,9 +51,9 @@ export default function UpdateQuoteForm({
       <button
         type="submit"
         disabled={isPending}
-        className="text-white bg-red-600 py-2 rounded"
+        className="text-white bg-red-600 py-2 rounded mb-10"
       >
-        {isPending ? "Loading..." : "Save changes"}
+        {isPending ? "Loading..." : (typedT && typedT("saveChange"))}
       </button>
     </form>
   );

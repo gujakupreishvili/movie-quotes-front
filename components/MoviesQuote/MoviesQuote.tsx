@@ -8,25 +8,25 @@ import {
 } from "@/components";
 import { MoviesQuoteProps } from "./type";
 import { useState } from "react";
-import AddNewQuoteFromMoviesInnerPage from "../AddNewQuoteFromMoviesInnerPage/AddNewQuoteFromMoviesInnerPage";
+import AddNewQuoteFromMoviesInnerPage from "@/components/AddNewQuoteFromMoviesInnerPage/AddNewQuoteFromMoviesInnerPage";
 
-export default function MoviesQuote({ data }: MoviesQuoteProps) {
+export default function MoviesQuote({ data, typedT }: MoviesQuoteProps) {
   const [isOpen, setIsOpen] = useState<number | null>(null);
   return (
     <div className="flex flex-col gap-6 lg:w-[60%] lg:pl-9 ">
       <div className="flex flex-col px-9 lg:px-0 lg:flex-row lg:items-center lg:mt-7 lg:mb-3 mb-5 ">
         <h2 className="text-white font-family-helvetica-geo font-medium text-2xl lg:hidden">
-          All Quotes
+         {typedT("addQuote")}
         </h2>
         <h2 className="text-white font-family-helvetica-geo font-medium text-2xl hidden lg:flex">
-          Quotes
+         {typedT("quote")}
         </h2>
         <p className="text-white font-family-helvetica-geo font-medium text-base lg:pt-1 lg:pl-1">
-          (Total {data?.length})
+          ({typedT('total')} {data?.length})
         </p>
         <div className=" hidden lg:flex w-px h-5 bg-gray600 mt-1 mx-3"></div>
         <div className="hidden lg:flex">
-        <AddNewQuoteFromMoviesInnerPage />
+        <AddNewQuoteFromMoviesInnerPage typedT={typedT}  />
         </div>
       </div>
 
@@ -89,7 +89,7 @@ export default function MoviesQuote({ data }: MoviesQuoteProps) {
               </div>
               {isOpen === quote.id && (
                 <div className="hidden lg:flex absolute  top-9 right-2 z-50">
-                  <QuoteOptions quoteId={quote.id}  onClose={() => setIsOpen(null)} />
+                  <QuoteOptions quoteId={quote.id}  onClose={() => setIsOpen(null)} typedT={typedT} />
                 </div>
               )}
             </div>
