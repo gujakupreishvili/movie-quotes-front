@@ -16,7 +16,7 @@ export default function Bell({ unreadCount }: BellProps) {
           </span>
         )}
         {isOpenNotification && (
-          <div className="absolute top-8.5 -left-2 lg:-left-1 lg:top-12">
+          <div className="absolute top-8.5 -left-2 lg:-left-1 lg:top-8">
             <Triangel />
           </div>
         )}
