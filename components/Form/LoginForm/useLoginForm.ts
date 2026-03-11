@@ -24,19 +24,22 @@ export const useLogin = () => {
     handleSubmit,
     formState: { errors },
     reset,
+    setError
   } = useForm<TSLoginSchema>({
     resolver: zodResolver(loginSchema),
   });
 
   const loginMutation = useMutation({
-    mutationFn: loginRequest,
+    mutationFn: (data: TSLoginSchema & { remember_me: boolean }) => 
+      loginRequest(router.locale || "en", data),
     onSuccess: (response: AxiosResponse<LoginResponseType>) => {
       reset();
       localStorage.setItem(STORAGE_KEYS.TOKEN, response.data.token);
       router.push(ROUTES.NEWSFEED, undefined, { locale: router.locale });
     },
     onError: (error: AxiosError<ErrorType>) => {
-      console.log(error);
+      const message = error.response?.data?.errors?.login?.[0];
+      setError("root", { message });
     },
   });
 
@@ -57,6 +60,7 @@ export const useLogin = () => {
     error: loginMutation.error,
     rememberMe,
     setRememberMe,
-    typedT
+    typedT,
+    setError
   };
 };
