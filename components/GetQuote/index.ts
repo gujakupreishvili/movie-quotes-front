@@ -1,0 +1,1 @@
+export {default as GetQoute} from "./GetQoute"
