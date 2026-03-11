@@ -1,8 +1,19 @@
 import { Bell, Button, ChangeLanguage, Hamburger, Search } from "@/components";
 import { useHeader } from "./useHeader";
+import Link from "next/link";
+import { ROUTES } from "@/config/routesConfig";
 
 export default function Header() {
-  const { typedT, isAuth, isHomePage, unreadCount, logOut, isNewsFeed } = useHeader();
+  const {
+    typedT,
+    isAuth,
+    isHomePage,
+    unreadCount,
+    logOut,
+    isNewsFeed,
+    router
+
+  } = useHeader();
   return (
     <header
       className={`fixed flex it justify-between w-full px-4 lg:px-17.5  ${
@@ -16,25 +27,27 @@ export default function Header() {
       ) : (
         <>
           <Hamburger />
-          <h1 className="text-cream font-family-helvetica text-lg hidden lg:flex">
+          <Link href={ROUTES.HOME} className="text-cream font-family-helvetica text-lg hidden lg:flex">
             MOVIE QUOTES
-          </h1>
+          </Link>
         </>
       )}
       <div className="flex gap-9 items-center">
-        {isNewsFeed && <Search typedT ={ typedT} />}
-        { isAuth && <Bell unreadCount={unreadCount} />}
+        {isNewsFeed && <Search typedT={typedT} />}
+        {isAuth && <Bell unreadCount={unreadCount} />}
         <ChangeLanguage />
         {isHomePage && (
           <div className="flex flex-row-reverse lg:flex-row gap-2">
             {!isAuth ? (
               <>
                 <Button
+                  onClick={() => router.push("?modal=signup")}
                   className="bg-red  rounded-sm  font-family-helvetica font-normal px-2 lg:px-4  text-white"
                   text={typedT("signUp")}
                   type="button"
                 />
                 <Button
+                   onClick={() => router.push("?modal=login")}
                   className="border border-white rounded-sm text-white w-18 lg:w-24 h-10 font-family-helvetica font-normal cursor-pointer "
                   text={typedT("logIn")}
                   type="button"
