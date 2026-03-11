@@ -21,3 +21,17 @@ export type Movie = {
   genres: Genre[];
   quotes: Quote[];
 }
+
+export type MovieBothLocales = {
+  id: number;
+  title: string;
+  title_ka: string;
+  description: string;
+  description_ka: string;
+  director: string;
+  director_ka: string;
+  release_year: number;
+  poster_url: string;
+  genres: Genre[];
+  quotes: Quote[];
+}

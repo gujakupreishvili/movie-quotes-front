@@ -1,8 +1,7 @@
-import { movieValidationSchema } from "@/utils/validation/movieValidationSchema";
-import z from "zod";
+import { MovieBothLocales } from "@/components/MoviesInnerInfo/type";
 
-export type TSMovieSchema = z.infer<typeof movieValidationSchema>;
 
 export type MoviesProps = {
   onClose: () => void;
+  defaultValues?: MovieBothLocales;
 }
