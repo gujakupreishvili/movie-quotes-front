@@ -8,6 +8,7 @@ import {
 } from "@/components";
 import { MoviesQuoteProps } from "./type";
 import { useState } from "react";
+import AddNewQuoteFromMoviesInnerPage from "../AddNewQuoteFromMoviesInnerPage/AddNewQuoteFromMoviesInnerPage";
 
 export default function MoviesQuote({ data }: MoviesQuoteProps) {
   const [isOpen, setIsOpen] = useState<number | null>(null);
@@ -24,12 +25,9 @@ export default function MoviesQuote({ data }: MoviesQuoteProps) {
           (Total {data?.length})
         </p>
         <div className=" hidden lg:flex w-px h-5 bg-gray600 mt-1 mx-3"></div>
-        <Button
-          type="button"
-          icon={PlusIcon}
-          text="Add qoute"
-          className="bg-red  hidden lg:flex items-center px-3 py-2 rounded-sm gap-2 text-white font-family-helvetica-geo font-normal"
-        />
+        <div className="hidden lg:flex">
+        <AddNewQuoteFromMoviesInnerPage />
+        </div>
       </div>
 
       <div className="h-[60vh] flex flex-col gap-6 overflow-y-auto  mb-10 ">
