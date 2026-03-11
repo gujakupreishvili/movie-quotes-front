@@ -8,18 +8,12 @@ import { useTranslation } from "next-i18next";
 import { ProfileTranslate } from "@/types/ProfileTranslateType/type";
 
 export const useAvatarUpload = (currentAvatar: string) => {
-  const [preview, setPreview] = useState<string>(currentAvatar);
+  const [preview, setPreview] = useState(currentAvatar || "");
   const inputRef = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
   const router = useRouter();
   const { t } = useTranslation("profile");
   const typedT = t as (key: keyof ProfileTranslate) => string;
-
-  useEffect(() => {
-    if (currentAvatar) {
-      setPreview(currentAvatar);
-    }
-  }, [currentAvatar]);
 
   const { mutate, isPending } = useMutation({
     mutationFn: (file: File) => {
