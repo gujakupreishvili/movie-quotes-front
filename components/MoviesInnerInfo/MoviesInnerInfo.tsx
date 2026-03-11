@@ -16,7 +16,7 @@ export default function MoviesInnerInfo() {
         <img
           src={data?.data?.movie.poster_url}
           alt="movie img"
-          className="w-full lg:w-[60%] rounded-xl"
+          className="w-full lg:w-[60%] lg:h-110 rounded-xl object-fill "
         />
         <div className="flex flex-col gap-6 lg:w-[35%]">
           <div className="flex w-full justify-between items-center">
