@@ -1,5 +1,5 @@
 import echo from "@/lib/echo";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useGetNotification } from "./Notification/useGetNotification";
 import { GetNotificationProps } from "@/components/GetNotification/type";
 
@@ -15,6 +15,15 @@ export const useNotifications = (userId: number | undefined) => {
 
   const extraCount = useRef(0);
   const prevServerCount = useRef(findUnreadCount);
+
+// how fixed this ESLint Error 
+  // const syncWithServer = useCallback(() => {
+  //   if (prevServerCount.current !== findUnreadCount) {
+  //     prevServerCount.current = findUnreadCount;
+  //     extraCount.current = 0;
+  //     setUnreadCount(findUnreadCount);
+  //   }
+  // }, [findUnreadCount]);
 
   useEffect(() => {
     if (prevServerCount.current !== findUnreadCount) {
