@@ -1,9 +1,9 @@
 import { useOpenPopUp } from "@/hook/useOpenPopUp";
 import { useState } from "react";
 
-export const useQuoteOptions = ({ onClose }: { onClose: () => void }) => {
-  const [check, setCheck] = useState<string | null>(null);
 
+export const useQuoteOptions = ({ onClose }: {onClose: ()=> void}) => {
+  const [check, setCheck] = useState<string | null>(null);
   const { isPopUp, handlePopUp } = useOpenPopUp();
 
   const handleClose = () => {
@@ -15,6 +15,11 @@ export const useQuoteOptions = ({ onClose }: { onClose: () => void }) => {
     setCheck(type);
     handlePopUp();
   };
+
+  const handleSwitchToEdit = () => {
+    setCheck("edit");
+  };
+
   return {
     check,
     setCheck,
@@ -22,5 +27,6 @@ export const useQuoteOptions = ({ onClose }: { onClose: () => void }) => {
     handlePopUp,
     handleClose,
     handleOptionClick,
+    handleSwitchToEdit,
   };
 };
