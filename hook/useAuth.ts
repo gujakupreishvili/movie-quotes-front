@@ -10,14 +10,15 @@ export const useAuth = () => {
   };
 
   useEffect(() => {
-    checkAuth();
-    window.addEventListener("storage", checkAuth);
-    window.addEventListener("auth-change", checkAuth);
-    window.dispatchEvent(new Event("auth-change"));
-
+    const handleAuth = () => {
+      checkAuth();
+    };
+    window.addEventListener("storage", handleAuth);
+    window.addEventListener("auth-change", handleAuth);
+    handleAuth();
     return () => {
-      window.removeEventListener("storage", checkAuth);
-      window.removeEventListener("auth-change", checkAuth);
+      window.removeEventListener("storage", handleAuth);
+      window.removeEventListener("auth-change", handleAuth);
     };
   }, []);
 
