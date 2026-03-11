@@ -7,7 +7,6 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { useForm } from "react-hook-form";
 import { GETMOVIEBYID_SHOW_QUERY_KEY, MOVIES_SHOW_QUERY_KEY } from "@/config/queryKeyConfig";
-
 import { useTranslation } from "next-i18next";
 import { MoviesTranslateType } from "@/types/MoviesTranslateType/type"
 import { useEffect } from "react";
