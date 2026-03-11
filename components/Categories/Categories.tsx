@@ -23,8 +23,8 @@ export default function Categories({ register ,typedT , hasError ,defaultGenres 
                 (g: categoriedataProps) => g.id === id
               );
               return (
-                <div className="flex items-center justify-between bg-gray600 px-2 gap-2 rounded-sm">
-                  <p key={id} className="text-white">
+                <div key={id} className="flex items-center justify-between bg-gray600 px-2 gap-2 rounded-sm">
+                  <p  className="text-white">
                     {genre?.name}
                   </p>
                   <p

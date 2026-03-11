@@ -40,7 +40,7 @@ export default function MoviesQuote({ data }: MoviesQuoteProps) {
               />
             </div>
             <p className="text-gray500 font-family-helvetica pt-5 lg:pt-0">
-              "{quote.quote}"
+            {`"${quote.quote}"`}
             </p>
           </div>
           <div className="px-9 lg:px-6 py-5">
