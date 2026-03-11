@@ -16,12 +16,12 @@ export default function Header() {
   } = useHeader();
   return (
     <header
-      className={`fixed flex it justify-between w-full px-4 lg:px-17.5  ${
-        !isHomePage ? "bg-darkPurple py-8" : "pt-6"
+      className={`fixed flex it justify-between w-full px-4 lg:px-17.5 items-center  ${
+        !isHomePage ? "bg-darkPurple py-8 lg:py-4" : "pt-6"
       }`}
     >
       {isHomePage ? (
-        <h1 className="text-cream font-family-helvetica text-lg">
+        <h1 className="text-cream font-family-helvetica text-base font-semibold">
           MOVIE QUOTES
         </h1>
       ) : (
@@ -32,10 +32,10 @@ export default function Header() {
           </Link>
         </>
       )}
-      <div className="flex gap-9 items-center">
+      <div className={`flex ${isHomePage ? "gap-4 lg:gap-9" : "gap-9" } items-center`} >
         {isNewsFeed && <Search typedT={typedT} />}
         {isAuth && <Bell unreadCount={unreadCount} />}
-        <ChangeLanguage />
+        <ChangeLanguage isHomePage = {isHomePage} />
         {isHomePage && (
           <div className="flex flex-row-reverse lg:flex-row gap-2">
             {!isAuth ? (
