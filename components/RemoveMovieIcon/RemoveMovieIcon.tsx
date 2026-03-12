@@ -1,6 +1,5 @@
 import { useRemoveMovie } from "@/hook/Movieshook/useRemoveMovie";
-import { TrashIcon } from "../Icons";
-import { Button } from "@/components";
+import { Button, TrashIcon } from "@/components";
 
 export default function RemoveMovieIcon() {
   const { removeMovie } = useRemoveMovie();
