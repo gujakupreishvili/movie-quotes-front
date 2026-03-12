@@ -6,7 +6,7 @@ import { useRouter } from "next/router";
 export const useGetNotification = () => {
   const router = useRouter();
   const locale = router.locale || "en"
-  const {data, isLoading} = useQuery({
+  const {data, isLoading, refetch} = useQuery({
     queryKey: [GETNOTIFICATION_SHOW_QUETY_KEY, locale],
     queryFn: () => getNotificationRequest(locale),
   });
@@ -25,6 +25,6 @@ export const useGetNotification = () => {
     if (hours < 24) return `${hours} hours ago`;
     return `${days} day ago`;
   }
-  return {data, isLoading, timeAgo}
+  return {data, isLoading, timeAgo, refetch}
 
 } 
