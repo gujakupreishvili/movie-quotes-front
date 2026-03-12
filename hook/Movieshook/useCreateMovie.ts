@@ -11,20 +11,25 @@ import { useTranslation } from "next-i18next";
 import { MoviesTranslateType } from "@/types/MoviesTranslateType/type"
 import { useEffect } from "react";
 import { updateMovieRequest } from "@/services/updateMovieRequest";
+import { z } from "zod";
 
 export const useCreateMovie = ({onClose, defaultValues}: MoviesProps) => {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { t } = useTranslation("movies");
   const typedT = t as (key: keyof MoviesTranslateType) => string;
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isDirty },
-    reset,
-  } = useForm<TSMovieSchema>({
-    resolver: zodResolver(defaultValues ? updateMovieSchema : createMovieSchema),
-  });
+  const schema = defaultValues
+  ? updateMovieSchema(t)
+  : createMovieSchema(t);
+
+const {
+  register,
+  handleSubmit,
+  formState: { errors, isDirty },
+  reset,
+} = useForm({
+  resolver: zodResolver(schema),
+});
 
   useEffect(() => {
     if (defaultValues) {
