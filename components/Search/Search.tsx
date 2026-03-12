@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, Button, SearchIcon } from "@/components";
+import { ArrowLeftIcon, Button, Input, SearchIcon, SearchInput } from "@/components";
 import { useSearch } from "./useSearch";
 import { headerTranslateType } from "@/types/HeaderTranslateType/headerTranstaletType";
 
@@ -18,7 +18,7 @@ export default function Search({ typedT }: { typedT: (key: keyof headerTranslate
               icon={ArrowLeftIcon}
               className="px-4"
             />
-            <input
+            <SearchInput
               onChange={(e) => handleSearchChange(e.target.value)}
               type="text"
               value={searchValue}
