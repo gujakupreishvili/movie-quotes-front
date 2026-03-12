@@ -12,7 +12,7 @@ export default function ProfileDesktop() {
     data,
     isEditing,
     handleSetActiveEditDesktop,
-    handleCancelAll,
+    handleCancel,
     getField,
     getLabel,
     onSubmit,
@@ -132,7 +132,7 @@ export default function ProfileDesktop() {
             <Button
               type="button"
               onClick={() => {
-                handleCancelAll();
+                handleCancel();
                 setAvatarPreview("");
               }}
               className="text-white font-family-helvetica font-medium cursor-pointer"

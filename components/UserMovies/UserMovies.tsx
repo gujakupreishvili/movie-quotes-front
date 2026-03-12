@@ -1,11 +1,10 @@
 import { useRouter } from "next/router";
 import { MovieProps, UserMoviesProps } from "./type";
 import { ROUTES } from "@/config/routesConfig";
-import { QuoteIcon } from "../Icons";
+import { QuoteIcon } from "@/components";
 
 export default function UserMovies({data}: UserMoviesProps) {
   const router = useRouter();
-  console.log(data,"dataaaaaaa")
   return (
     <div className="flex flex-wrap mt-10 gap-10 pb-10 ">
       {data?.data?.movies?.map((res: MovieProps) => (
