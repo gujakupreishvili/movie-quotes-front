@@ -4,4 +4,6 @@ export const ROUTES = {
   PROFILE: "/profile",
   HOME: "/",
   MOVIE_BY_ID: (id: number) => `movies/${id}`,
+  FORBIDDEN : "/forbidden",
+  NOTFOUND : "/404"
 };
