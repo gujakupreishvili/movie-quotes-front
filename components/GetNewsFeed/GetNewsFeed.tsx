@@ -3,8 +3,8 @@ import { Comment, QuoteProps } from "./type";
 import { CommentIcon, Like, QuoteComment} from "@/components";
 
 
-export default function GetNewsFeed({ search }: { search: string }) {
-  const { data } = useGetNewsFeed(search);
+export default function GetNewsFeed() {
+  const { data } = useGetNewsFeed();
   
   return (
     <div className="flex flex-col gap-10 py-5 lg:w-[85%]">

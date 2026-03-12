@@ -12,15 +12,14 @@ export const getStaticProps = getTranslations([
 ]);
 export default function NewsFeed() {
   useTokenFromQuery();
-  const [search, setSearch] = useState('');
   return (
     <InnerPageLayout>
     <div className="flex flex-col w-full max-w-235">
       <div className="lg:w-[85%] max-w-222.5 flex items-center gap-5">
         <WriteNewQuote />
-        <SearchMoviesQuotes setSearch={setSearch} />
+        <SearchMoviesQuotes />
       </div>
-      <GetNewsFeed search={search} />
+      <GetNewsFeed />
     </div>
   </InnerPageLayout>
   );
