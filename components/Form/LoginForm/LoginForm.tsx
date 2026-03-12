@@ -1,6 +1,7 @@
 import { useLogin } from "./useLoginForm";
 import { Button, CloseEyeIcon, Input } from "@/components";
 import Link from "next/link";
+import { FieldError } from "react-hook-form";
 
 export default function LoginForm() {
   const {
@@ -22,16 +23,17 @@ export default function LoginForm() {
         label={typedT("email")}
         placeholder={typedT("emailPlaceholder")}
         type="text"
-        error={errors.login}
+        error={errors.login}  
       />
       <Input
         register={register("password")}
         label={typedT("passwordPlaceholder")}
         placeholder={typedT("passwordPlaceholder")}
-        type={typedT("password")}
+        type="password"
         rightIcon={CloseEyeIcon}
         error={errors.password}
       />
+      {errors.root &&  <p className="text-sm -mt-5 text-red">{errors.root.message}</p>}
       <div className="flex justify-between w-full">
         <div className="flex gap-2">
           <input
