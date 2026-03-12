@@ -90,7 +90,7 @@ export default function QuoteForm({ onClose }: Close) {
       <Button
         text={typedT("post")}
         type="submit"
-        className="bg-red text-white font-family-helvetica text-xl rounded-sm mb-10 py-2 flex items-center justify-center"
+        className="bg-red text-white font-family-helvetica text-xl rounded-sm mb-10 py-2 flex items-center justify-center hover:bg-red400 cursor-poiner duration-200"
       />
     </form>
   );
