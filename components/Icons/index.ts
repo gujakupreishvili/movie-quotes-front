@@ -23,3 +23,6 @@ export { default as EyeIcon } from "./EyeIcon";
 export { default as HearthFillIcon } from "./HearthFillIcon";
 export { default as QuoteIcon } from "./QuoteIcon";
 export { default as Triangel } from "./Triangle";
+export { default as Ghost } from "./Ghost";
+export { default as Elips } from "./Elips";
+export { default as Wizard } from "./Wizard";
