@@ -26,7 +26,7 @@ export const useLogin = () => {
     reset,
     setError
   } = useForm<TSLoginSchema>({
-    resolver: zodResolver(loginSchema),
+    resolver: zodResolver(loginSchema(t)),
   });
 
   const loginMutation = useMutation({
