@@ -6,7 +6,7 @@ export default function InnerPageLayout({ children }: innerPageProps) {
   return (
     <div>
       <Header />
-      <div className="flex pt-32 bg-gray900 min-h-screen">
+      <div className="flex pt-28 bg-gray900 min-h-screen">
         <SideBar />
         {children}
       </div>
