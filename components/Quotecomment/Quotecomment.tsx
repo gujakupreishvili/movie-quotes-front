@@ -1,14 +1,14 @@
 import { useCreateComment } from "@/hook/NewsFeedhook/useCreateComment";
 
 export default function Quotecomment({ id }: { id: number }) {
-  const { register, handleSubmit, onSubmit } = useCreateComment(id);
+  const { register, handleSubmit, onSubmit, data } = useCreateComment(id);
 
   return (
     <form
     onSubmit={handleSubmit(onSubmit)}
       className="flex gap-3"
     >
-      <div className="h-10 w-10 rounded-3xl bg-white">img</div>
+      <img  src={data?.data.avatar} className="h-10 w-10 rounded-3xl"/>
       <input
         type="text"
         placeholder="Write a comment"
