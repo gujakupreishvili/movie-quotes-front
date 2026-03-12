@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { updateUserValidationSchema } from "@/utils/validation/updateUserValidationSchemta";
 import { ErrorType } from "@/types";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useTranslation } from "next-i18next";
 import { ProfileTranslate } from "@/types/ProfileTranslateType/type";
 
@@ -51,6 +51,7 @@ export const useUpdateUserInfo = (onCancel: () => void) => {
       queryClient.invalidateQueries({
         queryKey: [GETUSERINFO_SHOW_QUERY_KEY],
       });
+      reset()
       setAvatarPreview("");
       onCancel();
     },
@@ -63,6 +64,12 @@ export const useUpdateUserInfo = (onCancel: () => void) => {
   const onSubmit = (data: TSUpdateUserSchema) => {
     mutate(data);
   };
+
+  const handleCancel = useCallback(() => {
+    reset();
+    setAvatarPreview("");
+    onCancel();
+}, [reset, onCancel]);
 
   return {
     register,
@@ -79,6 +86,7 @@ export const useUpdateUserInfo = (onCancel: () => void) => {
     reset,
     avatarPreview,
     setAvatarPreview,
-    typedT
+    typedT,
+    handleCancel
   };
 };
