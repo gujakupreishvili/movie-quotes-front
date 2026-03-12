@@ -5,6 +5,7 @@ import { useNotifications } from "@/hook/useNotifiaction";
 import { useGetUserInfo } from "@/hook/UserHook/useGetUserInfo";
 import { headerTranslateType } from "@/types/HeaderTranslateType/headerTranstaletType";
 import { useTranslation } from "next-i18next";
+import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/router";
 
 export const useHeader = () => {
@@ -17,6 +18,7 @@ export const useHeader = () => {
   const { unreadCount } = useNotifications(data?.data.id);
   const {mutate: logOut} = useLogOut()
   const isNewsFeed = router.pathname === ROUTES.NEWSFEED;
+  const searchParams = useSearchParams();
 
   return {
     typedT,
@@ -24,6 +26,8 @@ export const useHeader = () => {
     isHomePage,
     unreadCount,
     logOut,
-    isNewsFeed
+    isNewsFeed,
+    searchParams,
+    router
   };
 };

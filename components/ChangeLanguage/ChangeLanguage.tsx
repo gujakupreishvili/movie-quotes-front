@@ -1,11 +1,11 @@
 import ArrowDown from "../Icons/ArrowDown";
 import { useChangeLangueage } from "./useChangeLanguage";
 
-export default function ChangeLanguage() {
+export default function ChangeLanguage({isHomePage}: {isHomePage: boolean}) {
   const { checkLanguage, changeLang, chooseLanguage, currentLocale,  } =
     useChangeLangueage();
   return (
-    <div onClick={checkLanguage} className="flex items-center relative gap-5">
+    <div onClick={checkLanguage} className={`flex items-center relative ${isHomePage ? " gap-2 lg:gap-5" : "gap-5"} `}>
       <h3 className="text-white">{currentLocale === "en" ? "Eng" : "Ka"}</h3>
       <ArrowDown
         className={`${changeLang && "rotate-180 "} w-3 h-2  duration-150`}
