@@ -6,6 +6,7 @@ import { commentSchema } from '@/utils/validation/commentValidationSchema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
+import { useGetUserInfo } from '../UserHook/useGetUserInfo';
 export const useCreateComment = (quoteId:number,) => {
   const queryClient = useQueryClient();
   const {
@@ -33,13 +34,14 @@ export const useCreateComment = (quoteId:number,) => {
   const onSubmit = (data: TSCommentSchema) => {
     commentMutation.mutate(data)
   }
+  const {data} = useGetUserInfo()
 
 
   return {
     onSubmit,
     handleSubmit,
     register,
-
+    data
   }
 
 }

@@ -8,6 +8,7 @@ export default function SideBar() {
 
   return (
     <div className={`w-[40%] ${isNewsFeed ? "xl:w-[26%] " : "xl:w-[32%] "}  h-screen px-11 hidden lg:flex flex-col gap-12`}>
+      <div className="flex flex-col gap-12 fixed">
       <UserInfo typedT={typedT} />
       <Link href={ROUTES.NEWSFEED} className="flex items-center gap-7 ml-3">
         <HouseIcon
@@ -26,6 +27,7 @@ export default function SideBar() {
           {typedT("listMovies")}
         </h2>
       </Link>
+      </div>
     </div>
   );
 }
