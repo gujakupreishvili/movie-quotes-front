@@ -18,7 +18,7 @@ export default function WriteNewQuote() {
       >
         <WriteIcon />
         <p className="text-white font-normal font-family-helvetica text-base ">
-          Write new quote
+          {typedT("writeNewQuote")}
         </p>
       </div>
       {isPopUp && (
