@@ -33,7 +33,7 @@ export default function Hamburger() {
         >
           <UserInfo typedT={typedT} />
 
-          <Link href="news-feed" className="flex items-center gap-7 ml-3">
+          <Link href={ROUTES.NEWSFEED} className="flex items-center gap-7 ml-3">
             <HouseIcon
               className={`w-6 h-6 ${isNewsFeed ? "text-red" : "text-white"}`}
             />
@@ -42,7 +42,7 @@ export default function Hamburger() {
             </h2>
           </Link>
 
-          <Link href="movies" className="flex items-center gap-7 ml-3">
+          <Link href={ROUTES.MOVIES} className="flex items-center gap-7 ml-3">
             <MoviesIcon
               className={`w-6 h-6 ${isMoviesPage ? "text-red" : "text-white"}`}
             />
