@@ -10,14 +10,14 @@ export default function Movies() {
   const { data, typedT, isPopUp, handlePopUp, setSearch } = useGetAllMovies();
   return (
     <InnerPageLayout>
-      <div className="flex flex-col w-full max-w-225 px-5">
+      <div className="flex flex-col w-full  px-5 lg:pr-18">
         <div className="flex items-start justify-between w-full">
           <div className="flex flex-col lg:flex-row lg:items-center lg:gap-2">
-            <h3 className="text-white font-family-helvetica text-2xl font-medium">
+            <h3 className="text-white font-family-helvetica lg:text-2xl text-lg font-medium">
               {typedT("listOfMovies")}
             </h3>
             <p className="text-base font-family-helvetica font-normal text-white">
-              ({typedT("total")} 25)
+              ({typedT("total")} {data?.data?.movies.length})
             </p>
           </div>
           <div className="flex items-center gap-4">
@@ -35,7 +35,7 @@ export default function Movies() {
               type="button"
               icon={PlusIcon}
               text={typedT("addMovie")}
-              className="flex items-center gap-2 bg-red h-10 rounded-sm px-4 text-white font-family-helvetica font-normal"
+              className="flex items-center gap-2 bg-red h-10 rounded-sm px-4 text-white text-sm lg:text-lg font-family-helvetica font-normal"
             />
           </div>
         </div>

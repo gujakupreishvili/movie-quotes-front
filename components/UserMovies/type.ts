@@ -3,6 +3,7 @@ export type MovieProps = {
   release_year: number;
   poster_url: string;
   id:number
+  quotes_count: number
 };
 
 export type UserMoviesProps = {
