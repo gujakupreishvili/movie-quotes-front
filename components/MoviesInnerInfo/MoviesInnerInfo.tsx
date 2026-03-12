@@ -1,16 +1,14 @@
 import { useGetMovieById } from "@/hook/Movieshook/useGetMovieById";
 import { Genre } from "./type";
 import {
-  Button,
-  EditIcon,
+  AddNewQuoteFromMoviesInnerPage,
   MoviesQoute,
-  PlusIcon,
   RemoveMovieIcon,
   UpdateMovieIcon,
 } from "@/components";
 
 export default function MoviesInnerInfo() {
-  const { data } = useGetMovieById();
+  const { data, typedT } = useGetMovieById();
 
   return (
     <div className="flex flex-col  w-full">
@@ -29,7 +27,7 @@ export default function MoviesInnerInfo() {
               </span>
             </h1>
             <div className="hidden lg:flex items-center gap-3 bg-darkPurple px-4 py-2 rounded-sm">
-              <UpdateMovieIcon />
+              <UpdateMovieIcon  typedT={typedT} />
               <div className="w-px h-4 bg-gray600"></div>
               <RemoveMovieIcon />
             </div>
@@ -42,7 +40,7 @@ export default function MoviesInnerInfo() {
             ))}
           </div>
           <p className="text-lg font-family-helvetica-geo font-bold text-gray500">
-            Directro:{" "}
+            {typedT("director")}:{" "}
             <span className="text-white font-family-helvetica-geo font-medium">
               {data?.data.movie.director}
             </span>
@@ -51,14 +49,9 @@ export default function MoviesInnerInfo() {
             {data?.data.movie.description}
           </p>
           <div className="flex items-center justify-between lg:hidden">
-            <Button
-              type="button"
-              icon={PlusIcon}
-              text="Add qoute"
-              className="bg-red flex items-center px-3 py-1.5 rounded-sm gap-2 text-white font-family-helvetica-geo"
-            />
+           <AddNewQuoteFromMoviesInnerPage typedT={typedT} />
             <div className="flex items-center gap-3 bg-darkPurple px-4 py-2 rounded-sm">
-              <UpdateMovieIcon />
+              <UpdateMovieIcon typedT={typedT} />
               <div className="w-px h-4 bg-gray600"></div>
               <RemoveMovieIcon />
             </div>
@@ -66,7 +59,7 @@ export default function MoviesInnerInfo() {
           <hr className="bg-gray-600 w-full h-0.5 mb-10 lg:hidden" />
         </div>
       </div>
-      <MoviesQoute data={data?.data.movie.quotes}  />
+      <MoviesQoute data={data?.data.movie.quotes} typedT={typedT}  />
     </div>
   );
 }

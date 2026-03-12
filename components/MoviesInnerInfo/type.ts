@@ -4,11 +4,13 @@ export type Genre = {
   name: string;
 }
 
+
 export type Quote = {
   id: number;
   quote: string;
   image: string;
   likes_count: number;
+  is_liked: boolean;
   comments_count: number;
 }
 export type Movie = {

@@ -7,6 +7,7 @@ export const getServerSideProps = getTranslations([
   "header",
   "sidebar",
   "movies",
+  "movieInner"
 ]);
 export default function MoviePage() {
   return (

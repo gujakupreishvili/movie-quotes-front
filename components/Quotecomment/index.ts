@@ -1,0 +1,1 @@
+export {default as QuoteComment} from "./Quotecomment"

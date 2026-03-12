@@ -27,4 +27,14 @@ export * from "./PasswordRules";
 export * from "./UpdateMovieIcon";
 export * from "./RemoveMovieIcon";
 export * from "./MoviesInnerInfo";
-export * from "./MoviesQuote"
+export * from "./MoviesQuote";
+export * from "./QuoteOptions";
+export * from "./GetQuote";
+export * from "./QuoteEditIcon";
+export * from "./AddNewQuoteFromMoviesInnerPage";
+export * from "./MovieForQuote";
+export * from "./RemoveQuoteIcon";
+export * from "./Like";
+export * from "./Quotecomment";
+export * from "./GetNotification";
+export * from  "./MarkNotification"
