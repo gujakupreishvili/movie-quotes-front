@@ -1,10 +1,10 @@
-import { TSMovieSchema } from "@/components/Form/MovieForm/type";
+import { TCreateMovieSchema } from "@/utils/validation/movieValidationSchema";
 import { axiosInstance } from "@/lib/axiosInstance";
 import { AxiosResponse } from "axios";
 
 export const createMoviesRequest = (
   locale: string,
-  data: TSMovieSchema
+  data: TCreateMovieSchema
 ): Promise<AxiosResponse> => {
   const finalLocale = locale || "en";
   const formData = new FormData();

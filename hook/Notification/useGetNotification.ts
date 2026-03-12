@@ -10,7 +10,7 @@ export const useGetNotification = () => {
   const locale = router.locale || "en";
   const { t } = useTranslation("header");
   const typedT = t as (key: keyof headerTranslateType) => string;
-  const { data, isLoading } = useQuery({
+  const { data, isLoading , refetch} = useQuery({
     queryKey: [GETNOTIFICATION_SHOW_QUETY_KEY, locale],
     queryFn: () => getNotificationRequest(locale),
   });
@@ -29,5 +29,5 @@ export const useGetNotification = () => {
     if (hours < 24) return `${hours} ${typedT("hourAgo")}`;
     return `${days} ${typedT("dayAgo")}`;
   }
-  return { data, isLoading, timeAgo, typedT };
+  return { data, isLoading, timeAgo, refetch, typedT };
 };

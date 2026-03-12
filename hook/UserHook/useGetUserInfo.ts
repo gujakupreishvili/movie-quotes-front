@@ -4,21 +4,39 @@ import { getUserInfo } from "@/services/getUserInfo";
 import { User } from "@/types/UserType.ts/type";
 import { useQuery } from "@tanstack/react-query";
 import { AxiosResponse } from "axios";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 
 export const useGetUserInfo = () => {
-  const [activeEdit, setActiveEdit] = useState<
-    "username" | "email" | "password" | null
+  const [activeEdit, setActiveEdit] = useState
+   < "username" | "email" | "password" | null
   >(null);
 
-  const [activeEdits, setActiveEdits] = useState<
-    Set<"username" | "email" | "password">
+  const [activeEdits, setActiveEdits] = useState
+   < Set<"username" | "email" | "password">
   >(new Set());
 
   const { data } = useQuery<AxiosResponse<User>>({
     queryKey: [GETUSERINFO_SHOW_QUERY_KEY],
     queryFn: () => getUserInfo(),
   });
+
+  const handleCancelAll = useCallback(() => {
+    setActiveEdits(new Set());
+    setActiveEdit(null);
+  }, []);
+
+  const {
+    onSubmit,
+    handleSubmit,
+    register,
+    errors,
+    reset,
+    avatarPreview,
+    setAvatarPreview,
+    watch,
+    typedT,
+    handleCancel,
+  } = useUpdateUserInfo(handleCancelAll); 
 
   const handleSetActiveEdit = (field: "username" | "email" | "password") => {
     setActiveEdit(field);
@@ -34,12 +52,6 @@ export const useGetUserInfo = () => {
     setActiveEdits((prev) => new Set(prev).add(field));
   };
 
-  const handleCancelAll = () => {
-    setActiveEdits(new Set());
-    setActiveEdit(null);
-    setAvatarPreview("");
-    reset();
-  };
   const isEditing = (field: "username" | "email" | "password") =>
     activeEdits.has(field);
 
@@ -54,21 +66,10 @@ export const useGetUserInfo = () => {
     if (field === "email") return "email";
     return "password";
   };
+
   const loginWithGoogle = !!data?.data.google_id;
-
-  const {
-    onSubmit,
-    handleSubmit,
-    register,
-    errors,
-    reset,
-    avatarPreview,
-    setAvatarPreview,
-    watch,
-    typedT
-  } = useUpdateUserInfo(() => handleCancelAll());
-
   const showButtons = activeEdits.size > 0 || !!avatarPreview;
+
   return {
     data,
     loginWithGoogle,
@@ -78,6 +79,7 @@ export const useGetUserInfo = () => {
     isEditing,
     handleSetActiveEditDesktop,
     handleCancelAll,
+    handleCancel,
     activeEdits,
     getLabel,
     getField,
@@ -89,6 +91,6 @@ export const useGetUserInfo = () => {
     setAvatarPreview,
     showButtons,
     watch,
-    typedT
+    typedT,
   };
 };
