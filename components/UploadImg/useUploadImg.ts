@@ -15,7 +15,7 @@ export const useUploadImg = ({ register, currentImage }: uploadImgProps) => {
 
       register?.onChange({
         target: inputRef.current,
-      } as any);
+      } as React.ChangeEvent<HTMLInputElement>);
     }
   };
 

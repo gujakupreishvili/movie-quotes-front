@@ -34,7 +34,7 @@ export default function MoviesInnerInfo() {
           </div>
           <div className="flex flex-wrap">
             {data?.data.movie.genres.map((genre: Genre) => (
-              <p className="bg-gray600 text-white px-2 py-1 rounded-sm">
+              <p key={genre.id} className="bg-gray600 text-white px-2 py-1 rounded-sm">
                 {genre.name}
               </p>
             ))}
