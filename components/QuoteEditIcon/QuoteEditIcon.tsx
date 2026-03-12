@@ -16,7 +16,7 @@ export default function QuoteEditIcon({
       {isEditOpen && (
         <InnerPagePopUpLayout
           onClose={handleClose}
-          removeIcon={TrashIcon}
+          removeSlot={<TrashIcon />} 
           quoteId={quoteId}
         >
           <div>
