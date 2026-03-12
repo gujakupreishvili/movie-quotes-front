@@ -6,10 +6,17 @@ import {
   RemoveMovieIcon,
   UpdateMovieIcon,
 } from "@/components";
+import { ClipLoader } from "react-spinners";
 
 export default function MoviesInnerInfo() {
-  const { data, typedT } = useGetMovieById();
+  const { data, typedT, isLoading } = useGetMovieById();
 
+  if (isLoading) return  (
+    <div className="flex items-center justify-center h-screen w-full">
+    <ClipLoader color="#E31221" size={50} />
+  </div>
+  );
+  
   return (
     <div className="flex flex-col  w-full">
       <div className="flex flex-col w-full gap-6 lg:flex-row px-9">
