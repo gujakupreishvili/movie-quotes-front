@@ -37,3 +37,4 @@ export * from "./RemoveQuoteIcon";
 export * from "./Like";
 export * from "./Quotecomment";
 export * from "./GetNotification";
+export * from  "./MarkNotification"
