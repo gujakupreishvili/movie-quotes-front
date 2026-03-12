@@ -1,11 +1,11 @@
 import { useGetAllMovies } from "@/hook/Movieshook/useGetAllMovies";
 import { useState } from "react";
-import { userMovieProps } from "@/components/UserMovies/userMoviesType";
+import { MovieProps } from "@/components/UserMovies/type";
 import { ChooseMovieProps } from "./type";
 
 export const useChooseMovie = ({register}:ChooseMovieProps) => {
   const [openMovie, setOpenMovie] = useState(false);
-  const [selectedMovie, setSelectedMovie] = useState<userMovieProps | null>(
+  const [selectedMovie, setSelectedMovie] = useState<MovieProps | null>(
     null
   );
 
@@ -14,7 +14,7 @@ export const useChooseMovie = ({register}:ChooseMovieProps) => {
     setOpenMovie((prev) => !prev);
   };
 
-  const handleSelectMovie = (movie: userMovieProps) => {
+  const handleSelectMovie = (movie: MovieProps) => {
     setSelectedMovie(movie);
       register.onChange({
         target: { name: register.name, value: movie.id },
