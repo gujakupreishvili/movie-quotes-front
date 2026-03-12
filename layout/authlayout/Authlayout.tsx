@@ -14,7 +14,7 @@ export default function Authlayout({ children }: AuthLayoutProps) {
     >
       <div
         ref={modalRef}
-        className="bg-darkPurple flex flex-col items-center justify-center px-20 py-10 rounded-xl max-w-140"
+        className="bg-darkPurple flex flex-col items-center justify-center lg:px-20 px-8 lg:py-10 lg:rounded-xl w-full h-screen lg:h-auto lg:max-w-140"
       >
         {children}
       </div>

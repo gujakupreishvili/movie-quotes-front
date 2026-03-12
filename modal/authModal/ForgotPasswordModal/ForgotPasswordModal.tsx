@@ -12,7 +12,7 @@ export default function ForgotPasswordModal() {
     <>
       {!send ? (
         <div className="flex flex-col justify-center items-center">
-          <h1 className="text-white font-family-helvetica font-medium text-4xl">
+          <h1 className="text-white font-family-helvetica font-medium text-4xl text-center">
            {typedT("forgotpassword")}
           </h1>
           <p className="text-gray600 font-family-helvetica font-normal text-base mt-2 w-[85%] text-center">

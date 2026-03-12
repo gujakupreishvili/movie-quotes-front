@@ -10,7 +10,7 @@ export default function ResetPasswordModal() {
   return (
     <>
       {!send ? (
-        <div className="flex flex-col justify-center items-center">
+        <div className="flex flex-col justify-center items-center w-full">
           <h1 className="text-white font-family-helvetica font-medium text-4xl text-center">
            {typedT("createNewPassword")}
           </h1>

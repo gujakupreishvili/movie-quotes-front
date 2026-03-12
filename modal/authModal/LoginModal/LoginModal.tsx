@@ -9,7 +9,7 @@ export default function LoginModal() {
   const typedT = t as (key: keyof loginTransalteType) => string;
   return (
     <div className="flex flex-col justify-center items-center">
-      <h1 className="text-white font-family-helvetica font-medium text-4xl ">
+      <h1 className="text-white font-family-helvetica font-medium text-4xl text-center ">
         {typedT("Login")}
       </h1>
       <p className="text-gray600 font-family-helvetica font-normal text-base mt-2 text-center">
