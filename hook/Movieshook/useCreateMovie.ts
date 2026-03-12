@@ -1,7 +1,7 @@
 import { ErrorType } from "@/types";
 import { MoviesProps,  } from "@/components/Form/MovieForm/type";
 import { createMoviesRequest } from "@/services/createMovieRequest";
-import { createMovieSchema, TSMovieSchema, updateMovieSchema } from "@/utils/validation/movieValidationSchema";
+import { createMovieSchema, TCreateMovieSchema, TSMovieSchema, updateMovieSchema } from "@/utils/validation/movieValidationSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/router";
@@ -65,7 +65,8 @@ export const useCreateMovie = ({onClose, defaultValues}: MoviesProps) => {
         }
         return updateMovieRequest(defaultValues.id, router.locale ?? "en", formData);
       }
-      return createMoviesRequest(router.locale ?? "en", data);
+      
+      return createMoviesRequest(router.locale ?? "en", data as TCreateMovieSchema);
     },
     onSuccess: () => {
       reset();
