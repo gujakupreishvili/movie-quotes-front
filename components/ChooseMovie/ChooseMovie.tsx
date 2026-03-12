@@ -1,6 +1,6 @@
 import { ArrwoDown, MoviesIcon } from "@/components";
 import { useChooseMovie } from "./useChooseMovie";
-import { userMovieProps } from "@/components/UserMovies/userMoviesType";
+import { MovieProps} from "@/components/UserMovies/type";
 import { ChooseMovieProps } from "./type";
 
 export default function ChooseMovie({ register, typedT }: ChooseMovieProps) {
@@ -26,7 +26,7 @@ export default function ChooseMovie({ register, typedT }: ChooseMovieProps) {
       </div>
       {openMovie && (
         <div className=" bg-black w-full h-24 overflow-y-auto top-18 px-4  ">
-          {data?.data?.movies.map((movie: userMovieProps) => (
+          {data?.data?.movies.map((movie: MovieProps) => (
             <div key={movie.id} onClick={() => handleSelectMovie(movie)}>
               <p className="text-white pb-3 cursor-pointer hover:text-gray-300">
                 {movie.title}
