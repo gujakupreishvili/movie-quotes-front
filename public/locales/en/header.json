@@ -1,5 +1,10 @@
 {
   "logIn": "Log in",
   "signUp": "Sign up",
-  "logOut": "Log out"
+  "logOut": "Log out",
+  "notifications": "Notifications",
+  " markasRead": "Mark as all read",
+  "min ago": "min ago",
+  "houre ago": "houre ago",
+  "day ago": "day ago"
 }
