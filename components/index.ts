@@ -40,3 +40,4 @@ export * from "./GetNotification";
 export * from "./MarkNotification";
 export * from "./UserInfo";
 export * from "./SearchInput"
+export * from "./Errorpage";
