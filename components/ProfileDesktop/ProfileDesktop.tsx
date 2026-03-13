@@ -124,6 +124,7 @@ export default function ProfileDesktop() {
                   errors={errors}
                 />
               )}
+               {errors.root &&  <p className="text-sm  text-red  w-full text-start mt-3">{errors.root.message}</p>}
             </div>
           )}
         </div>

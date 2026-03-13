@@ -26,6 +26,7 @@ export const useUpdateUserInfo = (onCancel: () => void) => {
     watch,
     trigger,
     reset,
+    setError
   } = useForm<TSUpdateUserSchema>({
     resolver: zodResolver(updateUserValidationSchema(t)),
   });
@@ -57,7 +58,11 @@ export const useUpdateUserInfo = (onCancel: () => void) => {
     },
 
     onError: (error: ErrorType) => {
-      console.log(error?.response?.data, "errror");
+
+      setError("root", {
+        message: error?.response?.data?.message,
+      });
+    
     },
   });
 
@@ -87,6 +92,7 @@ export const useUpdateUserInfo = (onCancel: () => void) => {
     avatarPreview,
     setAvatarPreview,
     typedT,
-    handleCancel
+    handleCancel,
+    setError
   };
 };

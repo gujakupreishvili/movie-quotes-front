@@ -17,7 +17,7 @@ export default function UpdateUserInput({
     showConfirm,
     errors,
     handleEditClick,
-    typedT
+    typedT,
   } = useUpdateUserInfo(onCancel);
   const fieldValue = watch(field);
 
@@ -75,7 +75,7 @@ export default function UpdateUserInput({
                 "linear-gradient(rgba(24,22,35,0.45), rgba(25,23,37,0.45), rgba(13,11,20,0.45))",
             }}
           >
-            <div className="bg-darkPurple absolute  rounded-tl-lg rounded-tr-lg flex flex-col justify-center items-center h-58.75 px-4 w-[80%]">
+            <div className="bg-darkPurple relative  rounded-tl-lg rounded-tr-lg flex flex-col justify-center items-center h-58.75 px-4 w-[80%]">
               <p className="text-white text-lg font-family-helvetica text-center">
                {typedT("areYouSure")}
               </p>
@@ -92,6 +92,7 @@ export default function UpdateUserInput({
                   className="bg-red text-white px-2 rounded-sm w-20.25 h-9.5"
                 />
               </div>
+            {errors.root &&  <p className="text-sm -mt-5 text-red absolute bottom-5 w-full text-center left-0">{errors.root.message}</p>}
             </div>
           </div>
         )}
