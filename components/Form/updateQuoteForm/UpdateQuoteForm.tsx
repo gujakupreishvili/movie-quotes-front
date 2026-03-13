@@ -51,7 +51,7 @@ export default function UpdateQuoteForm({
       <button
         type="submit"
         disabled={isPending || !isDirty}
-        className={`text-white  ${!isDirty ? "bg-red200 cursor-not-allowed" : "bg-red hover:bg-red400 duration-200 cursor-pointer"} py-2 rounded mb-10`}
+        className={`text-white  ${!isDirty ? "bg-red200 cursor-not-allowed" : "bg-red hover:bg-red-400 duration-200 cursor-pointer"} py-2 rounded mb-10`}
       >
         {(typedT && typedT("saveChange"))}
       </button>

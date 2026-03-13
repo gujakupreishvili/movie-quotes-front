@@ -7,13 +7,6 @@ import {
   UseFormRegister,
 } from "react-hook-form";
 
-// export type TSresetPasswordSchema = {
-//   password: string;
-//   confirmPassword: string;
-//   token?: string;
-//   email?: string;
-//   password_confirmation?: string;
-// };
 export type TSresetPasswordSchema = z.infer<ReturnType<typeof resetPasswordSchema>> & {
   token?: string;
   email?: string;

@@ -55,7 +55,7 @@ export default function LoginForm() {
       <Button
         type="submit"
         text={typedT("signIn")}
-        className="w-full bg-red text-white text-base font-family-helvetica font-medium py-1.5 rounded-xs hover:bg-red400 cursor-poiner duration-200"
+        className="w-full bg-red text-white text-base font-family-helvetica font-medium py-1.5 rounded-xs hover:bg-red-400 cursor-poiner duration-200"
       />
     </form>
   );
