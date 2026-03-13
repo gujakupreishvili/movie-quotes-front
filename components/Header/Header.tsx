@@ -16,7 +16,7 @@ export default function Header() {
   } = useHeader();
   return (
     <header
-      className={`fixed flex it justify-between w-full px-4 lg:px-17.5 items-center z-100  ${
+      className={`fixed flex it justify-between w-full px-4 lg:px-17.5 items-center z-30  ${
         !isHomePage ? "bg-darkPurple py-8 lg:py-4" : "pt-6"
       }`}
     >
