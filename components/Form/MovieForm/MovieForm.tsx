@@ -194,7 +194,7 @@ export default function MovieForm({ onClose, defaultValues }: MoviesProps) {
       <Button
         type="submit"
         disabled={(defaultValues && !isDirty)}
-        className={` text-white font-family-helvetica text-xl rounded-sm mb-10 py-2 flex items-center justify-center ${defaultValues && !isDirty ? "bg-red200 cursor-not-allowed" : "bg-red hover:bg-red400 cursor-poiner duration-200"}`}
+        className={` text-white font-family-helvetica text-xl rounded-sm mb-10 py-2 flex items-center justify-center ${defaultValues && !isDirty ? "bg-red200 cursor-not-allowed" : "bg-red hover:bg-red-400 cursor-poiner duration-200"}`}
         text={typedT("addMovie")}
       />
     </form>
