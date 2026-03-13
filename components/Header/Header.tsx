@@ -42,13 +42,13 @@ export default function Header() {
               <>
                 <Button
                   onClick={() => router.push("?modal=signup")}
-                  className="bg-red  rounded-sm  font-family-helvetica font-normal px-2 lg:px-4  text-white"
+                  className="bg-red  rounded-sm  font-family-helvetica font-normal px-2 lg:px-4 hover:bg-red-400 cursor-pointer duration-200  text-white"
                   text={typedT("signUp")}
                   type="button"
                 />
                 <Button
                    onClick={() => router.push("?modal=login")}
-                  className="border border-white rounded-sm text-white w-18 lg:w-24 h-10 font-family-helvetica font-normal cursor-pointer "
+                  className="border border-white rounded-sm text-white w-18 lg:w-24 h-10 font-family-helvetica font-normal cursor-pointer hover:text-slate hover:bg-white duration-400 transform-translate "
                   text={typedT("logIn")}
                   type="button"
                 />

@@ -23,7 +23,7 @@ export default function ForgotPasswordForm({
       <Button
         type="submit"
         text={typedT("sendInstruction")}
-        className="w-full bg-red text-white text-base font-family-helvetica font-medium py-1.5 rounded-xs"
+        className="w-full bg-red text-white text-base font-family-helvetica font-medium py-1.5 rounded-xs hover:bg-red-400 cursor-poiner duration-200"
       />
     </form>
   );

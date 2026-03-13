@@ -20,7 +20,7 @@ export const useCreateMovie = ({onClose, defaultValues}: MoviesProps) => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isDirty },
     reset,
   } = useForm<TSMovieSchema>({
     resolver: zodResolver(defaultValues ? updateMovieSchema : createMovieSchema),
@@ -87,6 +87,7 @@ export const useCreateMovie = ({onClose, defaultValues}: MoviesProps) => {
     handleSubmit,
     errors,
     onSubmit,
-    typedT
+    typedT,
+    isDirty
   };
 };

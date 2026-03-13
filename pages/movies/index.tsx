@@ -35,7 +35,7 @@ export default function Movies() {
               type="button"
               icon={PlusIcon}
               text={typedT("addMovie")}
-              className="flex items-center gap-2 bg-red h-10 rounded-sm px-4 text-white text-sm lg:text-lg font-family-helvetica font-normal"
+              className="flex items-center gap-2 bg-red hover:bg-red-400 duration-200 cursor-pointer h-10 rounded-sm px-4 text-white text-sm lg:text-lg font-family-helvetica font-normal"
             />
           </div>
         </div>

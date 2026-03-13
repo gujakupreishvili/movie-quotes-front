@@ -15,7 +15,7 @@ export default function AddNewQuoteFromMoviesInnerPage({typedT}: {typedT: (key: 
         type="button"
         icon={PlusIcon}
         text={typedT("addNewQuote")}
-        className="bg-red flex items-center px-3 py-1.5 rounded-sm gap-2 text-white font-family-helvetica-geo"
+        className="bg-red flex items-center px-3 py-1.5 rounded-sm gap-2 text-white font-family-helvetica-geo hover:bg-red-400 duration-400 cursor-pointer"
       />
     </div>
     {isPopUp && (

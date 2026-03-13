@@ -19,7 +19,7 @@ export const useUpdateQuoteForm = ({
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isDirty },
     reset,
   } = useForm<TSUpdateQuoteSchema>({
     resolver: zodResolver(updateQuoteValidationSchema),
@@ -62,5 +62,5 @@ export const useUpdateQuoteForm = ({
 
   const onSubmit = handleSubmit((data) => mutation.mutate(data));
 
-  return { register, errors, onSubmit, isPending: mutation.isPending };
+  return { register, errors, onSubmit, isPending: mutation.isPending , isDirty };
 };

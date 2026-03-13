@@ -7,7 +7,7 @@ export default function UpdateQuoteForm({
   defaultValues,
   typedT
 }: QuoteFormProps) {
-  const { register, errors, onSubmit, isPending,} = useUpdateQuoteForm({
+  const { register, errors, onSubmit, isPending, isDirty} = useUpdateQuoteForm({
     onClose,
     defaultValues,
   });
@@ -50,10 +50,10 @@ export default function UpdateQuoteForm({
 
       <button
         type="submit"
-        disabled={isPending}
-        className="text-white bg-red-600 py-2 rounded mb-10"
+        disabled={isPending || !isDirty}
+        className={`text-white  ${!isDirty ? "bg-red200 cursor-not-allowed" : "bg-red hover:bg-red-400 duration-200 cursor-pointer"} py-2 rounded mb-10`}
       >
-        {isPending ? "Loading..." : (typedT && typedT("saveChange"))}
+        {(typedT && typedT("saveChange"))}
       </button>
     </form>
   );

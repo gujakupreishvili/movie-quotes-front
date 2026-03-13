@@ -3,7 +3,7 @@ import { useCreateMovie } from "@/hook/Movieshook/useCreateMovie";
 import { MoviesProps } from "./type";
 
 export default function MovieForm({ onClose, defaultValues }: MoviesProps) {
-  const { register, handleSubmit, errors, onSubmit, typedT } = useCreateMovie({
+  const { register, handleSubmit, errors, onSubmit, typedT, isDirty } = useCreateMovie({
     onClose,
     defaultValues,
   });
@@ -193,7 +193,8 @@ export default function MovieForm({ onClose, defaultValues }: MoviesProps) {
 
       <Button
         type="submit"
-        className="bg-red text-white font-family-helvetica text-xl rounded-sm mb-10 py-2 flex items-center justify-center"
+        disabled={(defaultValues && !isDirty)}
+        className={` text-white font-family-helvetica text-xl rounded-sm mb-10 py-2 flex items-center justify-center ${defaultValues && !isDirty ? "bg-red200 cursor-not-allowed" : "bg-red hover:bg-red-400 cursor-poiner duration-200"}`}
         text={typedT("addMovie")}
       />
     </form>
