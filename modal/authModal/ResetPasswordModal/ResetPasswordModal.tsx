@@ -5,7 +5,7 @@ import Link from "next/link";
 import SuccessMessage from "./SuccessMessage";
 
 export default function ResetPasswordModal() {
-  const { send, handleSubmit, onSubmit, register, errors , typedT } =
+  const { send, handleSubmit, onSubmit, register, errors , typedT , isDesktop } =
     useResetPasswordForm();
   return (
     <>
@@ -32,7 +32,16 @@ export default function ResetPasswordModal() {
           </Link>
         </div>
       ) : (
+        <div
+        className="flex justify-center lg:w-full w-[98%] py-25 lg:py-0 rounded-sm  "
+        style={{
+          backgroundImage: isDesktop
+            ? "none"
+            : "linear-gradient(195deg, #2d2b3a 0%, #24222f 40%, #1a1824 75%, #11101a 100%)",
+        }}
+      >
         <SuccessMessage  typedT={typedT} />
+        </div>
       )}
     </>
   );

@@ -5,16 +5,18 @@ import Link from "next/link";
 import SuccessMessage from "./SuccessMessage";
 
 export default function SignUpModal() {
-  const { send, handleSubmit, onSubmit, register, errors,typedT } = useSignUpForm();
+  const { send, handleSubmit, onSubmit, register, errors, typedT, isDesktop } =
+    useSignUpForm();
+
   return (
     <>
       {!send ? (
-        <div className="flex flex-col justify-center items-center w-full">
+        <div className="  flex flex-col justify-center items-center w-full">
           <h1 className="text-white font-family-helvetica font-medium text-4xl">
             {typedT("createAccount")}
           </h1>
           <p className="text-gray600 font-family-helvetica font-normal text-base mt-2 w-[85%] text-center">
-           {typedT("startYourJourney")}
+            {typedT("startYourJourney")}
           </p>
           <SignUpForm
             handleSubmit={handleSubmit}
@@ -25,7 +27,7 @@ export default function SignUpModal() {
           />
           <GoogleButton text={typedT("signUpWithGoogle")} />
           <p className="text-gray600 font-normal font-family-helvetica text-base mt-6 ">
-           {typedT("alreadyHaveAnAccount")}
+            {typedT("alreadyHaveAnAccount")}
             <Link
               href={"?modal=login"}
               className="text-blue underline cursor-pointer"
@@ -35,7 +37,16 @@ export default function SignUpModal() {
           </p>
         </div>
       ) : (
-        <SuccessMessage typedT={typedT} />
+        <div
+          className="flex justify-center lg:w-full w-[98%] py-25 lg:py-0 rounded-sm  "
+          style={{
+            backgroundImage: isDesktop
+              ? "none"
+              : "linear-gradient(195deg, #2d2b3a 0%, #24222f 40%, #1a1824 75%, #11101a 100%)",
+          }}
+        >
+          <SuccessMessage typedT={typedT} />
+        </div>
       )}
     </>
   );

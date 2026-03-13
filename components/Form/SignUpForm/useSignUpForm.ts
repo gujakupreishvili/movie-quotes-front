@@ -9,6 +9,7 @@ import { useState } from "react";
 import { useTranslation } from "next-i18next";
 import { signUpTranslateType } from "@/types/signUpTranslateType/signUpTranslateType";
 import { useRouter } from "next/router";
+import { useCheckScreen } from "@/hook/useCheckScreen";
 
 export const useSignUpForm = () => {
   const { t } = useTranslation("auth");
@@ -23,6 +24,7 @@ export const useSignUpForm = () => {
   } = useForm<TSsignUpSchema>({
     resolver: zodResolver(signUpSchema(t)),
   });
+  const {isDesktop} = useCheckScreen()
   const SignUpMutation = useMutation({
     mutationFn: (data: TSsignUpSchema) => signUpRequest(data, router.locale),
     onSuccess: () => {
@@ -44,5 +46,6 @@ export const useSignUpForm = () => {
     onSubmit,
     send,
     typedT,
+    isDesktop
   };
 };

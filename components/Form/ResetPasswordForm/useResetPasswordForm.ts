@@ -10,12 +10,14 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useTranslation } from "next-i18next";
 import { resetPasswordTranslateType } from "@/types/ResetPasswordTranslateType/ResetPasswordTranslateType";
+import { useCheckScreen } from "@/hook/useCheckScreen";
 
 export const useResetPasswordForm = () => {
   const { t } = useTranslation("auth");
   const typedT = (key: keyof resetPasswordTranslateType) =>t(`ResetPassword.${key}`);
   const [send, setSend] = useState(false);
   const searchParams = useSearchParams();
+  const {isDesktop} = useCheckScreen()
 
   const token = searchParams.get("token");
   const email = searchParams.get("email");
@@ -56,5 +58,6 @@ export const useResetPasswordForm = () => {
     onSubmit,
     send,
     typedT,
+    isDesktop
   };
 };

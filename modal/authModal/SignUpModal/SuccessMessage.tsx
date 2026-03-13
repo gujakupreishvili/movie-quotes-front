@@ -7,7 +7,7 @@ type successMessageProps = {
 
 export default function SuccessMessage({ typedT }: successMessageProps) {
   return (
-    <div className="flex flex-col justify-center items-center gap-6 w-full">
+    <div className="flex flex-col justify-center items-center gap-6 lg:w-full w-[90%] ">
       <SendIcon />
       <h1 className="text-3xl font-family-helvetica font-medium text-white">
         {typedT("thankyou")}
@@ -19,7 +19,7 @@ export default function SuccessMessage({ typedT }: successMessageProps) {
         onClick={() => window.open("https://mail.google.com", "_blank")}
         type="button"
         text={typedT("goToEmail")}
-        className="text-white bg-red font-family-helvetica font-normal w-full rounded-xs h-10"
+        className="text-white bg-red font-family-helvetica font-normal w-[80%] lg:w-[70%] rounded-xs h-10"
       />
     </div>
   );
