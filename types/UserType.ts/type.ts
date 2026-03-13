@@ -12,4 +12,4 @@ export type User = {
   updated_at: string;
 };
 
-export type TSUpdateUserSchema = z.infer<typeof updateUserValidationSchema>;
+export type TSUpdateUserSchema = z.infer<ReturnType<typeof updateUserValidationSchema>>;
