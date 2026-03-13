@@ -10,12 +10,14 @@ import { useState } from "react";
 import { useTranslation } from "next-i18next";
 import { forgotPasswordTranslateType } from "@/types/ForgotPasswordTranslateType/ForgotPasswordTranslateType";
 import { useRouter } from "next/router";
+import { useCheckScreen } from "@/hook/useCheckScreen";
 
 export const useForgotPassword = () => {
   const { t } = useTranslation("auth");
   const typedT = (key: keyof forgotPasswordTranslateType) => t(`ForgotPassword.${key}`)
   const [send, setSend] = useState(false)
   const router = useRouter();
+  const {isDesktop} = useCheckScreen()
 
   const {
     register,
@@ -46,6 +48,7 @@ export const useForgotPassword = () => {
     errors,
     onSubmit,
     send,
-    typedT
+    typedT,
+    isDesktop
   };
 };
