@@ -7,7 +7,7 @@ import {
 } from "react-hook-form";
 import type z from "zod";
 
-export type TSforgotPasswordSchema = z.infer<typeof forogotPasswordSchema>;
+export type TSforgotPasswordSchema = z.infer<ReturnType<typeof forogotPasswordSchema>>;
 
 export type forgotPasswordProps = {
   handleSubmit: UseFormHandleSubmit<TSforgotPasswordSchema>;

@@ -4,5 +4,12 @@
   "chooseFile": "აირჩიე ფაილი",
   "uploadImg": "ატვირთე სურათი",
   "post": "გამოქვეყნება",
-  "searchQoutePlaceholder": "შეიყვანე @ ფილმების მოსაძებნად, შეიყვანე # ციტატების მოსაძებნად"
+  "searchQoutePlaceholder": "შეიყვანე @ ფილმების მოსაძებნად, შეიყვანე # ციტატების მოსაძებნად",
+  "quote_en_required": "ციტატა (EN) სავალდებულოა",
+  "quote_ka_required": "ციტატა (KA) სავალდებულოა",
+  "quote_english_only": "მხოლოდ ინგლისური ასოები",
+  "quote_georgian_only": "მხოლოდ ქართული ასოები",
+  "movie_id_required": "ფილმის არჩევა სავალდებულოა",
+  "quote_image_required": "ციტატის სურათი სავალდებულოა",
+  "quote_image_only": "მხოლოდ სურათის ფორმატი დასაშვებია"
 }

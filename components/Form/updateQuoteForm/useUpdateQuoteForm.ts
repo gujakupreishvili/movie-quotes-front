@@ -8,6 +8,7 @@ import { updateQuoteRequest } from "@/services/updateQuoteRequest";
 import { GETMOVIEBYID_SHOW_QUERY_KEY } from "@/config/queryKeyConfig";
 import { QuoteFormProps } from "@/components/Form/QuoteForm/type";
 import { TSUpdateQuoteSchema } from "./type";
+import { useTranslation } from "next-i18next";
 
 export const useUpdateQuoteForm = ({
   onClose,
@@ -15,6 +16,7 @@ export const useUpdateQuoteForm = ({
 }: QuoteFormProps) => {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const { t } = useTranslation("createQuote"); 
 
   const {
     register,
@@ -22,7 +24,7 @@ export const useUpdateQuoteForm = ({
     formState: { errors, isDirty },
     reset,
   } = useForm<TSUpdateQuoteSchema>({
-    resolver: zodResolver(updateQuoteValidationSchema),
+    resolver: zodResolver(updateQuoteValidationSchema(t)),
   });
 
   useEffect(() => {

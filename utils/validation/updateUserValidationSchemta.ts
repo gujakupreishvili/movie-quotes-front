@@ -1,56 +1,47 @@
 import { z } from "zod";
+import { TFunction } from "i18next";
 
-export const updateUserValidationSchema = z
-  .object({
-    name: z
-      .string()
-      .min(3, "Name must be at least 3 characters")
-      .optional(),
+export const updateUserValidationSchema = (t: TFunction) =>
+  z
+    .object({
+      name: z.string().min(3, t("name_min")).optional(),
 
-    email: z
-      .string()
-      .email("Please enter a valid email address")
-      .optional(),
+      email: z.string().email(t("email_invalid")).optional(),
 
-    password: z
-      .string()
-      .min(8, "Password must be at least 8 characters")
-      .max(15, "Password must not exceed 15 characters")
-      .optional(),
+      password: z
+        .string()
+        .min(8, t("password_min"))
+        .max(15, t("password_max"))
+        .optional(),
 
-    password_confirmation: z
-      .string()
-      .optional(),
+      password_confirmation: z.string().optional(),
 
-    avatar: z
-      .custom<FileList>(
-        (val) =>
-          val instanceof FileList || typeof window === "undefined",
-        "Invalid file input"
-      )
-      .refine(
-        (files) =>
-          !files ||
-          files.length === 0 ||
-          files[0]?.type.startsWith("image/"),
-        {
-          message: "Only image format is allowed",
+      avatar: z
+        .custom<FileList>(
+          (val) => val instanceof FileList || typeof window === "undefined",
+          t("avatar_invalid")
+        )
+        .refine(
+          (files) =>
+            !files || files.length === 0 || files[0]?.type.startsWith("image/"),
+          {
+            message: t("avatar_image_only"),
+          }
+        )
+        .optional(),
+    })
+    .refine(
+      (data) => {
+        if (data.password) {
+          return (
+            !!data.password_confirmation &&
+            data.password === data.password_confirmation
+          );
         }
-      )
-      .optional(),
-  })
-  .refine(
-    (data) => {
-      if (data.password) {
-        return (
-          !!data.password_confirmation &&
-          data.password === data.password_confirmation
-        );
+        return true;
+      },
+      {
+        message: t("password_confirmation_mismatch"),
+        path: ["password_confirmation"],
       }
-      return true;
-    },
-    {
-      message: "Password confirmation is required and must match",
-      path: ["password_confirmation"],
-    }
-  );
+    );

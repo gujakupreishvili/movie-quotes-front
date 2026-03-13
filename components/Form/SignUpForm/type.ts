@@ -7,7 +7,7 @@ import {
 } from "react-hook-form";
 import type z from "zod";
 
-export type TSsignUpSchema = z.infer<typeof signUpSchema>;
+export type TSsignUpSchema = z.infer<ReturnType<typeof signUpSchema>>;
 
 export type signUpProps = {
   handleSubmit: UseFormHandleSubmit<TSsignUpSchema>;

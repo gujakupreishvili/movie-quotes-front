@@ -23,7 +23,7 @@ export const useForgotPassword = () => {
     formState: { errors },
     reset,
   } = useForm<TSforgotPasswordSchema>({
-    resolver: zodResolver(forogotPasswordSchema),
+    resolver: zodResolver(forogotPasswordSchema(t)),
   });
 
   const ForgotPasswordMutation = useMutation({

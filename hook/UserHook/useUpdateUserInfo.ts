@@ -27,7 +27,7 @@ export const useUpdateUserInfo = (onCancel: () => void) => {
     trigger,
     reset,
   } = useForm<TSUpdateUserSchema>({
-    resolver: zodResolver(updateUserValidationSchema),
+    resolver: zodResolver(updateUserValidationSchema(t)),
   });
 
   const handleEditClick = async (field: keyof TSUpdateUserSchema, fieldValue: string | undefined) => {

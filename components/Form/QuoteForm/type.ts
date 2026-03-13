@@ -2,7 +2,7 @@ import { MovieInnerTranslate } from "@/types/ MovieInnerTranslateType/type";
 import { quoteValidationSchema } from "@/utils/validation/quoteValidationSchema";
 import z from "zod";
 
-export type TSQuoteSchema = z.infer<typeof quoteValidationSchema>;
+export type TSQuoteSchema = z.infer<ReturnType<typeof quoteValidationSchema>>;
 
 export type Close = {
   onClose: () => void;

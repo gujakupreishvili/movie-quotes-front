@@ -21,7 +21,7 @@ export const useSignUpForm = () => {
     formState: { errors },
     reset,
   } = useForm<TSsignUpSchema>({
-    resolver: zodResolver(signUpSchema),
+    resolver: zodResolver(signUpSchema(t)),
   });
   const SignUpMutation = useMutation({
     mutationFn: (data: TSsignUpSchema) => signUpRequest(data, router.locale),

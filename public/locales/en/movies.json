@@ -6,6 +6,18 @@
   "popUpName": "Add movie",
   "genres": "Genres",
   "uploadImg":"Upload image",
-  "chooseFile":"Choose file"
+  "chooseFile":"Choose file",
+  "title_en_required": "Title (EN) is required",
+  "title_ka_required": "Title (KA) is required",
+  "description_en_required": "Description (EN) is required",
+  "description_ka_required": "Description (KA) is required",
+  "director_en_required": "Director (EN) is required",
+  "director_ka_required": "Director (KA) is required",
+  "english_only": "Only English letters allowed",
+  "georgian_only": "Only Georgian letters allowed",
+  "invalid_year": "Invalid year",
+  "genre_required": "Genre is required",
+  "poster_required": "Poster is required",
+  "image_only": "Only image format is allowed"
 
 }
