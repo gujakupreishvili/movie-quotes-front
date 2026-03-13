@@ -1,6 +1,7 @@
 import { Button, PhotoIcon } from "@/components";
 import { useUploadImg } from "./useUploadImg";
 import { uploadImgProps } from "./uploadImgType";
+import { useTranslation } from "next-i18next";
 
 export default function UploadImg({
   register,
@@ -20,6 +21,7 @@ export default function UploadImg({
     register,
     currentImage,
   });
+  const { t } = useTranslation("movies");
 
   return (
     <div
@@ -45,7 +47,7 @@ export default function UploadImg({
           <>
             <PhotoIcon />
             <p className="text-white lg:hidden">{typedT?.("uploadImg")}</p>
-            <p className="text-white hidden lg:flex">Drag & drop your image here or</p>
+            <p className="text-white hidden lg:flex">{t("drag_and_drop")}</p>
           </>
         )}
       </div>
@@ -53,16 +55,16 @@ export default function UploadImg({
         {currentImage && (
           <>
             <div className="hidden lg:flex flex-col items-center justify-center ml-5">
-              <p className={`text-cream text-base font-family-helvetica-geo font-normal mb-4 mt-2 `}>REPLACE PHOTO</p>
+              <p className={`text-cream text-base font-family-helvetica-geo font-normal mb-4 mt-2 `}>{t("replace_photo")}</p>
               <div className="flex  items-center justify-center gap-2">
                 <PhotoIcon />
-                <p className="text-white">Drag & drop your image here or</p>
+                <p className="text-white">{t("drag_and_drop")}</p>
               </div>
             </div>
           </>
         )}
         <div className="flex flex-col ml-5 lg:ml-0">
-          <p className={`flex lg:hidden text-cream ${currentImage ? "flex" : "hidden"} `}>REPLACE PHOTO</p>
+          <p className={`flex lg:hidden text-cream ${currentImage ? "flex" : "hidden"} `}>{t("replace_photo")}</p>
           <Button
             type="button"
             text={typedT?.("chooseFile")}
