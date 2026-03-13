@@ -142,7 +142,7 @@ export default function MovieForm({ onClose, defaultValues }: MoviesProps) {
           )}
         <textarea
           {...register("description.en")}
-          className={`outline-none w-full placeholder:text-gray500 text-white  ${defaultValues ? "pl-4" : "pl-3"} bg-transparent`}
+          className={`outline-none w-full placeholder:text-customGray text-white  ${defaultValues ? "pl-4" : "pl-3"} bg-transparent`}
           placeholder={defaultValues ? "" : "Movie description"}
         />
         </div>
@@ -166,7 +166,7 @@ export default function MovieForm({ onClose, defaultValues }: MoviesProps) {
           )}
         <textarea
           {...register("description.ka")}
-          className={`outline-none w-full placeholder:text-gray500 text-white  ${defaultValues ? "pl-3 lg:pl-1 " : "pl-3"} bg-transparent`}
+          className={`outline-none w-full placeholder:text-customGray text-white  ${defaultValues ? "pl-3 lg:pl-1 " : "pl-3"} bg-transparent`}
           placeholder={defaultValues ? "" : "ფილმის აღწერა"}
         />
         </div>

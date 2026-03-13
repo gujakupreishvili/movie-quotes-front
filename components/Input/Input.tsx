@@ -25,9 +25,9 @@ export default function Input({
           type={inputType}
           placeholder={placeholder}
           {...register}
-          className={`w-full ring ${
-            error ? "ring-red300" : "ring-blue100"
-          } rounded-sm px-3 py-2 pr-10 ${className} focus:ring-indigo focus:ring-3 duration-200 focus:outline-none placeholder:text-[#6C757D] placeholder:font-family-inter placeholder:font-normal bg-[#CED4DA]`}
+          className={`w-full ${
+            error && "ring ring-red300" 
+          } rounded-sm px-3 py-2 pr-10 ${className} duration-200 focus:outline-none placeholder:text-customGray placeholder:font-family-inter placeholder:font-normal bg-[#CED4DA]`}
         />
 
         {rightIcon &&

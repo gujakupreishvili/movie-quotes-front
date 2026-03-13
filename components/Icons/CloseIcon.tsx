@@ -1,8 +1,8 @@
-export default function CloseIcon() {
+export default function CloseIcon({ width = 14, height = 14 }: { width?: number; height?: number }) {
   return (
     <svg
-      width="14"
-      height="14"
+      width={width}
+      height={height}
       viewBox="0 0 14 14"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

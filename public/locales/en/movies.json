@@ -1,12 +1,12 @@
 {
-  "listOfMovies":"My list of movies",
-  "total":"Total",
-  "searchPlaceholder":"Search",
-  "addMovie":"Add movie",
+  "listOfMovies": "My list of movies",
+  "total": "Total",
+  "searchPlaceholder": "Search",
+  "addMovie": "Add movie",
   "popUpName": "Add movie",
   "genres": "Genres",
-  "uploadImg":"Upload image",
-  "chooseFile":"Choose file",
+  "uploadImg": "Upload image",
+  "chooseFile": "Choose file",
   "title_en_required": "Title (EN) is required",
   "title_ka_required": "Title (KA) is required",
   "description_en_required": "Description (EN) is required",
@@ -18,6 +18,8 @@
   "invalid_year": "Invalid year",
   "genre_required": "Genre is required",
   "poster_required": "Poster is required",
-  "image_only": "Only image format is allowed"
+  "image_only": "Only image format is allowed",
+  "drag_and_drop": "Drag & drop your image here or",
+  "replace_photo": "REPLACE PHOTO"
 
 }

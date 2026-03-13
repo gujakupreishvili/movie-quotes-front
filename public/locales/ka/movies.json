@@ -6,7 +6,7 @@
   "popUpName": "ფილმის დამატება",
   "genres": "ჟანრები",
   "uploadImg": "სურათის ატვირთვა",
-  "chooseFile": "ფაილის არჩევა",
+  "chooseFile": "აირჩიე ფაილი",
   "title_en_required": "სათაური (EN) სავალდებულოა",
   "title_ka_required": "სათაური (KA) სავალდებულოა",
   "description_en_required": "აღწერა (EN) სავალდებულოა",
@@ -18,5 +18,7 @@
   "invalid_year": "არასწორი წელი",
   "genre_required": "ჟანრი სავალდებულოა",
   "poster_required": "პოსტერი სავალდებულოა",
-  "image_only": "მხოლოდ სურათის ფორმატი დასაშვებია"
+  "image_only": "მხოლოდ სურათის ფორმატი დასაშვებია",
+  "drag_and_drop": "ჩააგდე სურათი აქ ან",
+  "replace_photo": "ჩაანაცვლე ფოტო"
 }
