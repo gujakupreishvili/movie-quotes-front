@@ -9,6 +9,7 @@ export const useTokenFromQuery = () => {
     const { token } = router.query;
     if (token) {
       localStorage.setItem(STORAGE_KEYS.TOKEN, token as string);
+      window.dispatchEvent(new Event("auth-change"));
       router.replace(ROUTES.NEWSFEED, undefined, { shallow: true });
     }
   };
@@ -17,4 +18,3 @@ export const useTokenFromQuery = () => {
     checkToken();
   }, [router.query]);
 };
-
