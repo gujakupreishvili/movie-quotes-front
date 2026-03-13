@@ -1,5 +1,6 @@
 import { useChooseCategoris } from "./useChooseCategories";
 import { categoriedataProps, categoriprops } from "./type";
+import { CloseIcon } from "@/components";
 
 export default function Categories({ register ,typedT , hasError ,defaultGenres }: categoriprops) {
   const {
@@ -24,7 +25,7 @@ export default function Categories({ register ,typedT , hasError ,defaultGenres 
               );
               return (
                 <div key={id} className="flex items-center justify-between bg-gray600 px-2 gap-2 rounded-sm">
-                  <p  className="text-white">
+                  <p  className="text-white font-family-helvetica-geo font-normal ">
                     {genre?.name}
                   </p>
                   <p
@@ -34,14 +35,14 @@ export default function Categories({ register ,typedT , hasError ,defaultGenres 
                     }}
                     className="text-white cursor-pointer "
                   >
-                    x
+                    <CloseIcon  width={8} height={8}/>
                   </p>
                 </div>
               );
             })}
           </div>
         ) : (
-          <p className="text-white px-3">{typedT("genres")}</p>
+          <p className="text-customGray px-3">{typedT("genres")}</p>
         )}
         {isOpne && (
           <div className=" absolute bg-gray900 top-8.75 z-20 w-full p-3 ">
