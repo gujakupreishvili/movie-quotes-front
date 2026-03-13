@@ -4,5 +4,12 @@
   "chooseFile": "ChooseFile",
   "uploadImg": "Upload image",
   "post": "Post",
-  "searchQoutePlaceholder":"Enter @ to search movies, Enter # to search quotes"
+  "searchQoutePlaceholder": "Enter @ to search movies, Enter # to search quotes",
+  "quote_en_required": "Quote (EN) is required",
+  "quote_ka_required": "Quote (KA) is required",
+  "quote_english_only": "Only English letters allowed",
+  "quote_georgian_only": "Only Georgian letters allowed",
+  "movie_id_required": "Movie selection is required",
+  "quote_image_required": "Quote image is required",
+  "quote_image_only": "Only image format is allowed"
 }

@@ -29,7 +29,7 @@ export const useCreateQuote = ({ onClose }: Close) => {
     reset,
     setValue,
   } = useForm<TSQuoteSchema>({
-    resolver: zodResolver(quoteValidationSchema),
+    resolver: zodResolver(quoteValidationSchema(t)),
   });
 
   useEffect(() => {
