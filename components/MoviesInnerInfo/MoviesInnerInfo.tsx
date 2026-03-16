@@ -39,7 +39,7 @@ export default function MoviesInnerInfo() {
               <RemoveMovieIcon />
             </div>
           </div>
-          <div className="flex flex-wrap">
+          <div className="flex flex-wrap gap-3">
             {data?.data.movie.genres.map((genre: Genre) => (
               <p key={genre.id} className="bg-gray600 text-white px-2 py-1 rounded-sm">
                 {genre.name}
