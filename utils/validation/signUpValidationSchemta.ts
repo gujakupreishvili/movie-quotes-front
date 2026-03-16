@@ -4,7 +4,7 @@ import { TFunction } from "i18next";
 export const signUpSchema = (t: TFunction) =>
   z
     .object({
-      name: z.string().min(1, t("SignUp.name_required")),
+      name: z.string().min(1, t("SignUp.name_required")).max(15, t("SignUp.name_must_be_15_characters")),
       email: z
         .string()
         .min(1, t("SignUp.email_required"))
