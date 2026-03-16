@@ -24,9 +24,9 @@ export default function ProfileDesktop() {
     showButtons,
     watch,
     loginWithGoogle,
-    typedT
+    typedT,
+    isLocalAvatar
   } = useGetUserInfo();
-
   return (
     <div className="hidden lg:flex w-full flex-col">
       <p className="text-white font-family-helvetica mb-34 text-lg px-4 w-full text-start">
@@ -97,7 +97,7 @@ export default function ProfileDesktop() {
               />
             )}
           </div>
-          {!loginWithGoogle && (
+          {isLocalAvatar && (
             <div className="flex flex-col w-[80%]">
               <p className="text-white font-family-helvetica text-base">
                 {typedT("password")}
