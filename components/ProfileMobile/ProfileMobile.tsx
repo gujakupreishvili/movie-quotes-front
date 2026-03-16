@@ -10,7 +10,8 @@ export default function ProfileMobile() {
     activeEdit,
     handleSetActiveEdit,
     handleCancelEdit,
-    typedT
+    typedT,
+    isLocalAvatar
   } = useGetUserInfo();
 
   return (
@@ -48,7 +49,7 @@ export default function ProfileMobile() {
               referrerPolicy="no-referrer"
             />
           )}
-          <div className="flex flex-col gap-8 w-full">
+          <div className={`flex flex-col gap-8 w-full  ${(loginWithGoogle || isLocalAvatar) && "mt-6"}`}>
             <div className="flex flex-col w-full">
               <p className="text-white text-base font-family-helvetica font-normal">
                {typedT("userName")}
@@ -69,7 +70,7 @@ export default function ProfileMobile() {
             </div>
 
             <div
-              className={`flex flex-col w-full ${loginWithGoogle && "mb-34"}`}
+              className={`flex flex-col w-full ${loginWithGoogle && !isLocalAvatar && "mb-34"}`}
             >
               <p className="text-white text-base font-family-helvetica font-normal">
              { typedT("email")}
@@ -88,7 +89,7 @@ export default function ProfileMobile() {
                 )}
               </div>
             </div>
-            {!loginWithGoogle && (
+            {isLocalAvatar && (
               <div className="flex flex-col w-full mb-10">
                 <p className="text-white text-base font-family-helvetica font-normal">
                   {typedT("password")}

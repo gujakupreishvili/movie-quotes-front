@@ -68,6 +68,7 @@ export const useGetUserInfo = () => {
   };
 
   const loginWithGoogle = !!data?.data.google_id;
+  const isLocalAvatar = data?.data.avatar.includes('/storage/avatars/')
   const showButtons = activeEdits.size > 0 || !!avatarPreview;
 
   return {
@@ -92,5 +93,7 @@ export const useGetUserInfo = () => {
     showButtons,
     watch,
     typedT,
+    isLocalAvatar
+   
   };
 };
