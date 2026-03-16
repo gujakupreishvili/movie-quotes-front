@@ -21,10 +21,11 @@ export const useSignUpForm = () => {
     handleSubmit,
     formState: { errors },
     reset,
+    setError,
   } = useForm<TSsignUpSchema>({
     resolver: zodResolver(signUpSchema(t)),
   });
-  const {isDesktop} = useCheckScreen()
+  const { isDesktop } = useCheckScreen();
   const SignUpMutation = useMutation({
     mutationFn: (data: TSsignUpSchema) => signUpRequest(data, router.locale),
     onSuccess: () => {
@@ -32,7 +33,15 @@ export const useSignUpForm = () => {
       setSend(true);
     },
     onError: (error: ErrorType) => {
-      console.log(error?.response?.data);
+      const errors = error?.response?.data?.errors;
+
+      if (errors?.name) {
+        setError("name", { message: errors.name[0] });
+      } else if (errors?.email) {
+        setError("email", { message: errors.email[0] });
+      } else if (errors?.password) {
+        setError("password", { message: errors.password[0] });
+      }
     },
   });
   const onSubmit = (data: TSsignUpSchema) => {
@@ -46,6 +55,6 @@ export const useSignUpForm = () => {
     onSubmit,
     send,
     typedT,
-    isDesktop
+    isDesktop,
   };
 };

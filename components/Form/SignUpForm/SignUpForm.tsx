@@ -43,6 +43,7 @@ export default function SignUpForm({
         rightIcon={CloseEyeIcon}
         error={errors.password_confirmation}
       />
+       {errors.root &&  <p className="text-sm -mt-5 text-red">{errors.root.message}</p>}
       <Button
         type="submit"
         text={typedT("register")}
