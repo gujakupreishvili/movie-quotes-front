@@ -19,9 +19,9 @@ export const useGetAllMovies = () => {
   const debouncedSearch = useDebounce(search);
 
   const { data, isLoading, error } = useQuery({
-    queryKey: [MOVIES_SHOW_QUERY_KEY, locale, debouncedSearch],
+    queryKey: [MOVIES_SHOW_QUERY_KEY,  debouncedSearch],
     queryFn: () => getMovies(locale, debouncedSearch),
   });
-
-  return { data, isLoading, error, typedT, isPopUp, handlePopUp, setSearch };
+  const currentData = locale === "en" ? data?.[0] : data?.[1];
+  return { data: currentData, isLoading, error, typedT, isPopUp, handlePopUp, setSearch };
 };

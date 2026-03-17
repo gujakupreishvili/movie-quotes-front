@@ -22,9 +22,9 @@ export default function MovieForQuote() {
               {data?.data.movie.director}
             </span>
           </p>
-          <div className="flex flex-wrap">
+          <div className="flex flex-wrap gap-3">
             {data?.data.movie.genres.map((genre: Genre) => (
-              <p key={genre.id} className="bg-gray600 text-white px-2 py-0.5 rounded-sm text-[12px] lg:text-base">
+              <p key={genre.id} className="bg-gray600 text-white px-2 py-0.5 rounded-sm text-[12px] lg:text-base ">
                 {genre.name}
               </p>
             ))}
