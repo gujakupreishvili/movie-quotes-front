@@ -26,14 +26,13 @@ export default function AvatarUploadDesktop({
         ref={registerRef}
         {...rest}
       />
-      {!googleLogin && (
-        <p
-          onClick={openFilePicker}
-          className="text-white font-family-helvetica font-normal text-xl mb-0 cursor-pointer"
-        >
-         {typedT("uploadNewPhoto")}
-        </p>
-      )}
+
+      <p
+        onClick={openFilePicker}
+        className="text-white font-family-helvetica font-normal text-xl mb-0 cursor-pointer"
+      >
+        {typedT("uploadNewPhoto")}
+      </p>
     </div>
   );
 }
