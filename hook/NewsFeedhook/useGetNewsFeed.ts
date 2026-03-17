@@ -12,8 +12,9 @@ export const useGetNewsFeed = () => {
   const debouncedSearch = useDebounce(search);
 
   const {data, isLoading, error} = useQuery({
-    queryKey: [NEWSFEED_SHOW_QUERY_KEY, locale, debouncedSearch],
-    queryFn: () => getNewsFeed(locale, search),
+    queryKey: [NEWSFEED_SHOW_QUERY_KEY,   debouncedSearch],
+    queryFn: () => getNewsFeed(search),
   })
- return {data, isLoading, error};
+  const currentData = locale === "en" ? data?.[0] : data?.[1];
+ return {data: currentData, isLoading, error};
 }

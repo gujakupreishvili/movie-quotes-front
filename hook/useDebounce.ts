@@ -10,7 +10,7 @@ export function useDebounce<T>(value: T, ): T {
     }, 300);
 
     return () => clearTimeout(timer);
-  }, [value, 300]);
+  }, [value, 400]);
 
   return debouncedValue;
 }

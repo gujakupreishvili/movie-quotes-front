@@ -1,7 +1,10 @@
 import { axiosInstance } from "@/lib/axiosInstance";
 
-export const getNewsFeed = (locale: string , search: string) => {
+export const getNewsFeed = (search: string) => {
   const params = search ? { 'filter[search]': search } : {};
-  const finalLocale = locale || "en";
-  return axiosInstance.get(`/api/quotes/${finalLocale}`, {params})
+
+  return Promise.all([
+    axiosInstance.get(`/api/quotes/en`, { params }),
+    axiosInstance.get(`/api/quotes/ka`, { params }),
+  ]);
 }

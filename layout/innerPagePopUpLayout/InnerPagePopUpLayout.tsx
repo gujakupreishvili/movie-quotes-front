@@ -43,7 +43,6 @@ export default function InnerPagePopUpLayout({
             className="absolute right-7"
           />
         </div>
-        {/* this will change with user info */}
         <div className="flex items-center gap-2 px-4 my-7">
           <img className="bg-white w-10 h-10 rounded-4xl" src={data?.data.avatar} alt="" />
           <h3 className="text-white">{data?.data.name}</h3>
