@@ -19,11 +19,11 @@ export default function MovieForm({ onClose, defaultValues }: MoviesProps) {
         }  pr-2 rounded-xm`}
       >
         {defaultValues && (
-          <p  className="text-gray500 w-45.5 lg:w-35 pl-3">Movie name:</p>
+          <p  className="text-customGray w-45.5 lg:w-35 pl-3">Movie name:</p>
         )}
         <Input
           type="text"
-          className={`bg-slate border-none px-none text-white outline-none ${defaultValues && "pl-0"}`}
+          className={`bg-slate border-none px-none text-white placeholder:text-white  outline-none ${defaultValues && "pl-0"}`}
           placeholder={defaultValues ? "" : "Movie name"} 
           register={register("title.en")}
         />
@@ -40,11 +40,11 @@ export default function MovieForm({ onClose, defaultValues }: MoviesProps) {
         }  pr-2 rounded-xm`}
       >
           {defaultValues && (
-          <p  className="text-gray500 w-75 lg:w-50 pl-3">ფილმის სახელი:</p>
+          <p  className="text-customGray w-75 lg:w-50 pl-3">ფილმის სახელი:</p>
         )}
         <Input
           type="text"
-          className={`bg-slate border-none px-none text-white outline-none ${defaultValues && "pl-0"}`}
+          className={`bg-slate border-none px-none text-white placeholder:text-white outline-none ${defaultValues && "pl-0"}`}
           placeholder={defaultValues ? "" : "ფილმის სახელი"} 
           register={register("title.ka")}
         />
@@ -71,11 +71,11 @@ export default function MovieForm({ onClose, defaultValues }: MoviesProps) {
         }  pr-2`}
       >
          {defaultValues && (
-          <p  className="text-gray500 w-35.5 lg:w-29 pl-3">წელი/Year:</p>
+          <p  className="text-customGray w-35.5 lg:w-29 pl-3">წელი/Year:</p>
         )}
         <Input
           type="text"
-          className={`bg-slate border-none px-none text-white outline-none ${defaultValues && "pl-0"}`}
+          className={`bg-slate border-none px-none text-white placeholder:text-white  outline-none ${defaultValues && "pl-0"}`}
           placeholder={defaultValues ? "" : "წელი/Year"}
           register={register("release_year", { valueAsNumber: true })}
         />
@@ -91,11 +91,11 @@ export default function MovieForm({ onClose, defaultValues }: MoviesProps) {
         } pr-2`}
       >
         {defaultValues && (
-          <p className="text-gray500 w-30 lg:w-23 pl-3">Director:</p>
+          <p className="text-customGray w-30 lg:w-23 pl-3">Director:</p>
         )}
         <Input
           type="text"
-          className={`bg-slate border-none px-none text-white outline-none ${defaultValues && "pl-0"}`}
+          className={`bg-slate border-none px-none text-white placeholder:text-white  outline-none ${defaultValues && "pl-0"}`}
           placeholder={defaultValues ? "" : "Director"}
           register={register("director.en")}
         />
@@ -114,11 +114,11 @@ export default function MovieForm({ onClose, defaultValues }: MoviesProps) {
         } pr-2`}
       >
         {defaultValues && (
-          <p className="text-gray500 w-38 lg:w-30  pl-3">რეჟისორი:</p>
+          <p className="text-customGray w-38 lg:w-30  pl-3">რეჟისორი:</p>
         )}
         <Input
           type="text"
-          className={`bg-slate border-none px-none text-white outline-none ${defaultValues && "pl-0"}`}
+          className={`bg-slate border-none px-none text-white outline-none placeholder:text-white  ${defaultValues && "pl-0"}`}
           placeholder={defaultValues ? "" : "რეჟისორი"}
           register={register("director.ka")}
         />
@@ -138,11 +138,11 @@ export default function MovieForm({ onClose, defaultValues }: MoviesProps) {
       >
         <div className="flex flex-col lg:flex-row w-full">
           {defaultValues && (
-            <p  className="text-gray500 w-22 px-3">description:</p>
+            <p  className="text-customGray w-22 px-3">description:</p>
           )}
         <textarea
           {...register("description.en")}
-          className={`outline-none w-full placeholder:text-customGray text-white  ${defaultValues ? "pl-4" : "pl-3"} bg-transparent`}
+          className={`outline-none w-full placeholder:text-white text-white  ${defaultValues ? "pl-4" : "pl-3"} bg-transparent`}
           placeholder={defaultValues ? "" : "Movie description"}
         />
         </div>
@@ -162,11 +162,11 @@ export default function MovieForm({ onClose, defaultValues }: MoviesProps) {
       >
         <div className="flex flex-col lg:flex-row w-full">
           {defaultValues && (
-            <p  className="text-gray500 w-47 pl-3">ფილმის აღწერა:</p>
+            <p  className="text-customGray w-47 pl-3">ფილმის აღწერა:</p>
           )}
         <textarea
           {...register("description.ka")}
-          className={`outline-none w-full placeholder:text-customGray text-white  ${defaultValues ? "pl-3 lg:pl-1 " : "pl-3"} bg-transparent`}
+          className={`outline-none w-full placeholder:text-white text-white  ${defaultValues ? "pl-3 lg:pl-1 " : "pl-3"} bg-transparent`}
           placeholder={defaultValues ? "" : "ფილმის აღწერა"}
         />
         </div>

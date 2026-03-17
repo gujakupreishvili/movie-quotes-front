@@ -42,7 +42,7 @@ export default function Categories({ register ,typedT , hasError ,defaultGenres 
             })}
           </div>
         ) : (
-          <p className="text-customGray px-3">{typedT("genres")}</p>
+          <p className="text-white px-3">{typedT("genres")}</p>
         )}
         {isOpne && (
           <div className=" absolute flex flex-wrap gap-3 bg-gray900 top-11.75 z-20 w-full p-3 ">
