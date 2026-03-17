@@ -37,8 +37,8 @@ export default function SignUpForm({
       />
       <Input
         register={register("password_confirmation")}
-        label={typedT("confirmPassword")}
-        placeholder={typedT("confirmPasswordPlaceholder")}
+        label={typedT("confrimPassword")}
+        placeholder={typedT("confrimPasswordPlaceholder")}
         type="password"
         rightIcon={CloseEyeIcon}
         error={errors.password_confirmation}

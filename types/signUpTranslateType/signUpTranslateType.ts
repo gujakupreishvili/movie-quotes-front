@@ -7,8 +7,8 @@ export type signUpTranslateType = {
   emailPlaceholder: string;
   createPassword: string;
   passwordPlaceholder: string;
-  confirmPassword: string;
-  confirmPasswordPlaceholder: string;
+  confrimPassword: string;
+  confrimPasswordPlaceholder: string;
   register: string;
   signUpWithGoogle: string;
   alreadyHaveAnAccount: string;
