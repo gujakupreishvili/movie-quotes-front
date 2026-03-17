@@ -20,5 +20,5 @@ export const signUpSchema = (t: TFunction) =>
     })
     .refine((data) => data.password === data.password_confirmation, {
       message: t("SignUp.passwords_not_match"),
-      path: ["confirmPassword"],
+      path: ["password_confirmation"],
     });
