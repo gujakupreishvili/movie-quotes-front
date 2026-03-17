@@ -36,7 +36,7 @@ export default function Home() {
         text={t("quote3")}
         movie={t("author3")}
       />
-      <div className=" w-full  text-cream bg-slate py-4 px-4 lg:px-17.5">© 2022 movie quotes. All rights reserved.</div>
+      <div className=" w-full  text-cream bg-slate py-4 px-4 lg:px-17.5 font-family-helvetica-geo font-medium">© 2022 movie quotes. All rights reserved.</div>
     </div>
   );
 }
