@@ -58,11 +58,14 @@ export const useUpdateUserInfo = (onCancel: () => void) => {
     },
 
     onError: (error: ErrorType) => {
-
-      setError("root", {
-        message: error?.response?.data?.message,
-      });
-    
+      const errors = error?.response?.data?.errors;
+      if (errors?.name) {
+        setError("name", { message: errors.name[0] });
+      } else if (errors?.email) {
+        setError("email", { message: errors.email[0] });
+      } else if (errors?.password) {
+        setError("password", { message: errors.password[0] });
+      }
     },
   });
 

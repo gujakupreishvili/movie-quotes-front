@@ -1,5 +1,5 @@
 import { getMovies } from "@/services/moviesRequest";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { MoviesTranslateType } from "@/types/MoviesTranslateType/type";
@@ -21,6 +21,7 @@ export const useGetAllMovies = () => {
   const { data, isLoading, error } = useQuery({
     queryKey: [MOVIES_SHOW_QUERY_KEY,  debouncedSearch],
     queryFn: () => getMovies(locale, debouncedSearch),
+    placeholderData: keepPreviousData,
   });
   const currentData = locale === "en" ? data?.[0] : data?.[1];
   return { data: currentData, isLoading, error, typedT, isPopUp, handlePopUp, setSearch };
