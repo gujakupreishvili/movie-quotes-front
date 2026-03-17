@@ -10,7 +10,7 @@ export const useGetNewsFeed = () => {
   const search = (router.query.search as string) || '';
 
   const {data, isLoading, error} = useQuery({
-    queryKey: [NEWSFEED_SHOW_QUERY_KEY, search],
+    queryKey: [NEWSFEED_SHOW_QUERY_KEY, locale, search],
     queryFn: () => getNewsFeed(locale, search),
   })
  return {data, isLoading, error};
