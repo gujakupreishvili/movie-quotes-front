@@ -25,7 +25,6 @@ export default function ProfileDesktop() {
     watch,
     loginWithGoogle,
     typedT,
-    isLocalAvatar
   } = useGetUserInfo();
   return (
     <div className="hidden lg:flex w-full flex-col">
@@ -54,14 +53,13 @@ export default function ProfileDesktop() {
               <p className="bg-gray-300 text-black w-[80%] h-10 flex items-center rounded-sm px-4">
                 {data?.data.name}
               </p>
-              {!loginWithGoogle && (
-                <p
+              <p
                   onClick={() => handleSetActiveEditDesktop("username")}
                   className="text-white font-family-helvetica font-medium cursor-pointer"
                 >
                   {typedT("edit")}
                 </p>
-              )}
+           
             </div>
             {isEditing("username") && (
               <UpdateUserInputDesktop
@@ -97,7 +95,7 @@ export default function ProfileDesktop() {
               />
             )}
           </div>
-          {isLocalAvatar && (
+          {!loginWithGoogle && (
             <div className="flex flex-col w-[80%]">
               <p className="text-white font-family-helvetica text-base">
                 {typedT("password")}

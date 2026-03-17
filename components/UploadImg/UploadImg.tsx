@@ -32,7 +32,7 @@ export default function UploadImg({
         ${isDragging ? "border-gray500 bg-darkPurple" : ""}
         ${currentImage ? "justify-start" : "justify-between"} 
         ${hasError ? "border-red300" : "border-gray600"} 
-        pl-4 pr-2 lg:py-4 ${preview && "h-auto py-2"} h-17.5 lg:justify-start`}
+        pl-4 pr-2 lg:py-4 ${preview && "h-auto py-2"} h-17.5 lg:justify-start ${register  && "gap-5"}`}
     >
       <div className="flex items-center gap-3 w-[50%]">
         {preview ? (
@@ -69,7 +69,7 @@ export default function UploadImg({
             type="button"
             text={typedT?.("chooseFile")}
             onClick={() => inputRef.current?.click()}
-            className="bg-[#9747FF66] px-3 py-1 lg:h-10 h-8 rounded-xs text-white my-4 lg:my-0"
+            className={`bg-[#9747FF66] px-3 py-1 lg:h-10 h-8 rounded-xs text-white my-4 lg:my-0 `}
           />
         </div>
       </div>

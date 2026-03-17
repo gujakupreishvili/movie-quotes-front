@@ -5,6 +5,7 @@ import { User } from "@/types/UserType.ts/type";
 import { useQuery } from "@tanstack/react-query";
 import { AxiosResponse } from "axios";
 import { useState, useCallback } from "react";
+import { useAuth } from "../useAuth";
 
 export const useGetUserInfo = () => {
   const [activeEdit, setActiveEdit] = useState
@@ -15,9 +16,12 @@ export const useGetUserInfo = () => {
    < Set<"username" | "email" | "password">
   >(new Set());
 
+  const { isAuth } = useAuth();
+
   const { data } = useQuery<AxiosResponse<User>>({
     queryKey: [GETUSERINFO_SHOW_QUERY_KEY],
     queryFn: () => getUserInfo(),
+    enabled: !!isAuth,
   });
 
   const handleCancelAll = useCallback(() => {
@@ -68,7 +72,6 @@ export const useGetUserInfo = () => {
   };
 
   const loginWithGoogle = !!data?.data.google_id;
-  const isLocalAvatar = data?.data.avatar.includes('/storage/avatars/')
   const showButtons = activeEdits.size > 0 || !!avatarPreview;
 
   return {
@@ -93,7 +96,6 @@ export const useGetUserInfo = () => {
     showButtons,
     watch,
     typedT,
-    isLocalAvatar
    
   };
 };

@@ -27,7 +27,7 @@ export default function Header() {
       ) : (
         <>
           <Hamburger />
-          <Link href={ROUTES.HOME} className="text-cream font-family-helvetica text-lg hidden lg:flex">
+          <Link  href={isAuth ? ROUTES.NEWSFEED : ROUTES.HOME} className="text-cream font-family-helvetica text-lg hidden lg:flex">
             MOVIE QUOTES
           </Link>
         </>
