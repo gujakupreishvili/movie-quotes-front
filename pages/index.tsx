@@ -3,11 +3,13 @@ import landing2 from "@/assets/landing-02.jpg";
 import landing3 from "@/assets/landing-03.jpg";
 import { GetStart, Header, Parallax } from "@/components";
 import { getTranslations } from "@/helper/getTranslations";
+import { useCheckCredentials } from "@/hook/useCheckCredentials";
 import { useTranslation } from "next-i18next";
 
 export const getStaticProps = getTranslations(["landing",  "auth", "header"]);
 export default function Home() {
   const { t } = useTranslation("landing");
+  useCheckCredentials()
   return (
     <div>
       <Header />
