@@ -7,4 +7,5 @@ export type MoviesTranslateType = {
   genres: string;
   uploadImg: string;
   chooseFile: string;
+  editMovie: string
 };
