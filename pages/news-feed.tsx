@@ -9,6 +9,7 @@ export const getStaticProps = getTranslations([
   "header",
   "sidebar",
   "createQuote",
+  "movies"
 ]);
 export default function NewsFeed() {
   useTokenFromQuery();
