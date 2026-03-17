@@ -40,7 +40,7 @@ export default function MovieForm({ onClose, defaultValues }: MoviesProps) {
         }  pr-2 rounded-xm`}
       >
           {defaultValues && (
-          <p  className="text-customGray w-75 lg:w-50 pl-3">ფილმის სახელი:</p>
+          <p  className="text-customGray w-75 lg:w-55 pl-3">ფილმის სახელი:</p>
         )}
         <Input
           type="text"
@@ -162,7 +162,7 @@ export default function MovieForm({ onClose, defaultValues }: MoviesProps) {
       >
         <div className="flex flex-col lg:flex-row w-full">
           {defaultValues && (
-            <p  className="text-customGray w-47 pl-3">ფილმის აღწერა:</p>
+            <p  className="text-customGray w-47 lg:w-50 pl-3">ფილმის აღწერა:</p>
           )}
         <textarea
           {...register("description.ka")}

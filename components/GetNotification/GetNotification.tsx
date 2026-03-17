@@ -5,7 +5,7 @@ import { HearthFillIcon, QuoteIcon, MarkNotification } from "@/components";
 export default function GetNotification() {
   const { data, timeAgo ,typedT } = useGetNotification();
   return (
-    <div className="absolute  bg-black left-0 right-0 z-20 flex flex-col top-23 px-4 py-8 lg:w-[55%] lg:right-17.5 lg:left-auto lg:rounded-lg lg:top-21 ">
+    <div className="absolute  bg-black left-0 right-0 z-20 flex flex-col top-23 px-4 py-8 lg:w-[40%] lg:right-17.5 lg:left-auto lg:rounded-lg lg:top-21 ">
       <div className="flex items-center justify-between pb-4">
         <p className="text-white lg:text-3xl font-family-helvetica-geo font-medium">
           {typedT("notifications")}
